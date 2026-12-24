@@ -1,0 +1,30 @@
+{
+  "name": "nexora-downloads-website",
+  "version": "1.0.0",
+  "description": "Official product website, documentation, and release distribution portal for Nexora AI Desktop and Nexora CLI.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^12.6.0",
+    "lucide-react": "^0.503.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.0",
+    "@vitejs/plugin-react": "^4.3.4"
+  }
+}

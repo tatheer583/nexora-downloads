@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tatheer583.github.io/nexora-downloads/sitemap.xml

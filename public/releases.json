@@ -1,0 +1,112 @@
+{
+  "product": "Nexora AI",
+  "company": "Nexora Digital Labs",
+  "latestVersion": "1.0.0-preview.1",
+  "tag": "v1.0.0-preview.1",
+  "releaseStatus": "Preview (Unsigned Build)",
+  "releaseDate": "2026-12-25",
+  "releasesUrl": "https://github.com/tatheer583/nexora-downloads/releases",
+  "releaseTagUrl": "https://github.com/tatheer583/nexora-downloads/releases/tag/v1.0.0-preview.1",
+  "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/SHA256SUMS.txt",
+  "desktop": {
+    "windows-x64": {
+      "label": "Windows (x64)",
+      "available": true,
+      "preview": true,
+      "signed": false,
+      "fileName": "NexoraAIDesktop-Setup-1.0.0-x64.exe",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/NexoraAIDesktop-Setup-1.0.0-x64.exe",
+      "sizeBytes": 117865472,
+      "sizeLabel": "112.4 MB",
+      "sha256": "3D94D845335F8382FDE7F55A085F97E64ED6FB7BA24511A086B3F427E4E6D2BD",
+      "requirements": "Windows 10 or Windows 11 (64-bit x64), 4 GB RAM, 400 MB disk space. No Node, Python, Git, or Docker needed.",
+      "installSteps": [
+        "Download NexoraAIDesktop-Setup-1.0.0-x64.exe and optionally verify its SHA-256 checksum.",
+        "Run the installer (unsigned preview build — confirm Windows SmartScreen if prompted after verifying SHA-256).",
+        "Complete the 4-step setup wizard (defaults to Asia/Karachi; skip optional connectors if you want to start in Offline mode)."
+      ]
+    },
+    "windows-arm64": {
+      "label": "Windows (ARM64)",
+      "available": false,
+      "preview": true,
+      "signed": false,
+      "fileName": null,
+      "downloadUrl": null,
+      "sizeBytes": null,
+      "sizeLabel": "Planned",
+      "sha256": null,
+      "requirements": "Windows 11 ARM64 build is planned. Windows x64 preview installer runs under Windows 11 x64 emulation if needed.",
+      "installSteps": [
+        "Native Windows ARM64 installer is not built yet. Check GitHub Releases for upcoming ARM64 assets."
+      ]
+    },
+    "macos": {
+      "label": "macOS (Apple Silicon & Intel)",
+      "available": false,
+      "preview": true,
+      "signed": false,
+      "fileName": null,
+      "downloadUrl": null,
+      "sizeBytes": null,
+      "sizeLabel": "Planned",
+      "sha256": null,
+      "requirements": "macOS 13+ DMG build is planned after Apple code-signing/notarization setup. Nexora CLI (.tar.gz) runs on macOS today with Node.js >= 22.14.",
+      "installSteps": [
+        "macOS desktop DMG is not yet published. You can run Nexora CLI on macOS today using the macOS Terminal tab below."
+      ]
+    },
+    "linux": {
+      "label": "Linux (AppImage / .deb)",
+      "available": false,
+      "preview": true,
+      "signed": false,
+      "fileName": null,
+      "downloadUrl": null,
+      "sizeBytes": null,
+      "sizeLabel": "Planned",
+      "sha256": null,
+      "requirements": "Linux AppImage/.deb desktop packages are planned. Nexora CLI (.tar.gz) runs natively on Linux today with Node.js >= 22.14.",
+      "installSteps": [
+        "Linux desktop packages are not yet published. Use the Linux Terminal CLI installer below."
+      ]
+    }
+  },
+  "cli": {
+    "version": "1.0.0-preview.1",
+    "npmPublished": false,
+    "nodeRequirement": "Node.js >= 22.14 (built-in node:sqlite)",
+    "windowsZip": {
+      "fileName": "nexora-cli-1.0.0-preview.1.zip",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.zip",
+      "sizeBytes": 44609,
+      "sizeLabel": "43.6 KB",
+      "sha256": "687ED083AE33DA8230BB6114D3DF3529D18DC7C199789CF0C4067997FABD1DC8"
+    },
+    "unixTarball": {
+      "fileName": "nexora-cli-1.0.0-preview.1.tar.gz",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.tar.gz",
+      "sizeBytes": 44365,
+      "sizeLabel": "43.3 KB",
+      "sha256": "BFC7F7EB4A0C0EA9BBB7A4292329F8A119916E9215BD2EB207F3E0A6ECA6CAA3"
+    },
+    "installScripts": {
+      "powershell": "irm https://tatheer583.github.io/nexora-downloads/install.ps1 | iex",
+      "bash": "curl -fsSL https://tatheer583.github.io/nexora-downloads/install.sh | bash"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0-preview.1",
+      "date": "2026-12-25",
+      "status": "Preview (Unsigned)",
+      "highlights": [
+        "First public Windows x64 Desktop preview installer (Electron 35 + local WAL SQLite + 4-step resumable onboarding wizard).",
+        "Real Nexora CLI package (nexora --version, init, doctor, agents, run, status, usage, help) with verified SHA-256 install scripts.",
+        "Authoritative token accounting engine separating Nexora runs, Provider totals (UTC), and Colab hardware minutes.",
+        "T3 Code outside-agent MCP connector, Antigravity ACP connector, and zero-bridge Google Colab .ipynb job exchange.",
+        "13 inactive-by-default AI employee templates, no-code workflow builder with cycle/permission checks, and immutable version-bound owner approvals."
+      ]
+    }
+  ]
+}

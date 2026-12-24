@@ -1,0 +1,163 @@
+name: Sync Release Metadata & Redeploy Pages
+
+on:
+  release:
+    types: [published, edited]
+  repository_dispatch:
+    types: [nexora-release-update]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.0.1)
+        required: true
+      release_status:
+        description: Release status label (e.g. Preview (Unsigned Build) or Stable)
+        required: false
+        default: Preview (Unsigned Build)
+      signed:
+        description: Whether the Windows desktop installer is Authenticode-signed
+        required: false
+        default: 'false'
+      highlight:
+        description: Release changelog highlight summary
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Inspect GitHub Release assets and update manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_TAG: ${{ github.event.release.tag_name || github.event.client_payload.tag || inputs.tag }}
+          EVENT_STATUS: ${{ github.event.client_payload.release_status || inputs.release_status || 'Preview (Unsigned Build)' }}
+          EVENT_SIGNED: ${{ github.event.client_payload.signed || inputs.signed || 'false' }}
+          EVENT_HIGHLIGHT: ${{ github.event.client_payload.highlight || inputs.highlight || '' }}
+        run: |
+          node - <<'EOF'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          import { execFileSync } from 'node:child_process';
+
+          const tag = process.env.EVENT_TAG;
+          if (!tag) throw new Error('Release tag is required.');
+          const version = tag.replace(/^v/, '');
+          const repo = process.env.GITHUB_REPOSITORY;
+          const headers = {
+            Authorization: `Bearer ${process.env.GH_TOKEN}`,
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'nexora-release-sync',
+          };
+
+          const relRes = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tag)}`, { headers });
+          if (!relRes.ok) throw new Error(`Failed to fetch release ${tag}: HTTP ${relRes.status}`);
+          const rel = await relRes.json();
+
+          async function sha256FromUrl(url) {
+            const res = await fetch(url, { headers: { 'User-Agent': 'nexora-release-sync' } });
+            if (!res.ok) throw new Error(`Failed to download ${url}: HTTP ${res.status}`);
+            const buf = Buffer.from(await res.arrayBuffer());
+            return crypto.createHash('sha256').update(buf).digest('hex').toUpperCase();
+          }
+
+          const assets = rel.assets || [];
+          const sumsAsset = assets.find((a) => a.name === 'SHA256SUMS.txt');
+          const sumMap = new Map();
+          if (sumsAsset) {
+            const res = await fetch(sumsAsset.browser_download_url);
+            if (res.ok) {
+              const text = await res.text();
+              for (const line of text.split(/\r?\n/)) {
+                const m = line.trim().match(/^([A-Fa-f0-9]{64})\s+\*?(\S+)/);
+                if (m) sumMap.set(m[2], m[1].toUpperCase());
+              }
+            }
+          }
+
+          const winExe = assets.find((a) => /NexoraAIDesktop-Setup-.*-x64\.exe$/i.test(a.name));
+          const cliZip = assets.find((a) => /nexora-cli-.*\.zip$/i.test(a.name));
+          const cliTar = assets.find((a) => /nexora-cli-.*\.tar\.gz$/i.test(a.name));
+
+          const cmdArgs = [
+            'scripts/update-release-manifest.mjs',
+            '--tag', tag,
+            '--version', version,
+            '--status', process.env.EVENT_STATUS,
+            '--signed', process.env.EVENT_SIGNED,
+          ];
+          if (process.env.EVENT_HIGHLIGHT) {
+            cmdArgs.push('--highlight', process.env.EVENT_HIGHLIGHT);
+          }
+
+          if (winExe) {
+            const sha = sumMap.get(winExe.name) || await sha256FromUrl(winExe.browser_download_url);
+            cmdArgs.push('--desktop-win-x64-file', winExe.name, '--desktop-win-x64-sha256', sha, '--desktop-win-x64-bytes', String(winExe.size));
+          }
+          if (cliZip) {
+            const sha = sumMap.get(cliZip.name) || await sha256FromUrl(cliZip.browser_download_url);
+            cmdArgs.push('--cli-zip-file', cliZip.name, '--cli-zip-sha256', sha, '--cli-zip-bytes', String(cliZip.size));
+          }
+          if (cliTar) {
+            const sha = sumMap.get(cliTar.name) || await sha256FromUrl(cliTar.browser_download_url);
+            cmdArgs.push('--cli-tar-file', cliTar.name, '--cli-tar-sha256', sha, '--cli-tar-bytes', String(cliTar.size));
+          }
+
+          execFileSync(process.execPath, cmdArgs, { stdio: 'inherit' });
+          EOF
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck, build, and test website
+        run: |
+          npm run typecheck
+          npm run build
+          npm test
+
+      - name: Commit updated manifest and install scripts if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/releases.json public/install.ps1 public/install.sh public/sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): sync metadata and SHA-256 checksums for ${{ github.event.release.tag_name || github.event.client_payload.tag || inputs.tag }}"
+            git push origin HEAD:main
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: sync-and-build
+    steps:
+      - name: Deploy updated site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

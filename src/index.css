@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    background-color: #0a0814;
+    color: #f3effc;
+    scroll-behavior: smooth;
+  }
+
+  .pixel-art {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
+
+.sunset-text {
+  background: linear-gradient(115deg, #ffffff 0%, #f5d0fe 42%, #fda4af 72%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-panel {
+  background: rgba(19, 14, 34, 0.78);
+  border: 1px solid rgba(196, 168, 255, 0.16);
+  backdrop-filter: blur(14px);
+}
+
+.sunset-glow {
+  box-shadow: 0 0 40px rgba(242, 131, 91, 0.18), 0 0 80px rgba(168, 85, 247, 0.14);
+}
