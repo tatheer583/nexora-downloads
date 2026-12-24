@@ -103,3 +103,4 @@ flowchart LR
 - **Auto-Update Manifest:** https://tatheer583.github.io/nexora-downloads/update-manifest.json
 - **Security Policy:** [SECURITY.md](./SECURITY.md)
 - **Privacy Policy:** [PRIVACY.md](./PRIVACY.md)
+- **Setup Guides:** [Claude Code & Codex](./docs/CLAUDE_CODE_AND_CODEX.md) · [Custom AI Providers](./docs/CUSTOM_AI_PROVIDERS.md) · [Google Colab MCP](./docs/GOOGLE_COLAB_MCP.md) · [Linux Install](./docs/LINUX_INSTALL.md) · [Keyboard Shortcuts](./docs/KEYBOARD_SHORTCUTS.md) · [SHA-256 Verification](./docs/CHECKSUM_VERIFICATION.md)
