@@ -3,8 +3,6 @@ import path from 'node:path';
 
 const distDir = path.resolve(import.meta.dirname, '..', 'dist');
 
-// Generate a standalone custom 404.html that matches the Nexora twilight aesthetic
-// and works reliably on GitHub Pages under /nexora-downloads/
 const notFoundHtml = `<!doctype html>
 <html lang="en">
 <head>
@@ -16,29 +14,30 @@ const notFoundHtml = `<!doctype html>
     * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      background: radial-gradient(circle at top, #2c1654 0%, #0a0814 68%);
-      color: #f3effc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: #000000; color: #ffffff;
     }
     .card {
-      max-width: 520px; width: 100%; text-align: center; padding: 36px 28px;
-      border-radius: 20px; background: rgba(20, 15, 38, 0.85);
-      border: 1px solid rgba(196, 168, 255, 0.22); box-shadow: 0 24px 60px rgba(0,0,0,.45);
+      max-width: 480px; width: 100%; text-align: center; padding: 36px 28px;
+      border-radius: 16px; background: #0d0d0d; border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    img { width: 96px; height: 96px; border-radius: 18px; border: 1px solid rgba(255,255,255,.15); margin-bottom: 16px; }
-    h1 { margin: 0 0 8px; font-size: 40px; letter-spacing: -0.03em; background: linear-gradient(90deg, #fff, #f8b4d9, #f9a06b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    p { margin: 0 0 22px; color: #bdb2d6; line-height: 1.6; }
+    .badge {
+      width: 44px; height: 44px; border-radius: 10px; background: #ffffff; color: #000000;
+      font-weight: 800; font-size: 20px; display: inline-grid; place-items: center; margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 40px; letter-spacing: -0.04em; color: #ffffff; }
+    p { margin: 0 0 24px; color: #a3a3a3; line-height: 1.6; font-size: 14px; }
     .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     a {
-      display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px;
-      background: linear-gradient(135deg, #c084fc, #f2835b); color: #0a0814;
+      display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none;
+      font-weight: 600; font-size: 13.5px; background: #ffffff; color: #000000;
     }
-    a.ghost { background: rgba(255,255,255,.06); color: #f3effc; border: 1px solid rgba(255,255,255,.18); }
+    a.ghost { background: #141416; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.16); }
   </style>
 </head>
 <body>
   <div class="card">
-    <img src="/nexora-downloads/assets/mascot-robot.jpg" alt="Nexora AI robot mascot" />
+    <div class="badge">N</div>
     <h1>404</h1>
     <p>That route does not exist on the Nexora AI portal. Head back to downloads, documentation, or GitHub Releases.</p>
     <div class="row">
@@ -52,4 +51,4 @@ const notFoundHtml = `<!doctype html>
 `;
 
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
-console.log('Postbuild complete: wrote custom 404.html into dist/');
+console.log('Postbuild complete: wrote pure-black custom 404.html into dist/');

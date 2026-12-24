@@ -1,278 +1,182 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { CheckCircle2, Clock, Cpu, Play, RotateCcw, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, CheckCircle2, Play, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
 
-interface DemoStep {
-  id: string;
-  stage: string;
-  agent: string;
-  model: string;
-  tool: string;
-  host: string;
-  demoTokens: number | null;
-  summary: string;
+interface Stage {
+  id: number;
+  role: string;
+  title: string;
+  detail: string;
+  output: string;
   needsApproval?: boolean;
 }
 
-const DEMO_STEPS: DemoStep[] = [
+const DEMO_STAGES: Stage[] = [
   {
-    id: 'owner',
-    stage: '1. Owner Instruction',
-    agent: 'Workspace Owner',
-    model: 'Human Input',
-    tool: 'Nexora Chat Desk',
-    host: 'Local Desktop',
-    demoTokens: null,
-    summary: '"Audit our demo booking workflow, fix the mobile form validation, run tests, and wait for my approval before exporting."',
+    id: 0,
+    role: 'Owner',
+    title: 'Instruction Received',
+    detail: 'Owner sets objective in local Nexora AI Desktop workspace.',
+    output: 'Objective: Prepare website & booking proposal for an international hospitality lead.',
   },
   {
-    id: 'manager',
-    stage: '2. AI Manager',
-    agent: 'Company Manager',
-    model: 'Gemini Neon (via T3 MCP)',
-    tool: 'automation.orchestrate',
-    host: 'T3 Code Host',
-    demoTokens: 420,
-    summary: 'Validated single execution route, confirmed daily budget reservation, and delegated scoped tasks with explicit tool limits.',
+    id: 1,
+    role: 'AI Manager',
+    title: 'Task Decomposed & Routed',
+    detail: 'Assigns steps across inactive-by-default roles with strict token & cost budgets.',
+    output: 'Assigned: Researcher → Developer → QA → Owner Approval Gate (Zero Auto-Send).',
   },
   {
-    id: 'research',
-    stage: '3. Research Agent',
-    agent: 'Opportunity Researcher',
-    model: 'Gemini Neon (via T3 MCP)',
-    tool: 'research.verify_evidence',
-    host: 'Local Desktop / Scoped Memory',
-    demoTokens: 860,
-    summary: 'Verified requirements against synthetic demo spec, flagged 2 edge cases (zero guests & invalid date), and attached source citations.',
+    id: 2,
+    role: 'Researcher',
+    title: 'Evidence & Eligibility Verified',
+    detail: 'Separates posted open opportunities from speculative prospects and rejects closed notices.',
+    output: '1 eligible open project · 1 separate prospect · 1 closed notice rejected · 0 emails sent.',
   },
   {
-    id: 'dev',
-    stage: '4. Development Agent',
-    agent: 'Software Developer',
-    model: 'Gemini Neon (via Antigravity ACP)',
-    tool: 'dev.patch_proposal',
-    host: 'Isolated Project Workspace',
-    demoTokens: 1480,
-    summary: 'Prepared a reviewable 28-line diff adding schema validation and accessible error states without touching production.',
+    id: 3,
+    role: 'Developer',
+    title: 'Architecture & Milestone Plan',
+    detail: 'Drafts implementation scope, timeline, and fixed-milestone estimate from company profile.',
+    output: '3 milestones drafted · $0.00 unapproved paid API calls · SHA-256 checkpoint stored.',
   },
   {
-    id: 'qa',
-    stage: '5. Testing Agent',
-    agent: 'QA Engineer',
-    model: 'Offline Deterministic Runner',
-    tool: 'qa.verify_evidence',
-    host: 'Local Desktop Sandbox',
-    demoTokens: null,
-    summary: 'Executed 6 synthetic unit checks and responsive 1366x768 layout assertions — 6/6 passed, zero console errors.',
+    id: 4,
+    role: 'QA Engineer',
+    title: 'Quality & Security Gate',
+    detail: 'Verifies draft matches latest evidence version and strips unverified claims.',
+    output: 'QC Passed · Version v1 hash bound · Escalated to Owner Approval Gate.',
   },
   {
-    id: 'approval',
-    stage: '6. Human Approval',
-    agent: 'Owner Approval Gate',
-    model: 'Owner-Only Decision',
-    tool: 'approvals.approve (v1)',
-    host: 'Local Desktop',
-    demoTokens: null,
+    id: 5,
+    role: 'Human Approval',
+    title: 'Owner Decision Required',
+    detail: 'Nexora pauses automatically. External sending is blocked until the owner approves v1.',
+    output: 'Waiting for owner approval (Approve unlocks manual copy/export ONLY).',
     needsApproval: true,
-    summary: 'Paused for owner review beside evidence and diff. Editing invalidates approval; approving unlocks manual copy/export only.',
   },
   {
-    id: 'done',
-    stage: '7. Completed Task',
-    agent: 'Delivery Workspace',
-    model: 'Audit Logged',
-    tool: 'SQLite Checkpoint & Export',
-    host: 'Local SQLite',
-    demoTokens: null,
-    summary: 'Immutable v1 approval recorded, patch ready for manual export, usage logged separately — 0 external messages sent.',
+    id: 6,
+    role: 'Completed',
+    title: 'Approved for Manual Export',
+    detail: 'Owner approval recorded in immutable SQLite audit log; editing invalidates prior approval.',
+    output: 'Proposal v1 approved (Manual Copy/Export unlocked) · External auto-messages sent: 0.',
   },
 ];
 
 export const InteractiveDemoSection: React.FC = () => {
-  const [stepIdx, setStepIdx] = useState<number>(0);
-  const [playing, setPlaying] = useState<boolean>(false);
-  const [approved, setApproved] = useState<boolean>(false);
-  const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const [step, setStep] = useState<number>(0);
+  const [approved, setApproved] = useState(false);
 
-  useEffect(() => {
-    if (!playing) return;
-    if (stepIdx >= 5) {
-      setPlaying(false);
-      return;
-    }
-    const t = setTimeout(() => {
-      const next = stepIdx + 1;
-      setStepIdx(next);
-      setSelectedIdx(next);
-    }, 950);
-    return () => clearTimeout(t);
-  }, [playing, stepIdx]);
+  const current = DEMO_STAGES[step];
 
-  const handleStart = () => {
-    setApproved(false);
-    setStepIdx(0);
-    setSelectedIdx(0);
-    setPlaying(true);
+  const handleNext = () => {
+    if (step === 5 && !approved) return;
+    if (step < DEMO_STAGES.length - 1) setStep((s) => s + 1);
   };
 
   const handleApprove = () => {
     setApproved(true);
-    setStepIdx(6);
-    setSelectedIdx(6);
-    setPlaying(false);
+    setStep(6);
   };
 
   const handleReset = () => {
-    setPlaying(false);
     setApproved(false);
-    setStepIdx(0);
-    setSelectedIdx(0);
+    setStep(0);
   };
 
-  const totalDemoTokens = DEMO_STEPS.slice(0, stepIdx + 1).reduce((s, x) => s + (x.demoTokens ?? 0), 0);
-  const progressPct = Math.round(((approved ? 7 : stepIdx + 1) / DEMO_STEPS.length) * 100);
-  const activeStep = DEMO_STEPS[selectedIdx];
-
   return (
-    <section id="demo" className="py-20 border-t border-purple-300/10 bg-[#0d0a1a]/60">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-widest text-orange-300">Interactive Simulation</span>
-            <h2 className="text-3xl sm:text-4xl font-bold mt-1 text-white">Explore Nexora Before You Download</h2>
-            <p className="text-purple-200/75 mt-2 max-w-2xl">
-              Step through a simulated multi-agent workflow from Owner Instruction through Human Approval and inspect which agent, model, tool, and host handled each step.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={handleStart}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#d8b4fe] via-[#f9a8d4] to-[#fb923c] text-[#0a0814] hover:brightness-110 cursor-pointer"
-            >
-              <Play className="w-4 h-4" />
-              Run Simulated Workflow
-            </button>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm glass-panel text-purple-100 hover:border-purple-300/50 cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Reset
-            </button>
-          </div>
+    <section id="demo" className="py-20 max-w-6xl mx-auto px-4 sm:px-6 border-b border-white/[0.08] lazy-section">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Interactive Workflow</span>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-1 text-white">
+            Human-in-the-Loop Execution
+          </h2>
+          <p className="text-neutral-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Step through how Nexora routes work across roles and pauses automatically before anything leaves your computer.
+          </p>
         </div>
+        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono">
+          <ShieldAlert className="w-3.5 h-3.5" />
+          DEMONSTRATION DATA (Browser Simulator)
+        </span>
+      </div>
 
-        {/* Explicit Demo Data Disclosure */}
-        <div className="mb-6 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs font-mono text-amber-200 flex items-center justify-between flex-wrap gap-2">
-          <span>DEMONSTRATION DATA ONLY — All agents, token figures, and outputs below are simulated browser examples. Zero real client records or credentials are exposed.</span>
-          <span>Progress: {progressPct}% · Example Tokens: {totalDemoTokens.toLocaleString('en-US')}</span>
-        </div>
-
-        {/* Progress Bar */}
-        <div className="h-2 rounded-full bg-[#19132e] overflow-hidden mb-6">
-          <motion.div
-            className="h-full bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400"
-            animate={{ width: `${progressPct}%` }}
-            transition={{ duration: 0.35 }}
-          />
-        </div>
-
-        {/* Connected 7-Stage Pipeline */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-7 gap-2.5 mb-6">
-          {DEMO_STEPS.map((st, idx) => {
-            const done = idx < stepIdx || (idx === 6 && approved) || (idx === 5 && approved);
-            const waiting = idx === 5 && stepIdx === 5 && !approved;
-            const current = idx === stepIdx && !waiting && !done;
+      <div className="rounded-2xl p-6 sm:p-8 studio-card">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-6">
+          {DEMO_STAGES.map((st) => {
+            const done = st.id < step || (st.id === 6 && approved);
+            const active = st.id === step;
             return (
               <button
                 key={st.id}
                 type="button"
-                onClick={() => setSelectedIdx(idx)}
-                className={`text-left p-3 rounded-xl border transition cursor-pointer ${
-                  selectedIdx === idx
-                    ? 'bg-[#1f163b] border-orange-400/70'
+                onClick={() => {
+                  if (st.id <= 5 || approved) setStep(st.id);
+                }}
+                className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                  active
+                    ? 'bg-white text-black border-white font-semibold'
                     : done
-                      ? 'bg-emerald-950/25 border-emerald-400/30'
-                      : waiting
-                        ? 'bg-amber-950/30 border-amber-400/50'
-                        : 'glass-panel opacity-75 hover:opacity-100'
+                      ? 'bg-[#141416] text-emerald-400 border-emerald-500/40'
+                      : 'bg-black text-neutral-400 border-white/[0.08] hover:border-white/25'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[10px] font-mono text-purple-300/75">STEP {idx + 1}</span>
-                  {done ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : waiting ? (
-                    <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
-                  ) : current ? (
-                    <Clock className="w-3.5 h-3.5 text-orange-300 animate-spin" />
-                  ) : (
-                    <span className="w-2 h-2 rounded-full bg-purple-400/40" />
-                  )}
-                </div>
-                <div className="font-semibold text-xs text-white leading-snug">{st.stage.replace(/^\d+\.\s*/, '')}</div>
-                <div className="text-[11px] text-purple-200/70 mt-1 truncate">{st.agent}</div>
-                <div className="text-[10px] font-mono text-purple-300/60 mt-1">
-                  {st.demoTokens != null ? `${st.demoTokens} tok (demo)` : '0 LLM tok'}
-                </div>
+                <div className="text-[10px] font-mono opacity-75">0{st.id + 1}</div>
+                <div className="text-xs font-semibold truncate mt-0.5">{st.role}</div>
               </button>
             );
           })}
         </div>
 
-        {/* Selected Step Inspector + Interactive Human Approval Action */}
-        <div className="rounded-2xl p-6 glass-panel grid lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-8 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-lg font-bold text-white">{activeStep.stage}</h3>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-purple-500/20 text-purple-100 border border-purple-400/30">
-                {activeStep.agent}
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono bg-white/5 text-orange-200 border border-white/15">
-                <Cpu className="w-3 h-3" />
-                {activeStep.host}
-              </span>
+        <div className="p-5 rounded-xl bg-black border border-white/[0.1] space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-xs font-mono text-neutral-400 uppercase">{current.role}</span>
+              <h3 className="text-lg font-bold text-white">{current.title}</h3>
             </div>
-            <p className="text-sm text-purple-100/90 leading-relaxed">{activeStep.summary}</p>
-            <div className="flex flex-wrap gap-4 text-xs font-mono text-purple-200/75">
-              <span>Model: <strong className="text-white">{activeStep.model}</strong></span>
-              <span>Tool: <strong className="text-emerald-300">{activeStep.tool}</strong></span>
-              <span>Simulated Tokens: <strong className="text-orange-200">{activeStep.demoTokens ?? 'Unmetered / 0'}</strong></span>
-            </div>
+            <span className="px-2.5 py-1 rounded-full text-xs font-mono border border-white/[0.12] bg-[#0d0d0d] text-neutral-300">
+              Stage {step + 1} / {DEMO_STAGES.length}
+            </span>
+          </div>
+          <p className="text-sm text-neutral-300">{current.detail}</p>
+          <div className="p-3.5 rounded-lg bg-[#0a0a0a] border border-white/[0.08] font-mono text-xs text-emerald-400">
+            &gt; {current.output}
           </div>
 
-          <div className="lg:col-span-4 flex flex-col gap-2.5 p-4 rounded-xl bg-[#0a0814]/80 border border-purple-300/15">
-            {stepIdx === 5 && !approved ? (
-              <>
-                <div className="text-xs font-mono text-amber-200">WAITING FOR OWNER APPROVAL</div>
-                <p className="text-xs text-purple-200/80">
-                  Review the simulated diff & test evidence. Clicking approve unlocks manual export only (0 external messages).
-                </p>
-                <button
-                  type="button"
-                  onClick={handleApprove}
-                  className="w-full py-2.5 px-4 rounded-xl font-semibold text-sm bg-emerald-400 text-[#06211c] hover:bg-emerald-300 transition cursor-pointer"
-                >
-                  Approve v1 (Manual Export Only)
-                </button>
-              </>
-            ) : approved ? (
-              <>
-                <div className="text-xs font-mono text-emerald-300">COMPLETED · OWNER APPROVED v1</div>
-                <p className="text-xs text-purple-200/80">
-                  Workflow finished cleanly with immutable approval audit, {totalDemoTokens.toLocaleString('en-US')} simulated tokens logged, and 0 external messages sent.
-                </p>
-              </>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            {current.needsApproval && !approved ? (
+              <button
+                type="button"
+                onClick={handleApprove}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-black hover:bg-neutral-200 transition cursor-pointer"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Approve Proposal v1 (Manual Export Only)
+              </button>
+            ) : step < DEMO_STAGES.length - 1 ? (
+              <button
+                type="button"
+                onClick={handleNext}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-black hover:bg-neutral-200 transition cursor-pointer"
+              >
+                {step === 0 ? <Play className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+                {step === 0 ? 'Start Simulation' : 'Next Stage'}
+              </button>
             ) : (
-              <>
-                <div className="text-xs font-mono text-purple-300">WORKFLOW STATUS</div>
-                <p className="text-xs text-purple-200/80">
-                  Click <strong>Run Simulated Workflow</strong> to watch steps 1–6 run automatically and pause at the Owner Approval Gate.
-                </p>
-              </>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400">
+                <CheckCircle2 className="w-4 h-4" />
+                Workflow Complete — Zero Unapproved Actions
+              </span>
             )}
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono border border-white/[0.14] bg-[#0d0d0d] text-neutral-300 hover:text-white hover:bg-white/[0.08] transition cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Reset
+            </button>
           </div>
         </div>
       </div>

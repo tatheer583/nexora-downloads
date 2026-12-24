@@ -1,30 +1,60 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    color-scheme: dark;
+    --bg: #000000;
+    --bg-elev: #0a0a0a;
+    --bg-card: #0d0d0d;
+    --fg: #ffffff;
+    --fg-muted: #a3a3a3;
+    --fg-dim: #737373;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent: #6366f1;
+    --ok: #4ade80;
+    --warn: #eab308;
+  }
+
   html {
-    background-color: #0a0814;
-    color: #f3effc;
-    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
   }
 
-  .pixel-art {
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: ui-monospace, "SF Mono", "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
   }
 }
 
-.sunset-text {
-  background: linear-gradient(115deg, #ffffff 0%, #f5d0fe 42%, #fda4af 72%, #fb923c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.studio-card {
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.glass-panel {
-  background: rgba(19, 14, 34, 0.78);
-  border: 1px solid rgba(196, 168, 255, 0.16);
-  backdrop-filter: blur(14px);
+.studio-surface {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.sunset-glow {
-  box-shadow: 0 0 40px rgba(242, 131, 91, 0.18), 0 0 80px rgba(168, 85, 247, 0.14);
+.studio-hero-glow {
+  background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(99, 102, 241, 0.16), transparent 72%);
+}
+
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
 }

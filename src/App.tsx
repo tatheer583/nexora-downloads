@@ -1,19 +1,32 @@
-import React, { useEffect, useState } from 'react';
-import { Github, Menu, X } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { Download, Github, Menu, X } from 'lucide-react';
 import { CliSection, FeaturesSection } from './components/CliAndFeatures';
-import { ChangelogAndFaqSection, DocsSection, Footer, QuickStartSection } from './components/DocsAndFooter';
 import { DownloadsSection, HeroSection } from './components/HeroAndDownloads';
-import { InteractiveDemoSection } from './components/InteractiveDemo';
 import { FALLBACK_MANIFEST, type ReleasesManifest } from './data/siteData';
 
+const InteractiveDemoSection = lazy(() =>
+  import('./components/InteractiveDemo').then((m) => ({ default: m.InteractiveDemoSection })),
+);
+const DocsBundle = lazy(() =>
+  import('./components/DocsAndFooter').then((m) => ({
+    default: ({ manifest }: { manifest: ReleasesManifest }) => (
+      <>
+        <m.QuickStartSection manifest={manifest} />
+        <m.DocsSection />
+        <m.ChangelogAndFaqSection manifest={manifest} />
+        <m.Footer manifest={manifest} />
+      </>
+    ),
+  })),
+);
+
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
   { label: 'Features', href: '#features' },
   { label: 'Downloads', href: '#downloads' },
   { label: 'CLI', href: '#cli' },
-  { label: 'Documentation', href: '#docs' },
+  { label: 'Workflow', href: '#demo' },
   { label: 'Quick Start', href: '#quickstart' },
-  { label: 'Changelog', href: '#changelog' },
+  { label: 'Docs', href: '#docs' },
   { label: 'FAQ', href: '#faq' },
 ];
 
@@ -33,55 +46,70 @@ export const App: React.FC = () => {
         }
       })
       .catch(() => {
-        // Gracefully keep embedded fallback manifest on network/offline error
+        // Keep embedded build-time manifest when offline
       });
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0814] text-[#f3effc]">
-      {/* Sticky Glass Navigation */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#0a0814]/80 backdrop-blur-md border-b border-purple-300/15">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <a href="#home" className="flex items-center gap-2.5 font-bold text-white tracking-tight">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="Nexora AI Logo" className="w-8 h-8 rounded-lg" />
+    <div className="min-h-screen bg-black text-white">
+      {/* Ultra-minimal T3-inspired sticky navigation */}
+      <header className="fixed top-0 inset-x-0 z-50 bg-black/80 backdrop-blur-xl border-b border-white/[0.08]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-4">
+          <a href="#home" className="flex items-center gap-2.5 font-semibold text-white tracking-tight text-sm">
+            <span className="w-7 h-7 rounded-lg bg-white text-black font-extrabold inline-flex items-center justify-center text-sm">
+              N
+            </span>
             <span>Nexora AI</span>
+            <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-mono text-neutral-400 border border-white/[0.1] bg-white/[0.03]">
+              v{manifest.latestVersion}
+            </span>
           </a>
 
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5 text-sm text-purple-100/80">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6 text-[13px] text-neutral-400">
             {NAV_LINKS.map((item) => (
-              <a key={item.href} href={item.href} className="hover:text-white transition">
+              <a key={item.href} href={item.href} className="hover:text-white transition-colors">
                 {item.label}
               </a>
             ))}
+          </nav>
+
+          <div className="hidden lg:flex items-center gap-2.5">
             <a
               href="https://github.com/tatheer583/nexora-downloads"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-white hover:bg-white/10 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] text-neutral-300 border border-white/[0.12] bg-white/[0.03] hover:bg-white/[0.08] hover:text-white transition"
             >
-              <Github className="w-4 h-4" />
+              <Github className="w-3.5 h-3.5" />
               GitHub
             </a>
-          </nav>
+            <a
+              href="#downloads"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[13px] font-semibold bg-white text-black hover:bg-neutral-200 transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Download
+            </a>
+          </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle navigation menu"
-            className="lg:hidden p-2 rounded-lg glass-panel text-white cursor-pointer"
+            className="lg:hidden p-2 rounded-lg border border-white/[0.12] bg-white/[0.03] text-white cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
         {mobileOpen && (
-          <div className="lg:hidden px-4 pb-4 pt-2 bg-[#100b1e] border-b border-purple-300/15 flex flex-col gap-2 text-sm">
+          <div className="lg:hidden px-4 pb-4 pt-2 bg-[#0a0a0a] border-b border-white/[0.08] flex flex-col gap-1.5 text-sm">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="px-3 py-2 rounded-lg text-purple-100 hover:bg-white/5"
+                className="px-3 py-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/[0.05]"
               >
                 {item.label}
               </a>
@@ -90,9 +118,9 @@ export const App: React.FC = () => {
               href="https://github.com/tatheer583/nexora-downloads"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-2 rounded-lg text-orange-300 font-medium inline-flex items-center gap-2"
+              className="px-3 py-2 rounded-lg text-white font-medium inline-flex items-center gap-2"
             >
-              <Github className="w-4 h-4" /> GitHub
+              <Github className="w-4 h-4" /> GitHub Releases
             </a>
           </div>
         )}
@@ -100,16 +128,14 @@ export const App: React.FC = () => {
 
       <main>
         <HeroSection manifest={manifest} />
-        <FeaturesSection />
         <DownloadsSection manifest={manifest} />
         <CliSection manifest={manifest} />
-        <InteractiveDemoSection />
-        <QuickStartSection manifest={manifest} />
-        <DocsSection />
-        <ChangelogAndFaqSection manifest={manifest} />
+        <FeaturesSection />
+        <Suspense fallback={<div className="py-16 text-center text-sm font-mono text-neutral-500">Loading interactive studio...</div>}>
+          <InteractiveDemoSection />
+          <DocsBundle manifest={manifest} />
+        </Suspense>
       </main>
-
-      <Footer manifest={manifest} />
     </div>
   );
 };
