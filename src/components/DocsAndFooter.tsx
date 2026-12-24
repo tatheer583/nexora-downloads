@@ -11,13 +11,13 @@ export const QuickStartSection: React.FC<{ manifest: ReleasesManifest }> = ({ ma
     },
     {
       num: '02',
-      title: '15-Second Company Profile Setup',
-      detail: 'Pick a starter template or paste your company description — Nexora auto-fills industry, services, and target markets offline.',
+      title: '2-Step Company & AI Provider Setup',
+      detail: 'Add your company profile, then sign in to Claude Code / Codex, plug in Gemini / OpenRouter / Ollama, or start offline — add or remove models anytime.',
     },
     {
       num: '03',
-      title: 'Run Workflows with Human Approval',
-      detail: 'Launch the offline demo or connect optional coding tools. Approve drafts manually and stay current with built-in auto-updates.',
+      title: 'Run Workflows & Heavy Colab GPU Tasks',
+      detail: 'Pick a guided workflow template, offload heavy ML/GPU jobs to Google Colab MCP or .ipynb, and approve drafts manually before sending.',
     },
   ];
 
