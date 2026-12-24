@@ -10,24 +10,24 @@
   "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/SHA256SUMS.txt",
   "platforms": {
     "windows-x64": {
-      "fileName": "NexoraAIDesktop-Setup-1.0.0-x64.exe",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/NexoraAIDesktop-Setup-1.0.0-x64.exe",
-      "sizeBytes": 117865472,
-      "sha256": "3D94D845335F8382FDE7F55A085F97E64ED6FB7BA24511A086B3F427E4E6D2BD",
+      "fileName": "NexoraAIDesktop-Setup-1.0.0-preview.1-x64.exe",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/NexoraAIDesktop-Setup-1.0.0-preview.1-x64.exe",
+      "sizeBytes": 117868032,
+      "sha256": "7BA6D424BDA11CCFCABE59820848498CDB85789436321B182B1B46A56DDDF99B",
       "signed": false
     },
     "cli-windows-zip": {
       "fileName": "nexora-cli-1.0.0-preview.1.zip",
       "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.zip",
       "sizeBytes": 47892,
-      "sha256": "944EACD828A51F9EA80CDAAA5179883DC45F80E1CCD55BCFFE6F7EC4B0B842A7",
+      "sha256": "8B5CB7B643167CBA46B08E2AACE22C7809EDADEAD37F29AED1A0134DAF0E406A",
       "signed": false
     },
     "cli-unix-tarball": {
       "fileName": "nexora-cli-1.0.0-preview.1.tar.gz",
       "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.tar.gz",
-      "sizeBytes": 47229,
-      "sha256": "EA7BD9135341A4C63EFB642D4DE850D143F433638F6481439A108E141115E282",
+      "sizeBytes": 47227,
+      "sha256": "538959D0652CD0A7198285E18990B949DD318E47BD8233F4AA7EC9956FD6EE02",
       "signed": false
     }
   }

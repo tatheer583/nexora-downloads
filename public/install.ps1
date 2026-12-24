@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 
 $Version = '1.0.0-preview.1'
 $ZipUrl = "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.zip"
-$ExpectedSha256 = '944EACD828A51F9EA80CDAAA5179883DC45F80E1CCD55BCFFE6F7EC4B0B842A7'
+$ExpectedSha256 = '8B5CB7B643167CBA46B08E2AACE22C7809EDADEAD37F29AED1A0134DAF0E406A'
 $InstallDir = if ($env:NEXORA_INSTALL_DIR) { $env:NEXORA_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'NexoraCLI' }
 
 $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
