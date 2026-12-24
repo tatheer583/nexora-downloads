@@ -23,10 +23,12 @@ export function detectVisitorPlatform(): PlatformKey {
 }
 
 const PREVIEW_TABS = [
-  { id: 'workspace', label: 'Workspace & Chat', file: 'screenshots/desktop-workspace-chat.png', caption: 'Pure-black local workspace with multi-agent chat, zero auto-send, and real token tracking.' },
-  { id: 'onboarding', label: '15s Company Setup', file: 'screenshots/desktop-onboarding.png', caption: 'Enter your company name & description — Nexora auto-fills industry, services, and target markets offline.' },
-  { id: 'workflow', label: 'Workflow Studio', file: 'screenshots/desktop-workflow.png', caption: 'Visual no-code workflow steps with cycle guards and immutable owner approvals.' },
-  { id: 'security', label: 'Security & Auto-Updates', file: 'screenshots/desktop-security-updates.png', caption: 'Sandboxed renderer, strict CSP, OS SafeStorage encryption, and SHA-256 verified auto-updates.' },
+  { id: 'workspace', label: 'Clean Chat', file: 'screenshots/desktop-workspace-chat.png', caption: 'Clutter-free pure-black workspace with dynamic model switcher, heavy-task Colab button, and top-corner back navigation.' },
+  { id: 'models', label: 'AI Models (Claude & Codex)', file: 'screenshots/desktop-models-hub.png', caption: 'Add, sign in to, or remove any AI provider freely: Claude Code, OpenAI Codex, Gemini, OpenRouter, Groq, Ollama, or custom endpoints.' },
+  { id: 'colab', label: 'Google Colab MCP', file: 'screenshots/desktop-colab-mcp.png', caption: 'Offload heavy GPU/ML/data work via live official googlecolab/colab-mcp bridge or zero-setup .ipynb export.' },
+  { id: 'onboarding', label: '2-Step Setup', file: 'screenshots/desktop-onboarding.png', caption: 'Set up your company profile & AI providers in seconds — with top-corner back navigation and offline auto-fill.' },
+  { id: 'workflow', label: 'Workflows', file: 'screenshots/desktop-workflow.png', caption: '1-click guided workflow templates, live run inspector, and immutable owner approvals.' },
+  { id: 'security', label: 'Security & Updates', file: 'screenshots/desktop-security-updates.png', caption: 'Sandboxed renderer, strict CSP, OS SafeStorage encryption, and SHA-256 verified auto-updates.' },
 ] as const;
 
 export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest }) => {

@@ -15,11 +15,9 @@
 
 Instead of scattering prompts across browser tabs or trusting cloud bots with unapproved actions, Nexora AI runs a **local-first, pure-black desktop workbench and CLI** backed by crash-safe WAL SQLite:
 
-- **15-Second Startup Company Setup:** Enter your company name and plain-English description (or pick a 1-click starter preset) and Nexora automatically extracts your industry, services, target markets, and website offline — syncing your company profile directly to every AI employee.
-- **Multi-Agent Workforce with Strict Human Governance:** 13 editable AI employee templates (inactive by default), visual no-code DAG workflow studio, and immutable version-bound owner approval gates (**Zero Auto-Send**).
-- **Authoritative Token & Cost Accounting:** Separates local Nexora runs from provider totals (UTC) and Google Colab hardware minutes, with transactional budget reservations and strict cost caps.
-- **Cross-Platform + Automatic Updates:** Native installers for **Windows x64 (`Setup.exe`)**, **Linux x64 (`.deb` + Portable `.tar.gz`)**, and **Nexora CLI** (`nexora update --apply`), all backed by a SHA-256 verified `update-manifest.json` feed.
-- **Commercial Two-Repository Architecture:** All closed-source code, backend licensing logic, and business operations stay private inside `tatheer583/TabX`, while verified public binaries, docs, and the official website publish automatically here via a restricted GitHub App.
+- **Zero Lock-In Pluggable AI Providers (Add / Sign In / Remove Freely):** Connect **Claude Code** (`claude auth login`), **OpenAI Codex** (`codex login`), **Google Gemini**, **OpenAI**, **Anthropic Claude**, **OpenRouter**, **Groq**, **DeepSeek**, **Local Ollama**, **T3 Code**, **Antigravity**, or **any custom OpenAI-compatible URL** — toggle or remove any model anytime (removing automatically wipes its OS-encrypted API key).
+- **Google Colab Heavy-Task Engine (Live MCP + `.ipynb` Fallback):** Offload heavy GPU/ML/data work to **Google Colab** via official `googlecolab/colab-mcp` live stdio bridge (with prerequisite detection & `mcp.json` generator) or zero-setup `.ipynb` notebook export + validated JSON import.
+- **Clutter-Free Studio UI & Guided Setup:** Pure-black (`#000000`) & crisp white (`#FFFFFF`) workspace with top-corner `← Back` navigation, 2-step onboarding with company description auto-fill, 1-click workflow templates, human approval gates (**Zero Auto-Send**), and SHA-256 verified automatic updates for **Windows x64** and **Linux x64**.
 
 ---
 
@@ -28,13 +26,19 @@ Instead of scattering prompts across browser tabs or trusting cloud bots with un
 ### Official Website (`https://tatheer583.github.io/nexora-downloads/`)
 ![Nexora AI Official Website Hero](public/screenshots/website-hero.png)
 
-### 15-Second Startup Company Setup & Auto-Fill from Description
-![Nexora AI Desktop 15-Second Startup Wizard](public/screenshots/desktop-onboarding.png)
+### Minimal 2-Step Company & AI Setup (With Top-Corner Back Navigation)
+![Nexora AI Desktop 2-Step Startup Wizard](public/screenshots/desktop-onboarding.png)
 
-### Pure-Black Main Workspace & Multi-Agent Chat
+### Clutter-Free Pure-Black Chat Workspace
 ![Nexora AI Desktop Workspace & Chat](public/screenshots/desktop-workspace-chat.png)
 
-### Visual Multi-Agent Workflow Studio & Step Inspector
+### Pluggable AI Models Hub (Claude Code, OpenAI Codex, OpenRouter, Groq, Ollama & Custom)
+![Nexora AI Dynamic Models Hub](public/screenshots/desktop-models-hub.png)
+
+### Google Colab Heavy-Task MCP & GPU Account Setup
+![Nexora AI Google Colab MCP](public/screenshots/desktop-colab-mcp.png)
+
+### Guided Workflows & Live Step Inspector
 ![Nexora AI Desktop Workflow Studio](public/screenshots/desktop-workflow.png)
 
 ### Security Posture & SHA-256 Verified Automatic Updates
