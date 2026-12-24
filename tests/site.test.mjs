@@ -42,6 +42,8 @@ test('dist build output contains all required public files and assets', () => {
     '.nojekyll',
     path.join('screenshots', 'desktop-onboarding.png'),
     path.join('screenshots', 'desktop-workspace-chat.png'),
+    path.join('screenshots', 'desktop-models-hub.png'),
+    path.join('screenshots', 'desktop-colab-mcp.png'),
     path.join('screenshots', 'desktop-workflow.png'),
     path.join('screenshots', 'desktop-security-updates.png'),
   ];
