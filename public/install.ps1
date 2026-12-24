@@ -2,9 +2,9 @@
 # Verifies SHA-256 before extracting. Requires Node.js >= 22.14 (built-in node:sqlite).
 $ErrorActionPreference = 'Stop'
 
-$Version = '1.0.0-preview.1'
-$ZipUrl = "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.zip"
-$ExpectedSha256 = '8B5CB7B643167CBA46B08E2AACE22C7809EDADEAD37F29AED1A0134DAF0E406A'
+$Version = '1.0.0-preview.2'
+$ZipUrl = "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.2/nexora-cli-1.0.0-preview.2.zip"
+$ExpectedSha256 = '7F8E044DDC1693F8DA3F930DDB30AC7034189C04886D70905856B5A68F5456A1'
 $InstallDir = if ($env:NEXORA_INSTALL_DIR) { $env:NEXORA_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'NexoraCLI' }
 
 $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
