@@ -107,6 +107,14 @@ test('releases.json schema, checksums, and platform honesty rules pass', () => {
   assert.equal(upd.platforms['windows-x64'].sha256, winX64.sha256);
   assert.equal(upd.platforms['cli-windows-zip'].sha256, releases.cli.windowsZip.sha256);
   assert.equal(upd.platforms['cli-unix-tarball'].sha256, releases.cli.unixTarball.sha256);
+  if (releases.desktop.linux?.available) {
+    assert.equal(upd.platforms['linux-x64-deb'].sha256, releases.desktop.linux.sha256);
+    assert.match(upd.platforms['linux-x64-deb'].downloadUrl, /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\//);
+    if (releases.desktop.linux.secondaryPackage) {
+      assert.equal(upd.platforms['linux-x64-tarball'].sha256, releases.desktop.linux.secondaryPackage.sha256);
+      assert.match(upd.platforms['linux-x64-tarball'].downloadUrl, /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\//);
+    }
+  }
   for (const key of ['windows-x64', 'cli-windows-zip', 'cli-unix-tarball']) {
     assert.match(
       upd.platforms[key].downloadUrl,

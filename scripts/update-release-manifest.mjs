@@ -66,6 +66,51 @@ if (args['desktop-win-x64-file'] && args['desktop-win-x64-sha256'] && args['desk
     sizeBytes: bytes,
     sizeLabel: formatSize(bytes),
     sha256: sha,
+    installSteps: [
+      `Download ${file} and verify its SHA-256 checksum against SHA256SUMS.txt.`,
+      'Run the installer (includes pure-black high-contrast UI and verified automatic updates).',
+      'Complete the 4-step setup wizard (defaults to Asia/Karachi; works 100% offline or with optional connectors).',
+    ],
+  };
+}
+
+if (args['desktop-linux-deb-file'] && args['desktop-linux-deb-sha256'] && args['desktop-linux-deb-bytes']) {
+  const debBytes = Number(args['desktop-linux-deb-bytes']);
+  const debFile = args['desktop-linux-deb-file'];
+  const debSha = args['desktop-linux-deb-sha256'].toUpperCase();
+  let secondaryPackage = null;
+  if (args['desktop-linux-tar-file'] && args['desktop-linux-tar-sha256'] && args['desktop-linux-tar-bytes']) {
+    const tarBytes = Number(args['desktop-linux-tar-bytes']);
+    const tarFile = args['desktop-linux-tar-file'];
+    const tarSha = args['desktop-linux-tar-sha256'].toUpperCase();
+    secondaryPackage = {
+      label: 'Portable Linux .tar.gz',
+      fileName: tarFile,
+      downloadUrl: `${repoBase}/${tarFile}`,
+      sizeBytes: tarBytes,
+      sizeLabel: formatSize(tarBytes),
+      sha256: tarSha,
+    };
+  }
+  manifest.desktop.linux = {
+    label: 'Linux (x64 · .deb & Portable)',
+    available: true,
+    preview: args.version.includes('-'),
+    signed,
+    fileName: debFile,
+    downloadUrl: `${repoBase}/${debFile}`,
+    sizeBytes: debBytes,
+    sizeLabel: formatSize(debBytes),
+    sha256: debSha,
+    secondaryPackage,
+    requirements: 'Ubuntu 22.04+, Debian 12+, Linux Mint, Pop!_OS (.deb) or any 64-bit x86_64 Linux distribution (.tar.gz). 4 GB RAM, 450 MB disk space.',
+    installSteps: [
+      `Debian / Ubuntu: download ${debFile}, verify sha256sum, then run: sudo apt install ./${debFile}`,
+      secondaryPackage
+        ? `Any Linux distro (Fedora / Arch / openSUSE): download ${secondaryPackage.fileName}, extract with tar -xzf ${secondaryPackage.fileName}, and run ./nexora-ai-desktop/install-desktop-entry.sh`
+        : 'Launch Nexora AI Desktop from your Applications menu.',
+      'Built-in verified auto-updater checks GitHub Releases automatically and verifies SHA-256 before installing updates.',
+    ],
   };
 }
 
@@ -136,6 +181,7 @@ fs.writeFileSync(releasesPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
 
 // Also write commercial auto-update feed (public/update-manifest.json)
 const winAsset = manifest.desktop['windows-x64'];
+const linuxAsset = manifest.desktop.linux;
 const updateManifest = {
   schemaVersion: 1,
   product: manifest.product,
@@ -154,6 +200,24 @@ const updateManifest = {
           sizeBytes: winAsset.sizeBytes,
           sha256: winAsset.sha256,
           signed: Boolean(winAsset.signed),
+        }
+      : null,
+    'linux-x64-deb': linuxAsset && linuxAsset.available && linuxAsset.downloadUrl
+      ? {
+          fileName: linuxAsset.fileName,
+          downloadUrl: linuxAsset.downloadUrl,
+          sizeBytes: linuxAsset.sizeBytes,
+          sha256: linuxAsset.sha256,
+          signed: Boolean(linuxAsset.signed),
+        }
+      : null,
+    'linux-x64-tarball': linuxAsset && linuxAsset.available && linuxAsset.secondaryPackage?.downloadUrl
+      ? {
+          fileName: linuxAsset.secondaryPackage.fileName,
+          downloadUrl: linuxAsset.secondaryPackage.downloadUrl,
+          sizeBytes: linuxAsset.secondaryPackage.sizeBytes,
+          sha256: linuxAsset.secondaryPackage.sha256,
+          signed: Boolean(linuxAsset.signed),
         }
       : null,
     'cli-windows-zip': {

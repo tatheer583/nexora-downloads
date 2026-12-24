@@ -96,6 +96,8 @@ jobs:
           }
 
           const winExe = assets.find((a) => /NexoraAIDesktop-Setup-.*-x64\.exe$/i.test(a.name));
+          const linuxDeb = assets.find((a) => /NexoraAIDesktop-.*-linux-amd64\.deb$/i.test(a.name));
+          const linuxTar = assets.find((a) => /NexoraAIDesktop-.*-linux-x64\.tar\.gz$/i.test(a.name));
           const cliZip = assets.find((a) => /nexora-cli-.*\.zip$/i.test(a.name));
           const cliTar = assets.find((a) => /nexora-cli-.*\.tar\.gz$/i.test(a.name));
 
@@ -113,6 +115,14 @@ jobs:
           if (winExe) {
             const sha = sumMap.get(winExe.name) || await sha256FromUrl(winExe.browser_download_url);
             cmdArgs.push('--desktop-win-x64-file', winExe.name, '--desktop-win-x64-sha256', sha, '--desktop-win-x64-bytes', String(winExe.size));
+          }
+          if (linuxDeb) {
+            const sha = sumMap.get(linuxDeb.name) || await sha256FromUrl(linuxDeb.browser_download_url);
+            cmdArgs.push('--desktop-linux-deb-file', linuxDeb.name, '--desktop-linux-deb-sha256', sha, '--desktop-linux-deb-bytes', String(linuxDeb.size));
+          }
+          if (linuxTar) {
+            const sha = sumMap.get(linuxTar.name) || await sha256FromUrl(linuxTar.browser_download_url);
+            cmdArgs.push('--desktop-linux-tar-file', linuxTar.name, '--desktop-linux-tar-sha256', sha, '--desktop-linux-tar-bytes', String(linuxTar.size));
           }
           if (cliZip) {
             const sha = sumMap.get(cliZip.name) || await sha256FromUrl(cliZip.browser_download_url);

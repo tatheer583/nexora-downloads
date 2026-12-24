@@ -8,6 +8,14 @@ export interface DesktopPlatformAsset {
   sizeBytes: number | null;
   sizeLabel: string;
   sha256: string | null;
+  secondaryPackage?: {
+    label: string;
+    fileName: string;
+    downloadUrl: string;
+    sizeBytes: number;
+    sizeLabel: string;
+    sha256: string;
+  } | null;
   requirements: string;
   installSteps: string[];
 }

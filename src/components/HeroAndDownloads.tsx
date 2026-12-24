@@ -298,6 +298,15 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
                   Installer Not Yet Available for {active.label}
                 </button>
               )}
+              {active.available && active.secondaryPackage?.downloadUrl && (
+                <a
+                  href={active.secondaryPackage.downloadUrl}
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-white/10 border border-purple-300/30 text-white hover:bg-white/15 transition"
+                >
+                  <Download className="w-4 h-4" />
+                  {active.secondaryPackage.label} ({active.secondaryPackage.sizeLabel})
+                </a>
+              )}
               <a
                 href={manifest.releaseTagUrl}
                 target="_blank"
