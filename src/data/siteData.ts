@@ -161,7 +161,8 @@ export const PRODUCT_FEATURES: FeatureItem[] = [
   { title: 'AI employee management', description: '13 editable templates plus plain-language & form employee creation. New profiles start inactive with minimal permissions, version history, rollback, and mid-run revocation.', status: 'Implemented', category: 'Workforce' },
   { title: 'Gemini integration', description: 'Supports Gemini Neon via T3 Code or Antigravity ACP plus direct Gemini API with exact usageMetadata accounting.', status: 'Implemented', category: 'Models' },
   { title: 'Antigravity integration', description: 'Detects standalone agy CLI, runs JSON-RPC over stdio (agy acp), and reads quota snapshots via agy usage --json.', status: 'Implemented', category: 'Tools' },
-  { title: 'Google Colab integration', description: 'Official googlecolab/colab-mcp dynamic discovery plus zero-bridge .ipynb export & validated result JSON import keeping GPU minutes separate from tokens.', status: 'Implemented', category: 'Cloud Compute' },
+  { title: 'Pluggable AI Models (Zero Lock-In)', description: 'Add, sign in to, toggle, or remove Claude Code, OpenAI Codex, Gemini, OpenAI, Anthropic, OpenRouter, Groq, DeepSeek, Ollama, or any custom endpoint.', status: 'Implemented', category: 'Models' },
+  { title: 'Google Colab integration', description: 'Live official googlecolab/colab-mcp stdio bridge (uvx + GPU/CPU account setup) plus zero-bridge .ipynb export & validated result JSON import.', status: 'Implemented', category: 'Cloud Compute' },
   { title: 'Codex integration', description: 'Optional provider slot with explicit owner opt-in; disabled by default when quota is unavailable and never invoked silently.', status: 'Optional / Policy-Gated', category: 'Models' },
   { title: 'Local and cloud execution', description: 'Orchestration, approvals, and WAL SQLite stay local on your laptop while heavy notebooks or model inference run remotely with clear host labels.', status: 'Implemented', category: 'Architecture' },
   { title: 'Real-time workflow monitoring', description: 'Connected workflow graph, synchronized step list, timeline inspector, pause, cancel, and first-class waiting/quota/reconciliation states.', status: 'Implemented', category: 'Workflows' },
@@ -189,7 +190,10 @@ export const CLI_COMMANDS: CliCommandDoc[] = [
   { cmd: 'nexora run --demo', summary: 'Run the labeled offline Dubai restaurant workflow (or pass a custom instruction string).', sampleOutput: 'Run run_a49c21 (waiting_for_owner) — [OFFLINE FIXTURE DEMO]\n  Posted eligible projects: 1\n  Speculative prospects:    1 (kept separate)\n  Closed notices rejected:  1\n  Duplicates skipped:       1\n  Pending proposal drafts:  1 (waiting for owner approval)\n  External messages sent:   0' },
   { cmd: 'nexora status', summary: 'Inspect active employees, posted projects vs prospects, pending approvals, runs, and schedule.', sampleOutput: 'Nexora Workspace Status — My Company (Asia/Karachi)\n  Emergency Pause:  Active\n  AI Employees:     3 active / 13 total\n  Opportunities:    1 posted open · 1 separate prospects · 1 closed rejected\n  Proposals:        1 pending approval · 0 approved (manual only)\n  Scheduler:        Manual only (disabled)' },
   { cmd: 'nexora usage', summary: 'Display reconciled token totals (Nexora runs vs Provider totals vs Colab minutes). Pass --fixture to verify accounting.', sampleOutput: 'Nexora Usage Summary (My Company)\n  Top Model Answer: B leads with 2,500 known tokens across 1 request(s).\n  Nexora Runs:      4,250 known tokens (1/4 unmetered)\n  Provider Totals:  T3/A=9,000 (2026-12-24 UTC)\n  Colab Runtime:    12 minutes (tracked separately from tokens)' },
-  { cmd: 'nexora help', summary: 'Show full command reference, global flags (--db, --json), and safety guarantees.', sampleOutput: 'Nexora AI CLI v1.0.0-preview.1 — AI Workforce & Multi-Agent Operations\nUSAGE: nexora <command> [options]\nGLOBAL OPTIONS: --db <path> | --json' },
+  { cmd: 'nexora models list', summary: 'List, add, enable, disable, or remove Claude Code, Codex, OpenRouter, Ollama, and custom models.', sampleOutput: 'User AI Models (2):\n  [enabled ] um_8a12c9f01b  Claude Code (claude_code / claude-sonnet-4-5) [default]\n  [enabled ] um_4f9b21e0a3  OpenRouter (openai_compatible / deepseek/deepseek-r1)' },
+  { cmd: 'nexora colab status', summary: 'Check uvx/Python/Git readiness for googlecolab/colab-mcp or export a zero-secret .ipynb heavy GPU task.', sampleOutput: 'Google Colab Heavy-Task Environment:\n  Live MCP Bridge:  Not connected (zero-bridge .ipynb ready)\n  uvx (uv):         Ready\n  Default Runtime:  T4' },
+  { cmd: 'nexora update --apply', summary: 'Download, verify SHA-256 checksum, and self-update Nexora CLI in place.', sampleOutput: 'Updated Nexora CLI to v1.0.0-preview.6 (SHA-256 verified).' },
+  { cmd: 'nexora help', summary: 'Show full command reference, global flags (--db, --json), and safety guarantees.', sampleOutput: 'Nexora AI CLI v1.0.0-preview.6 — AI Workforce & Multi-Agent Operations\nUSAGE: nexora <command> [options]\nGLOBAL OPTIONS: --db <path> | --json' },
 ];
 
 export interface DocArticle {
@@ -359,7 +363,11 @@ export const FAQ_ITEMS = [
     a: 'Never. This public repository (tatheer583/nexora-downloads) hosts only the public website, documentation, and approved release binaries. Your workspaces, SQLite database, secrets (Windows DPAPI safeStorage), and approvals remain strictly local on your machine.',
   },
   {
-    q: 'Can I use Google Colab without installing a local bridge?',
-    a: 'Yes. Nexora ships a built-in zero-bridge manual workflow: export a self-contained .ipynb job (with zero secrets), run it in Colab, and import the validated JSON result back into Nexora.',
+    q: 'Can I add or remove Claude Code, OpenAI Codex, OpenRouter, Groq, or Local Ollama?',
+    a: 'Yes. Open Connections -> AI Models to add, sign in to (claude auth login / codex login), toggle, or remove any provider freely. Removing a model wipes its OS-encrypted API key immediately.',
+  },
+  {
+    q: 'Can I use Google Colab for heavy GPU tasks via MCP or without installing a local bridge?',
+    a: 'Both are built in. Connect live via the official googlecolab/colab-mcp stdio bridge (uvx git+https://github.com/googlecolab/colab-mcp), or use the built-in zero-bridge .ipynb exporter (zero secrets embedded) and import validated result JSON back into Nexora.',
   },
 ];
