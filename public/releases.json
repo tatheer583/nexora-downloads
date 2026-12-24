@@ -1,27 +1,27 @@
 {
   "product": "Nexora AI",
   "company": "Nexora Digital Labs",
-  "latestVersion": "1.0.0-preview.5",
-  "tag": "v1.0.0-preview.5",
+  "latestVersion": "1.0.0-preview.6",
+  "tag": "v1.0.0-preview.6",
   "releaseStatus": "Preview (Unsigned Build)",
   "releaseDate": "2026-12-24",
   "releasesUrl": "https://github.com/tatheer583/nexora-downloads/releases",
-  "releaseTagUrl": "https://github.com/tatheer583/nexora-downloads/releases/tag/v1.0.0-preview.5",
-  "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.5/SHA256SUMS.txt",
+  "releaseTagUrl": "https://github.com/tatheer583/nexora-downloads/releases/tag/v1.0.0-preview.6",
+  "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.6/SHA256SUMS.txt",
   "desktop": {
     "windows-x64": {
       "label": "Windows (x64)",
       "available": true,
       "preview": true,
       "signed": false,
-      "fileName": "NexoraAIDesktop-Setup-1.0.0-preview.5-x64.exe",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.5/NexoraAIDesktop-Setup-1.0.0-preview.5-x64.exe",
-      "sizeBytes": 117885952,
+      "fileName": "NexoraAIDesktop-Setup-1.0.0-preview.6-x64.exe",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.6/NexoraAIDesktop-Setup-1.0.0-preview.6-x64.exe",
+      "sizeBytes": 117906432,
       "sizeLabel": "112.4 MB",
-      "sha256": "25D5B1828B1F50DF2DA3290E33F8EB156AEA771B6A326FEEABEC7801F79739BA",
+      "sha256": "ED1C70F01D4B0CEE7920F2A7C6D42EA0A876879071BF16D485A92893533654CD",
       "requirements": "Windows 10 or Windows 11 (64-bit x64), 4 GB RAM, 400 MB disk space. No Node, Python, Git, or Docker needed.",
       "installSteps": [
-        "Download NexoraAIDesktop-Setup-1.0.0-preview.5-x64.exe and verify its SHA-256 checksum against SHA256SUMS.txt.",
+        "Download NexoraAIDesktop-Setup-1.0.0-preview.6-x64.exe and verify its SHA-256 checksum against SHA256SUMS.txt.",
         "Run the installer (includes pure-black high-contrast UI and verified automatic updates).",
         "Complete the 4-step setup wizard (defaults to Asia/Karachi; works 100% offline or with optional connectors)."
       ]
@@ -61,44 +61,44 @@
       "available": true,
       "preview": true,
       "signed": false,
-      "fileName": "NexoraAIDesktop-1.0.0-preview.5-linux-amd64.deb",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.5/NexoraAIDesktop-1.0.0-preview.5-linux-amd64.deb",
-      "sizeBytes": 80422388,
+      "fileName": "NexoraAIDesktop-1.0.0-preview.6-linux-amd64.deb",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.6/NexoraAIDesktop-1.0.0-preview.6-linux-amd64.deb",
+      "sizeBytes": 80424848,
       "sizeLabel": "76.7 MB",
-      "sha256": "08D7EC439F20BE6F4FB4441E69B5F762A4D1C932A00688290C09DCFB62AC88F3",
+      "sha256": "B0BEB79DF6C6936B8EA15168720BCBB4F483A309887577FECF5D72D576B0F9E2",
       "secondaryPackage": {
         "label": "Portable Linux .tar.gz",
-        "fileName": "NexoraAIDesktop-1.0.0-preview.5-linux-x64.tar.gz",
-        "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.5/NexoraAIDesktop-1.0.0-preview.5-linux-x64.tar.gz",
-        "sizeBytes": 111137040,
+        "fileName": "NexoraAIDesktop-1.0.0-preview.6-linux-x64.tar.gz",
+        "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.6/NexoraAIDesktop-1.0.0-preview.6-linux-x64.tar.gz",
+        "sizeBytes": 111158373,
         "sizeLabel": "106.0 MB",
-        "sha256": "72AF0F4A851FEDCEBE51D178191FA80444C6251B642644F044B0290949EF5C1E"
+        "sha256": "E1C512868ECAAA82E2935C85F8D563B05FEC4D7593598D7432A6F3CC715237AA"
       },
       "requirements": "Ubuntu 22.04+, Debian 12+, Linux Mint, Pop!_OS (.deb) or any 64-bit x86_64 Linux distribution (.tar.gz). 4 GB RAM, 450 MB disk space.",
       "installSteps": [
-        "Debian / Ubuntu: download NexoraAIDesktop-1.0.0-preview.5-linux-amd64.deb, verify sha256sum, then run: sudo apt install ./NexoraAIDesktop-1.0.0-preview.5-linux-amd64.deb",
-        "Any Linux distro (Fedora / Arch / openSUSE): download NexoraAIDesktop-1.0.0-preview.5-linux-x64.tar.gz, extract with tar -xzf NexoraAIDesktop-1.0.0-preview.5-linux-x64.tar.gz, and run ./nexora-ai-desktop/install-desktop-entry.sh",
+        "Debian / Ubuntu: download NexoraAIDesktop-1.0.0-preview.6-linux-amd64.deb, verify sha256sum, then run: sudo apt install ./NexoraAIDesktop-1.0.0-preview.6-linux-amd64.deb",
+        "Any Linux distro (Fedora / Arch / openSUSE): download NexoraAIDesktop-1.0.0-preview.6-linux-x64.tar.gz, extract with tar -xzf NexoraAIDesktop-1.0.0-preview.6-linux-x64.tar.gz, and run ./nexora-ai-desktop/install-desktop-entry.sh",
         "Built-in verified auto-updater checks GitHub Releases automatically and verifies SHA-256 before installing updates."
       ]
     }
   },
   "cli": {
-    "version": "1.0.0-preview.5",
+    "version": "1.0.0-preview.6",
     "npmPublished": false,
     "nodeRequirement": "Node.js >= 22.14 (built-in node:sqlite)",
     "windowsZip": {
-      "fileName": "nexora-cli-1.0.0-preview.5.zip",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.5/nexora-cli-1.0.0-preview.5.zip",
-      "sizeBytes": 49301,
-      "sizeLabel": "48.1 KB",
-      "sha256": "9BA7C3C5A714E894D988733976EC9BDB15D78CDF5C3F847B60863F2442FAAF9E"
+      "fileName": "nexora-cli-1.0.0-preview.6.zip",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.6/nexora-cli-1.0.0-preview.6.zip",
+      "sizeBytes": 55041,
+      "sizeLabel": "53.8 KB",
+      "sha256": "F4BEE07C4E2B196FD67DF52C6B3F5AD2171226D4539157F716F790094F485E6F"
     },
     "unixTarball": {
-      "fileName": "nexora-cli-1.0.0-preview.5.tar.gz",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.5/nexora-cli-1.0.0-preview.5.tar.gz",
-      "sizeBytes": 48633,
-      "sizeLabel": "47.5 KB",
-      "sha256": "C98741FD8A1CF49A022B151237AC87ACD97D75A18902EF1148696C03306A32FC"
+      "fileName": "nexora-cli-1.0.0-preview.6.tar.gz",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.6/nexora-cli-1.0.0-preview.6.tar.gz",
+      "sizeBytes": 54376,
+      "sizeLabel": "53.1 KB",
+      "sha256": "BD2B386110B37B0303BF45E2F350EADE4DE32CA729867072408D7C05CA50046F"
     },
     "installScripts": {
       "powershell": "irm https://tatheer583.github.io/nexora-downloads/install.ps1 | iex",
@@ -106,6 +106,14 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.0-preview.6",
+      "date": "2026-12-24",
+      "status": "Preview (Unsigned Build)",
+      "highlights": [
+        "chore(release): prepare Nexora AI v1.0.0-preview.6 "
+      ]
+    },
     {
       "version": "1.0.0-preview.5",
       "date": "2026-12-24",
