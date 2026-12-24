@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 
 $Version = '1.0.0-preview.1'
-$ZipUrl = "https://github.com/tatheer583/nexora-downloads/releases/download/v$Version/nexora-cli-$Version.zip"
+$ZipUrl = "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.zip"
 $ExpectedSha256 = '687ED083AE33DA8230BB6114D3DF3529D18DC7C199789CF0C4067997FABD1DC8'
 $InstallDir = if ($env:NEXORA_INSTALL_DIR) { $env:NEXORA_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'NexoraCLI' }
 

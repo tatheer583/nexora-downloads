@@ -4,7 +4,7 @@
   "latestVersion": "1.0.0-preview.1",
   "tag": "v1.0.0-preview.1",
   "releaseStatus": "Preview (Unsigned Build)",
-  "releaseDate": "2026-12-25",
+  "releaseDate": "2026-12-24",
   "releasesUrl": "https://github.com/tatheer583/nexora-downloads/releases",
   "releaseTagUrl": "https://github.com/tatheer583/nexora-downloads/releases/tag/v1.0.0-preview.1",
   "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/SHA256SUMS.txt",
@@ -98,14 +98,10 @@
   "changelog": [
     {
       "version": "1.0.0-preview.1",
-      "date": "2026-12-25",
-      "status": "Preview (Unsigned)",
+      "date": "2026-12-24",
+      "status": "Preview (Unsigned Build)",
       "highlights": [
-        "First public Windows x64 Desktop preview installer (Electron 35 + local WAL SQLite + 4-step resumable onboarding wizard).",
-        "Real Nexora CLI package (nexora --version, init, doctor, agents, run, status, usage, help) with verified SHA-256 install scripts.",
-        "Authoritative token accounting engine separating Nexora runs, Provider totals (UTC), and Colab hardware minutes.",
-        "T3 Code outside-agent MCP connector, Antigravity ACP connector, and zero-bridge Google Colab .ipynb job exchange.",
-        "13 inactive-by-default AI employee templates, no-code workflow builder with cycle/permission checks, and immutable version-bound owner approvals."
+        "Published Nexora AI v1.0.0-preview.1 release assets and updated SHA-256 verification metadata."
       ]
     }
   ]
