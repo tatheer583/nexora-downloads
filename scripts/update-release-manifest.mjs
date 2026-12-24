@@ -118,13 +118,16 @@ if (args['cli-tar-file'] && args['cli-tar-sha256'] && args['cli-tar-bytes']) {
 }
 
 const existingIdx = manifest.changelog.findIndex((c) => c.version === args.version);
+const existingHighlights = existingIdx >= 0 ? manifest.changelog[existingIdx].highlights : [];
 const entry = {
   version: args.version,
   date: releaseDate,
   status: releaseStatus,
   highlights: args.highlights.length > 0
     ? args.highlights
-    : [`Published Nexora AI ${args.tag} release assets and updated SHA-256 verification metadata.`],
+    : (existingHighlights && existingHighlights.length > 0
+      ? existingHighlights
+      : [`Published Nexora AI ${args.tag} release assets and updated SHA-256 verification metadata.`]),
 };
 if (existingIdx >= 0) manifest.changelog[existingIdx] = entry;
 else manifest.changelog.unshift(entry);

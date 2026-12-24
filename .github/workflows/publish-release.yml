@@ -38,6 +38,8 @@ jobs:
     steps:
       - name: Checkout website repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
