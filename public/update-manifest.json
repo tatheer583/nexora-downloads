@@ -3,45 +3,45 @@
   "product": "Nexora AI",
   "company": "Nexora Digital Labs",
   "channel": "preview",
-  "latestVersion": "1.0.0-preview.3",
-  "tag": "v1.0.0-preview.3",
+  "latestVersion": "1.0.0-preview.4",
+  "tag": "v1.0.0-preview.4",
   "releasedAt": "2026-12-24",
-  "releaseNotesUrl": "https://github.com/tatheer583/nexora-downloads/releases/tag/v1.0.0-preview.3",
-  "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.3/SHA256SUMS.txt",
+  "releaseNotesUrl": "https://github.com/tatheer583/nexora-downloads/releases/tag/v1.0.0-preview.4",
+  "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.4/SHA256SUMS.txt",
   "platforms": {
     "windows-x64": {
-      "fileName": "NexoraAIDesktop-Setup-1.0.0-preview.3-x64.exe",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.3/NexoraAIDesktop-Setup-1.0.0-preview.3-x64.exe",
-      "sizeBytes": 117883392,
-      "sha256": "62448A6EE89AFD2F6A6C4370640FF02BD7CE2E6956EB10EEDCEC8376F708D9CA",
+      "fileName": "NexoraAIDesktop-Setup-1.0.0-preview.4-x64.exe",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.4/NexoraAIDesktop-Setup-1.0.0-preview.4-x64.exe",
+      "sizeBytes": 117884928,
+      "sha256": "4ED0E3AF51719E40096646DAC202A4A3A339A6095DAA6D17D25EA6920C57C0F8",
       "signed": false
     },
     "linux-x64-deb": {
-      "fileName": "NexoraAIDesktop-1.0.0-preview.3-linux-amd64.deb",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.3/NexoraAIDesktop-1.0.0-preview.3-linux-amd64.deb",
-      "sizeBytes": 80420216,
-      "sha256": "9AA38B322A90B789E3C0A49846A9093933547878D918DD8C917F97A3CA7AF427",
+      "fileName": "NexoraAIDesktop-1.0.0-preview.4-linux-amd64.deb",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.4/NexoraAIDesktop-1.0.0-preview.4-linux-amd64.deb",
+      "sizeBytes": 80405452,
+      "sha256": "501F7D2777C8FBB8D6505D5188AF38C7B7758FAD343E5D5B7616A4B7BDB942F9",
       "signed": false
     },
     "linux-x64-tarball": {
-      "fileName": "NexoraAIDesktop-1.0.0-preview.3-linux-x64.tar.gz",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.3/NexoraAIDesktop-1.0.0-preview.3-linux-x64.tar.gz",
-      "sizeBytes": 111134661,
-      "sha256": "3516A9F4DADE7618E5E2E283247A6B79E09CE2DC1A19799E3F28B55C5EC2C09E",
+      "fileName": "NexoraAIDesktop-1.0.0-preview.4-linux-x64.tar.gz",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.4/NexoraAIDesktop-1.0.0-preview.4-linux-x64.tar.gz",
+      "sizeBytes": 111138374,
+      "sha256": "5D9DF18179CC288B7A046189D6D409A83BB0A089B0C2BC055DD04F64F4BDC4D9",
       "signed": false
     },
     "cli-windows-zip": {
-      "fileName": "nexora-cli-1.0.0-preview.3.zip",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.3/nexora-cli-1.0.0-preview.3.zip",
-      "sizeBytes": 48824,
-      "sha256": "73BB4E1052E237CC05339A667ED56BF56C4C6AFF24680657A0983F51CBEF7AA6",
+      "fileName": "nexora-cli-1.0.0-preview.4.zip",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.4/nexora-cli-1.0.0-preview.4.zip",
+      "sizeBytes": 48873,
+      "sha256": "47093EE08A526D69D2F1EA8B26D382DAC6E949BE71831DC74B33A6B0F80769AC",
       "signed": false
     },
     "cli-unix-tarball": {
-      "fileName": "nexora-cli-1.0.0-preview.3.tar.gz",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.3/nexora-cli-1.0.0-preview.3.tar.gz",
-      "sizeBytes": 48159,
-      "sha256": "80B05EA41B9AC584542B4D4ADC573FA7C975CCF3900C90D060D257E1660955D9",
+      "fileName": "nexora-cli-1.0.0-preview.4.tar.gz",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.4/nexora-cli-1.0.0-preview.4.tar.gz",
+      "sizeBytes": 48208,
+      "sha256": "411195E1181C0F61F0A6277EEF32830E8B314B4310C7651126CCD4376C570CBD",
       "signed": false
     }
   }
