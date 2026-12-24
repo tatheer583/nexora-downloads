@@ -46,8 +46,9 @@ export const CliSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest 
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Command Line Interface</span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-1 text-white">Nexora CLI</h2>
           <p className="text-neutral-400 mt-2 max-w-2xl text-sm sm:text-base">
-            Fast terminal control for Windows, Linux, and macOS. Shared SQLite workspace, verified SHA-256 installers, and built-in{' '}
-            <code className="text-white">nexora update --apply</code> self-updates.
+            Fast terminal control for Windows, Linux, and macOS. Manage pluggable AI models (<code className="text-white">nexora models</code>),
+            export Google Colab GPU tasks (<code className="text-white">nexora colab</code>), and self-update via{' '}
+            <code className="text-white">nexora update --apply</code>.
           </p>
         </div>
         <span className="px-3 py-1.5 rounded-lg studio-card text-xs font-mono text-neutral-300">
