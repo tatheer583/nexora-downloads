@@ -101,11 +101,7 @@
       "date": "2026-12-24",
       "status": "Preview (Unsigned Build)",
       "highlights": [
-        "First public Windows x64 Desktop preview installer (Electron 35 + local WAL SQLite + 4-step resumable onboarding wizard).",
-        "Real Nexora CLI package (nexora --version, init, doctor, agents, run, status, usage, help) with verified SHA-256 install scripts.",
-        "Authoritative token accounting engine separating Nexora runs, Provider totals (UTC), and Colab hardware minutes.",
-        "T3 Code outside-agent MCP connector, Antigravity ACP connector, and zero-bridge Google Colab .ipynb job exchange.",
-        "13 inactive-by-default AI employee templates, no-code workflow builder with cycle/permission checks, and immutable version-bound owner approvals."
+        "Commercial preview release with Desktop, CLI, auto-update manifest, and licensing verifier"
       ]
     }
   ]
