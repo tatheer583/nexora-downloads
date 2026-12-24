@@ -134,6 +134,50 @@ else manifest.changelog.unshift(entry);
 
 fs.writeFileSync(releasesPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 
+// Also write commercial auto-update feed (public/update-manifest.json)
+const winAsset = manifest.desktop['windows-x64'];
+const updateManifest = {
+  schemaVersion: 1,
+  product: manifest.product,
+  company: manifest.company,
+  channel: args.version.includes('-') ? 'preview' : 'stable',
+  latestVersion: manifest.latestVersion,
+  tag: manifest.tag,
+  releasedAt: manifest.releaseDate,
+  releaseNotesUrl: manifest.releaseTagUrl,
+  checksumsUrl: manifest.checksumsUrl,
+  platforms: {
+    'windows-x64': winAsset && winAsset.available
+      ? {
+          fileName: winAsset.fileName,
+          downloadUrl: winAsset.downloadUrl,
+          sizeBytes: winAsset.sizeBytes,
+          sha256: winAsset.sha256,
+          signed: Boolean(winAsset.signed),
+        }
+      : null,
+    'cli-windows-zip': {
+      fileName: manifest.cli.windowsZip.fileName,
+      downloadUrl: manifest.cli.windowsZip.downloadUrl,
+      sizeBytes: manifest.cli.windowsZip.sizeBytes,
+      sha256: manifest.cli.windowsZip.sha256,
+      signed: false,
+    },
+    'cli-unix-tarball': {
+      fileName: manifest.cli.unixTarball.fileName,
+      downloadUrl: manifest.cli.unixTarball.downloadUrl,
+      sizeBytes: manifest.cli.unixTarball.sizeBytes,
+      sha256: manifest.cli.unixTarball.sha256,
+      signed: false,
+    },
+  },
+};
+fs.writeFileSync(
+  path.join(PUBLIC, 'update-manifest.json'),
+  `${JSON.stringify(updateManifest, null, 2)}\n`,
+  'utf8',
+);
+
 const sitemapPath = path.join(PUBLIC, 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   const sitemap = fs.readFileSync(sitemapPath, 'utf8').replace(

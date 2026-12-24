@@ -79,16 +79,16 @@
     "windowsZip": {
       "fileName": "nexora-cli-1.0.0-preview.1.zip",
       "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.zip",
-      "sizeBytes": 44609,
-      "sizeLabel": "43.6 KB",
-      "sha256": "687ED083AE33DA8230BB6114D3DF3529D18DC7C199789CF0C4067997FABD1DC8"
+      "sizeBytes": 47892,
+      "sizeLabel": "46.8 KB",
+      "sha256": "944EACD828A51F9EA80CDAAA5179883DC45F80E1CCD55BCFFE6F7EC4B0B842A7"
     },
     "unixTarball": {
       "fileName": "nexora-cli-1.0.0-preview.1.tar.gz",
       "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.1/nexora-cli-1.0.0-preview.1.tar.gz",
-      "sizeBytes": 44365,
-      "sizeLabel": "43.3 KB",
-      "sha256": "BFC7F7EB4A0C0EA9BBB7A4292329F8A119916E9215BD2EB207F3E0A6ECA6CAA3"
+      "sizeBytes": 47229,
+      "sizeLabel": "46.1 KB",
+      "sha256": "EA7BD9135341A4C63EFB642D4DE850D143F433638F6481439A108E141115E282"
     },
     "installScripts": {
       "powershell": "irm https://tatheer583.github.io/nexora-downloads/install.ps1 | iex",

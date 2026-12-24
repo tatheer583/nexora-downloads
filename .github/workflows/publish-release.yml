@@ -139,7 +139,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/releases.json public/install.ps1 public/install.sh public/sitemap.xml
+          git add public/releases.json public/update-manifest.json public/install.ps1 public/install.sh public/sitemap.xml
           if ! git diff --cached --quiet; then
             git commit -m "chore(release): sync metadata and SHA-256 checksums for ${{ github.event.release.tag_name || github.event.client_payload.tag || inputs.tag }}"
             git push origin HEAD:main

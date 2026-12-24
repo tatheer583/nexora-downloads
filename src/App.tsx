@@ -18,7 +18,9 @@ const NAV_LINKS = [
 ];
 
 export const App: React.FC = () => {
-  const [manifest, setManifest] = useState<ReleasesManifest>(FALLBACK_MANIFEST);
+  const [manifest, setManifest] = useState<ReleasesManifest>(
+    typeof __INITIAL_RELEASES_MANIFEST__ !== 'undefined' ? __INITIAL_RELEASES_MANIFEST__ : FALLBACK_MANIFEST,
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {

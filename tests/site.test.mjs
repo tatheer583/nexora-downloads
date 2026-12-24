@@ -34,6 +34,7 @@ test('dist build output contains all required public files and assets', () => {
     '404.html',
     'favicon.svg',
     'releases.json',
+    'update-manifest.json',
     'install.ps1',
     'install.sh',
     'robots.txt',
@@ -98,6 +99,21 @@ test('releases.json schema, checksums, and platform honesty rules pass', () => {
   assert.ok(ps1.includes(releases.cli.windowsZip.sha256), 'install.ps1 SHA-256 mismatch');
   assert.ok(sh.includes(`VERSION="${releases.cli.version}"`), 'install.sh version mismatch');
   assert.ok(sh.includes(releases.cli.unixTarball.sha256), 'install.sh SHA-256 mismatch');
+
+  // Commercial auto-update manifest must match releases.json & enforce trusted HTTPS GitHub Releases origin
+  const upd = JSON.parse(fs.readFileSync(path.join(DIST, 'update-manifest.json'), 'utf8'));
+  assert.equal(upd.latestVersion, releases.latestVersion);
+  assert.equal(upd.tag, releases.tag);
+  assert.equal(upd.platforms['windows-x64'].sha256, winX64.sha256);
+  assert.equal(upd.platforms['cli-windows-zip'].sha256, releases.cli.windowsZip.sha256);
+  assert.equal(upd.platforms['cli-unix-tarball'].sha256, releases.cli.unixTarball.sha256);
+  for (const key of ['windows-x64', 'cli-windows-zip', 'cli-unix-tarball']) {
+    assert.match(
+      upd.platforms[key].downloadUrl,
+      /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\//,
+      `update-manifest ${key} must use trusted HTTPS GitHub Releases origin`,
+    );
+  }
 });
 
 test('no private data, secrets, or sensitive references exist in public/ or dist/', () => {
