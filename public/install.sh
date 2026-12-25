@@ -3,9 +3,9 @@
 # Verifies SHA-256 before extracting. Requires Node.js >= 22.14 (built-in node:sqlite).
 set -euo pipefail
 
-VERSION="1.0.0-preview.7"
-TARBALL_URL="https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.7/nexora-cli-1.0.0-preview.7.tar.gz"
-EXPECTED_SHA256="4820D43EE4B4BA2B4C60748A527A551727243A11E96C0255C4EBC2A92A57D9A0"
+VERSION="1.0.0-preview.8"
+TARBALL_URL="https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.8/nexora-cli-1.0.0-preview.8.tar.gz"
+EXPECTED_SHA256="C5095BD74691E2CBD7CB46F1A09191F92C79CBAB8A6529F1C51E5DA6826F7471"
 INSTALL_DIR="${NEXORA_INSTALL_DIR:-${HOME}/.local/share/nexora-cli}"
 BIN_DIR="${NEXORA_BIN_DIR:-${HOME}/.local/bin}"
 
