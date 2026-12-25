@@ -368,16 +368,34 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-5 rounded-xl bg-black border border-white/[0.08]">
-            <h4 className="text-sm font-semibold text-white mb-3">Quick Installation Steps</h4>
-            <ol className="space-y-3 text-sm text-neutral-300 list-decimal list-inside">
-              {active.installSteps.map((step, idx) => (
-                <li key={idx} className="leading-relaxed">{step}</li>
-              ))}
-            </ol>
-            <div className="mt-5 pt-4 border-t border-white/[0.08] text-xs text-neutral-400">
-              All local SQLite workspaces are stored outside the app install directory so automatic updates never erase your data.
+          <div className="lg:col-span-5 space-y-4">
+            <div className="p-5 rounded-xl bg-black border border-white/[0.08]">
+              <h4 className="text-sm font-semibold text-white mb-3">Quick Installation Steps</h4>
+              <ol className="space-y-3 text-sm text-neutral-300 list-decimal list-inside">
+                {active.installSteps.map((step, idx) => (
+                  <li key={idx} className="leading-relaxed">{step}</li>
+                ))}
+              </ol>
+              <div className="mt-4 pt-3 border-t border-white/[0.08] text-xs text-neutral-400">
+                Laptop-friendly: auto-scales for 1366×768 screens, caps memory cleanly, throttles in background, and preserves your local SQLite data on every update.
+              </div>
             </div>
+
+            {selected === 'windows-x64' && active.available && !active.signed && (
+              <div className="p-4 rounded-xl bg-amber-500/[0.07] border border-amber-500/30 text-xs text-amber-100 space-y-2">
+                <div className="font-semibold text-amber-300 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>See &ldquo;Windows protected your PC&rdquo;?</span>
+                </div>
+                <p className="text-neutral-300 leading-relaxed">
+                  Windows Defender SmartScreen shows this notice on every new unsigned preview <code className="text-white">.exe</code> until a commercial Authenticode certificate is attached.
+                </p>
+                <ol className="list-decimal list-inside space-y-1 text-neutral-200">
+                  <li>Verify the <strong>SHA-256 checksum</strong> above matches your downloaded file.</li>
+                  <li>Click <strong>More info</strong> → <strong>Run anyway</strong> to install cleanly.</li>
+                </ol>
+              </div>
+            )}
           </div>
         </div>
       </div>
