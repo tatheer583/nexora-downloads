@@ -1,12 +1,17 @@
-# Running Heavy GPU / ML Tasks on Google Colab
+# Google Colab Data-Only Job Exchange (Community Preview)
 
-Offload heavy workloads to **Google Colab** (CPU, Tesla T4 GPU, or NVIDIA L4 GPU) right from Nexora AI Desktop or Nexora CLI.
+> **Live `colab-mcp` Subprocess Execution: On `HOLD` in Community Preview.**  
+> Spawning live `googlecolab/colab-mcp` processes is intentionally disabled fail-closed in this Community Preview build.
 
-## Option A: Live Official `googlecolab/colab-mcp` Bridge
-1. Ensure `uv` is installed (`pip install uv`).
-2. Open **Connections → ☁ Google Colab (Heavy Tasks)** in Nexora AI Desktop.
-3. Choose your default hardware (`CPU`, `T4 GPU`, or `L4 GPU`) and click **Open Google Colab & Sign In ↗**.
-4. Click **Connect Colab MCP** to connect via `uvx git+https://github.com/googlecolab/colab-mcp` and view live Colab tools.
+## Data-Only Job JSON Exchange (Available Today)
+Nexora AI supports a strictly scoped, **data-only JSON** workflow with zero embedded `.ipynb` notebooks or executable code cells:
 
-## Option B: Zero-Setup `.ipynb` Heavy-Task Export
-Click **☁ Heavy Task → Colab** from Chat (or run `nexora colab export --runtime t4`) to generate a self-contained `.ipynb` notebook with zero secrets embedded, run Cells 1–3 in Google Colab, and import the validated result JSON back into Nexora.
+1. **Export Job JSON:** Use **Connections → Google Colab → Export a Colab job** in Desktop or run `nexora colab export --runtime cpu --title "Task" --out ./job.json` in CLI.
+   - Only strictly allowlisted fields (`schemaVersion`, job identifiers, `title`, `objective`, `runtimePreference`, optional `market`, and clean `https://` `sourceReferences`) are written to a new `.json` file (`0600` exclusive write).
+   - Review all text before sharing; never include secrets or private credentials.
+2. **Import Validated Result JSON:** Paste or import the result JSON in Desktop.
+   - Unknown or mismatched workspace/job/step/attempt IDs and duplicate imports are rejected.
+   - Any imported `approved` flag is unconditionally stripped; results are staged for manual owner review.
+   - Colab GPU/CPU runtime minutes are tracked separately from AI token counts.
+
+See [docs/colab-mcp-heavy-tasks.md](./colab-mcp-heavy-tasks.md) and [docs/colab-notebook-schema.md](./colab-notebook-schema.md) for the exact schema and boundaries.
