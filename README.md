@@ -9,6 +9,18 @@
 
 ---
 
+## Nexora on your phone
+
+[Open My tasks](https://tatheer583.github.io/nexora-downloads/?mobile) in a phone browser. Create a task or import a Desktop Markdown export (up to 64 KB). Select ChatGPT, Claude or Gemini for that task. **Copy brief** puts the instructions on your clipboard. Open the chosen app, paste the brief yourself, and verify the answer before marking the task done.
+
+Tasks stay in browser storage on this device. Clearing site data removes them. Export important notes first. Keep confidential information out of this public website. Desktop accounts, model credentials and approvals do not sync to the phone.
+
+<img src="public/screenshots/mobile-tasks.png" width="270" alt="Task progress and filters on a phone"> <img src="public/screenshots/mobile-brief.png" width="270" alt="Editing a mobile task and choosing an AI app">
+
+Screenshots use sample tasks in Chrome at a 390 px phone viewport.
+
+
+
 ## About This Project
 
 **Nexora AI** solves a core problem for modern founders, developers, and agencies: coordinating multiple AI employees, research pipelines, proposals, projects, and coding tools **without losing control of privacy, spending, or external actions**.

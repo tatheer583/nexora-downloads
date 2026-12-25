@@ -21,6 +21,7 @@ const DocsBundle = lazy(() =>
 );
 
 const NAV_LINKS = [
+  { label: 'Mobile', href: '?mobile' },
   { label: 'Features', href: '#features' },
   { label: 'Downloads', href: '#downloads' },
   { label: 'CLI', href: '#cli' },
@@ -54,7 +55,7 @@ export const App: React.FC = () => {
     <div className="min-h-screen bg-black text-white">
       {/* Ultra-minimal T3-inspired sticky navigation */}
       <header className="fixed top-0 inset-x-0 z-50 bg-black/80 backdrop-blur-xl border-b border-white/[0.08]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-2">
           <a href="#home" className="flex items-center gap-2.5 font-semibold text-white tracking-tight text-sm">
             <span className="w-7 h-7 rounded-lg bg-white text-black font-extrabold inline-flex items-center justify-center text-sm">
               N
@@ -92,6 +93,7 @@ export const App: React.FC = () => {
             </a>
           </div>
 
+          <a href="?mobile" className="lg:hidden ml-auto px-3 py-3 text-sm rounded-xl bg-white text-black">My tasks</a>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
