@@ -34,6 +34,8 @@ concurrency:
 
 jobs:
   sync-and-build:
+    # This unsigned preview has a manual manifest. Never advance the legacy live feed for it.
+    if: (github.event.release.tag_name || github.event.client_payload.tag || inputs.tag) != 'v1.0.1-preview.9'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout website repository
