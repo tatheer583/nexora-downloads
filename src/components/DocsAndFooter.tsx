@@ -6,8 +6,8 @@ export const QuickStartSection: React.FC<{ manifest: ReleasesManifest }> = ({ ma
   const steps = [
     {
       num: '01',
-      title: `Install v${manifest.latestVersion} Preview or Build Apache-2.0 Source`,
-      detail: `Verify SHA-256 on the existing unsigned v${manifest.latestVersion} installer, or clone Desktop/ and CLI/ to build the new Apache-2.0 Community Preview source with Node.js >= 24.`,
+      title: `Install Unsigned v${manifest.latestVersion} Preview or Build Source`,
+      detail: `Back up any closed workspace, verify SHA-256 against SHA256SUMS.txt on the unsigned v${manifest.latestVersion} package, or build Desktop/ and CLI/ from the Apache-2.0 source with Node.js >= 24.`,
     },
     {
       num: '02',
@@ -220,7 +220,8 @@ export const Footer: React.FC<{ manifest: ReleasesManifest }> = ({ manifest }) =
             <Github className="w-3.5 h-3.5" /> Releases
           </a>
           <a href={`${import.meta.env.BASE_URL}releases.json`} className="hover:text-white">releases.json</a>
-          <a href={`${import.meta.env.BASE_URL}update-manifest.json`} className="hover:text-white">update-manifest.json</a>
+          <a href={`${import.meta.env.BASE_URL}community-manifest.json`} className="hover:text-white">community-manifest.json</a>
+          <a href={`${import.meta.env.BASE_URL}update-manifest.json`} className="hover:text-white">update-manifest.json (legacy)</a>
           <a
             href="https://github.com/tatheer583/nexora-downloads/blob/main/COMMUNITY_LICENSE_SCOPE.md"
             target="_blank"

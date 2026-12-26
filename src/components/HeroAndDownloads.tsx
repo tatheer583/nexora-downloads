@@ -64,7 +64,7 @@ export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest
         <div className="max-w-3xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.12] bg-[#0a0a0a] text-xs font-mono text-neutral-300 mb-6">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span>Existing v{manifest.latestVersion} Preview Installers · New Apache-2.0 Community Source</span>
+            <span>Unsigned Community Preview v{manifest.latestVersion} · Manual Install Only · Apache-2.0 Source</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.04em] leading-[1.03] text-white">
@@ -72,9 +72,9 @@ export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Built for Windows, Linux, and your terminal. Download the unchanged <strong className="text-neutral-200">v{manifest.latestVersion}</strong> unsigned preview installers below,
-            or build the new <strong className="text-neutral-200">Apache-2.0 Community Preview source</strong> (<code className="text-neutral-200">Desktop/</code>, <code className="text-neutral-200">CLI/</code>)
-            featuring human approvals, data-only Colab JSON exchange, optional loopback Local Ollama, and external providers on <code className="text-amber-300">HOLD</code>.
+            Built for Windows, Linux, and your terminal from the reviewed <strong className="text-neutral-200">Apache-2.0 Community Preview source</strong> (<code className="text-neutral-200">Desktop/</code>, <code className="text-neutral-200">CLI/</code>).
+            Download unsigned <strong className="text-neutral-200">v{manifest.latestVersion}</strong> packages with SHA-256 verification and LGPL-2.1 FFmpeg corresponding source —
+            featuring human approvals, data-only Colab JSON exchange, optional uncertified loopback Ollama, disabled live auto-updates, and external providers on <code className="text-amber-300">HOLD</code>.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -155,7 +155,7 @@ export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest
                 <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
               </div>
               <span className="text-[11px] font-mono text-neutral-400">
-                Nexora AI Desktop · v{manifest.latestVersion} · {currentShot.label}
+                Nexora AI Desktop · UI Reference (v1.0.0-preview.8) · {currentShot.label}
               </span>
               <span className="text-[11px] font-mono text-emerald-400">Pure Black UI</span>
             </div>
@@ -171,7 +171,7 @@ export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest
             </div>
             <div className="px-4 py-2.5 border-t border-white/[0.08] bg-[#0a0a0a] text-xs text-neutral-400 flex flex-wrap items-center justify-between gap-2">
               <span>{currentShot.caption}</span>
-              <span className="font-mono text-neutral-500">Captured from existing v{manifest.latestVersion} preview</span>
+              <span className="font-mono text-neutral-500">Captured from earlier v1.0.0-preview.8 build</span>
             </div>
           </div>
         </div>
@@ -179,10 +179,10 @@ export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest
         {/* Minimal Platform & Scope Strip */}
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
           {[
-            { title: `v${manifest.latestVersion} Binaries`, sub: 'Unchanged unsigned preview' },
+            { title: `v${manifest.latestVersion} Prerelease`, sub: 'Unsigned · Manual install' },
             { title: 'Apache-2.0 Source', sub: 'Desktop/, CLI/ & 11 docs' },
-            { title: 'Providers on HOLD', sub: 'Offline + loopback Ollama' },
-            { title: 'Colab JSON Only', sub: 'Zero .ipynb · Zero Auto-Send' },
+            { title: 'Providers on HOLD', sub: 'Offline + uncertified Ollama' },
+            { title: 'Colab JSON Only', sub: 'Zero .ipynb · Auto-update off' },
           ].map((item) => (
             <div key={item.title} className="p-4 rounded-xl studio-card text-center">
               <div className="text-sm font-semibold text-white">{item.title}</div>
@@ -219,12 +219,12 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
     <section id="downloads" className="py-20 max-w-6xl mx-auto px-4 sm:px-6 border-b border-white/[0.08]">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Existing Preview Installers vs. Community Source</span>
+          <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Unsigned Community Prerelease · Manual Install Only</span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-1 text-white">
-            Download Existing v{manifest.latestVersion} Installers
+            Download Community Preview v{manifest.latestVersion}
           </h2>
           <p className="text-neutral-400 mt-2 max-w-2xl text-sm sm:text-base">
-            The installers below are the previously published, unchanged unsigned <code className="text-white">v{manifest.latestVersion}</code> preview binaries on GitHub Releases (not covered by Apache-2.0). New Community Preview binaries built from the scoped Apache-2.0 source tree are pending separate release approval.
+            Built from the reviewed Apache-2.0 community source tree (<code className="text-white">Desktop/</code>, <code className="text-white">CLI/</code>). Always verify SHA-256 checksums against <code className="text-white">SHA256SUMS.txt</code> (integrity only, not publisher identity) and back up your closed workspace before upgrading. Live automatic updates remain disabled.
           </p>
         </div>
         <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl studio-card text-xs font-mono text-neutral-300">
@@ -233,22 +233,30 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
         </div>
       </div>
 
-      {/* Explicit Two-Track Distinction Banner */}
+      {/* Explicit Licensing, FFmpeg Source & Disclosed Limitations Banner */}
       <div className="mb-6 grid md:grid-cols-2 gap-3.5 text-xs">
-        <div className="p-4 rounded-xl bg-[#0d0d0d] border border-white/[0.12] space-y-1.5">
-          <div className="font-mono uppercase tracking-wider text-neutral-300 font-semibold">
-            Track 1 — Existing v{manifest.latestVersion} Preview Installers (Unchanged Downloads)
+        <div className="p-4 rounded-xl bg-[#0d0d0d] border border-white/[0.12] space-y-2">
+          <div className="font-mono uppercase tracking-wider text-neutral-200 font-semibold">
+            Source License, Notices &amp; LGPL-2.1 FFmpeg Source
           </div>
           <p className="text-neutral-400 leading-relaxed">
-            Pre-existing unsigned Windows (<code className="text-neutral-200">.exe</code>), Linux (<code className="text-neutral-200">.deb</code> / <code className="text-neutral-200">.tar.gz</code>), and CLI archives hosted on GitHub Releases with verified SHA-256 checksums. Excluded from the Apache-2.0 source grant.
+            First-party community source is under <a href="https://github.com/tatheer583/nexora-downloads/blob/v1.0.1-preview.9/COMMUNITY_LICENSE_SCOPE.md" target="_blank" rel="noopener noreferrer" className="underline text-white hover:text-neutral-200">Apache-2.0</a>; third-party software retains its own licenses (<a href={manifest.ffmpegNotice?.noticesUrl || 'https://github.com/tatheer583/nexora-downloads/blob/v1.0.1-preview.9/THIRD_PARTY_NOTICES.md'} target="_blank" rel="noopener noreferrer" className="underline text-white hover:text-neutral-200">THIRD_PARTY_NOTICES.md</a> · <a href="https://github.com/tatheer583/nexora-downloads/blob/v1.0.1-preview.9/sbom-community.json" target="_blank" rel="noopener noreferrer" className="underline text-white hover:text-neutral-200">SBOM</a>).
+            Desktop dynamically links official non-proprietary Chromium FFmpeg under <a href={manifest.ffmpegNotice?.lgplUrl || 'https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html'} target="_blank" rel="noopener noreferrer" className="underline text-white hover:text-neutral-200">GNU LGPL v2.1+</a>; matching source archive:{' '}
+            {manifest.ffmpegNotice ? (
+              <a href={manifest.ffmpegNotice.sourceArchiveUrl} className="underline text-emerald-300 hover:text-emerald-200 break-all">
+                {manifest.ffmpegNotice.sourceArchive} ({manifest.ffmpegNotice.sourceArchiveSizeLabel})
+              </a>
+            ) : (
+              <code className="text-neutral-200">ffmpeg-source-electron-v45.8.2-chromium-9db86ce5.tar.gz</code>
+            )}. Standalone CLI bundles no FFmpeg.
           </p>
         </div>
-        <div className="p-4 rounded-xl bg-amber-500/[0.06] border border-amber-500/30 space-y-1.5">
+        <div className="p-4 rounded-xl bg-amber-500/[0.06] border border-amber-500/30 space-y-2">
           <div className="font-mono uppercase tracking-wider text-amber-300 font-semibold">
-            Track 2 — New Apache-2.0 Community Preview Source (Build From Source)
+            Disclosed Preview Limitations &amp; Scope
           </div>
           <p className="text-neutral-300 leading-relaxed">
-            Covers <code className="text-white">Desktop/</code>, <code className="text-white">CLI/</code>, and 11 community docs (<a href="https://github.com/tatheer583/nexora-downloads/blob/main/COMMUNITY_LICENSE_SCOPE.md" target="_blank" rel="noopener noreferrer" className="underline text-white hover:text-amber-200">COMMUNITY_LICENSE_SCOPE.md</a>). External AI APIs, subscription CLIs, live <code className="text-white">colab-mcp</code>, and live update downloads are fail-closed (<strong>HOLD</strong>); ships deterministic offline engine, data-only Colab JSON (zero <code className="text-white">.ipynb</code>), and optional loopback Local Ollama (<code className="text-white">OLLAMA_NO_CLOUD=1</code>).
+            Windows packages are <strong>unsigned</strong> (SmartScreen may warn or block; Windows portable ZIP is not published). Hosted Windows x64 and Ubuntu 22.04 x64 acceptance passed; <strong>physical interactive Windows installation, physical Linux desktops, Wayland, and KDE KWallet remain unverified</strong>. Optional loopback Local Ollama is <strong>uncertified</strong> (<code className="text-white">OLLAMA_NO_CLOUD=1</code>). External AI providers remain on <strong>HOLD</strong>, Google Colab is <strong>JSON-only</strong>, and live automatic updates remain disabled (legacy <code className="text-white">update-manifest.json</code> stays on <code className="text-white">preview.8</code>).
           </p>
         </div>
       </div>
@@ -301,7 +309,7 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
               {active.available && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono bg-white/[0.06] text-neutral-200 border border-white/[0.14]">
                   <RefreshCw className="w-3 h-3" />
-                  Existing v{manifest.latestVersion} Binary
+                  Manual Install Only
                 </span>
               )}
               {active.available && !active.signed && (
@@ -398,7 +406,7 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
                 ))}
               </ol>
               <div className="mt-4 pt-3 border-t border-white/[0.08] text-xs text-neutral-400">
-                Laptop-friendly: auto-scales for 1366×768 screens, caps memory cleanly, throttles in background, and preserves your local SQLite data on every update.
+                Your local SQLite database stays outside the install directory and is preserved across upgrades and uninstalls; back up your closed workspace before upgrading manually.
               </div>
             </div>
 
@@ -406,14 +414,14 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
               <div className="p-4 rounded-xl bg-amber-500/[0.07] border border-amber-500/30 text-xs text-amber-100 space-y-2">
                 <div className="font-semibold text-amber-300 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>See &ldquo;Windows protected your PC&rdquo;?</span>
+                  <span>Unsigned Windows Build — SmartScreen Notice</span>
                 </div>
                 <p className="text-neutral-300 leading-relaxed">
-                  Windows Defender SmartScreen shows this notice on every new unsigned preview <code className="text-white">.exe</code> until a commercial Authenticode certificate is attached.
+                  This preview <code className="text-white">.exe</code> is not Authenticode-signed, so Windows Defender SmartScreen may warn or block installation. Keep Windows Defender and SmartScreen protections enabled.
                 </p>
                 <ol className="list-decimal list-inside space-y-1 text-neutral-200">
-                  <li>Verify the <strong>SHA-256 checksum</strong> above matches your downloaded file.</li>
-                  <li>Click <strong>More info</strong> → <strong>Run anyway</strong> to install cleanly.</li>
+                  <li>Verify the <strong>SHA-256 checksum</strong> above against <code className="text-white">SHA256SUMS.txt</code> (integrity check only, not publisher authentication).</li>
+                  <li>Physical interactive Windows setup remains unverified; stop immediately if antivirus flags malware.</li>
                 </ol>
               </div>
             )}

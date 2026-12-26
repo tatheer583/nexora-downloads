@@ -30,6 +30,17 @@ export interface ReleasesManifest {
   releasesUrl: string;
   releaseTagUrl: string;
   checksumsUrl: string;
+  communityManifestUrl?: string;
+  ffmpegNotice?: {
+    text: string;
+    sourceArchive: string;
+    sourceArchiveUrl: string;
+    sourceArchiveBytes: number;
+    sourceArchiveSizeLabel: string;
+    sourceArchiveSha256: string;
+    lgplUrl: string;
+    noticesUrl: string;
+  };
   desktop: Record<'windows-x64' | 'windows-arm64' | 'macos' | 'linux', DesktopPlatformAsset>;
   cli: {
     version: string;
@@ -183,7 +194,7 @@ export interface CliCommandDoc {
 }
 
 export const CLI_COMMANDS: CliCommandDoc[] = [
-  { cmd: 'nexora --version', summary: 'Print the installed Nexora CLI version.', sampleOutput: 'nexora 1.0.0-preview.8' },
+  { cmd: 'nexora --version', summary: 'Print the installed Nexora CLI version.', sampleOutput: 'nexora 1.0.1-preview.9' },
   { cmd: 'nexora init', summary: 'Initialize local OS app-data SQLite workspace, 13 inactive employee templates, and default workflow.', sampleOutput: 'Initialized Nexora workspace "My Company" (Asia/Karachi)\nEmployees: 13 seeded (all inactive by default)\nSafety:    Manual owner approval required · Zero auto-send' },
   { cmd: 'nexora doctor', summary: 'Passive local diagnostics for Node.js, SQLite integrity, offline engine, and held connector status (zero network calls).', sampleOutput: 'Nexora Doctor (passive local status · Node v24.19.0)\nSQLite: integrity=ok | schema=v4\n  - offline_fixture  ready=true   status=ready\n  - local_ollama     status=optional (loopback only)\n  - external routes  status=HOLD (fail-closed in Community Preview)' },
   { cmd: 'nexora agents', summary: 'List AI employees with system role, active/inactive/revoked state, tool count, and version.', sampleOutput: 'AI Employees in "My Company" (13 total):\n  - Company Manager          role=manager   status=inactive tools=1  v1\n  - Opportunity Researcher   role=member    status=inactive tools=1  v1\n  - Eligibility Checker      role=reviewer  status=inactive tools=1  v1\n  - Proposal Writer          role=member    status=inactive tools=1  v1' },
@@ -211,10 +222,10 @@ export const DOC_ARTICLES: DocArticle[] = [
     id: 'introduction',
     title: 'Introduction & Scope',
     category: 'Getting Started',
-    summary: 'How the existing v1.0.0-preview.8 installers and the new Apache-2.0 Community Preview source relate.',
+    summary: 'How the unsigned Community Preview v1.0.1-preview.9 builds, Apache-2.0 community source, and earlier preview.8 releases relate.',
     body: [
       'Nexora AI is a local-first AI workforce management and multi-agent orchestration workspace operated by Muhammad Tatheer (individual operator, Pakistan; working names Nexora AI and Nexora Digital Labs — no corporate incorporation asserted).',
-      'This repository separates two distinct scopes: (1) existing unsigned v1.0.0-preview.8 binaries hosted on GitHub Releases (unchanged downloads, excluded from Apache-2.0), and (2) the new Apache-2.0 Community Preview source tree (Desktop/, CLI/, and 11 community docs in docs/; see COMMUNITY_LICENSE_SCOPE.md).',
+      'This repository separates two distinct scopes: (1) the Apache-2.0 Community Preview source tree (Desktop/, CLI/, and 11 community docs in docs/; see COMMUNITY_LICENSE_SCOPE.md) used to build unsigned Community Preview v1.0.1-preview.9, and (2) the release portal website (src/, public/) and earlier historical preview.1–preview.8 binaries (preserved untouched on GitHub Releases, excluded from Apache-2.0). Third-party software retains its own licenses (see THIRD_PARTY_NOTICES.md and LGPL-2.1 FFmpeg corresponding source).',
       'Every consequential action — external messages, proposals, spending, and workflow approvals — requires explicit owner approval with zero auto-send.',
     ],
   },
@@ -222,20 +233,20 @@ export const DOC_ARTICLES: DocArticle[] = [
     id: 'system-requirements',
     title: 'System requirements',
     category: 'Getting Started',
-    summary: 'Hardware and runtime requirements for existing preview installers and building Community Preview source.',
+    summary: 'Hardware and runtime requirements for Community Preview v1.0.1-preview.9 packages and building from source.',
     body: [
-      'Existing v1.0.0-preview.8 Desktop installers (Windows x64 .exe, Linux x64 .deb / .tar.gz): 64-bit OS, 4 GB RAM minimum (8 GB recommended), 450 MB disk space. No Node, Python, Git, or Docker needed.',
-      'Building the Apache-2.0 Community Preview source (Desktop/ on Electron 45 + CLI/): Node.js >= 24 (uses built-in node:sqlite with zero native C++ addons). Standalone published CLI archives require Node.js >= 22.14.',
+      'Community Preview v1.0.1-preview.9 Desktop packages (Windows x64 .exe, Linux x64 .deb / .tar.gz): 64-bit OS, 4 GB RAM minimum (8 GB recommended), 450 MB disk space. No Node, Python, Git, or Docker needed. Automated hosted checks covered Windows x64 and Ubuntu 22.04 x64 (Xvfb + GNOME Keyring); physical interactive Windows setup, physical Linux desktops, Wayland, and KDE KWallet remain unverified.',
+      'Building the Apache-2.0 Community Preview source (Desktop/ on Electron 45.8.2 + CLI/): Node.js >= 24 (uses built-in node:sqlite with zero native C++ addons). Standalone published CLI archives require Node.js >= 22.14.',
     ],
   },
   {
     id: 'desktop-installation',
     title: 'Desktop installation & source build',
     category: 'Getting Started',
-    summary: 'Verify SHA-256 on existing v1.0.0-preview.8 installers or build the Apache-2.0 Community Preview source locally.',
+    summary: 'Verify SHA-256 on unsigned v1.0.1-preview.9 packages or build the Apache-2.0 Community Preview source locally.',
     body: [
-      'For the unchanged existing v1.0.0-preview.8 Windows/Linux installers, download from GitHub Releases and always verify the SHA-256 checksum against SHA256SUMS.txt before running (unsigned preview builds trigger Windows SmartScreen).',
-      'To build and test the new Apache-2.0 Community Preview source locally, run npm ci --ignore-scripts inside Desktop/ followed by build and offline tests. Local SQLite data is stored outside the install directory in %APPDATA%\\Nexora AI Desktop\\nexora-desktop.db (Windows) or ~/.config/Nexora AI Desktop/nexora-desktop.db (Linux).',
+      'Back up your closed workspace before upgrading, download the v1.0.1-preview.9 package from GitHub Releases, and verify the SHA-256 checksum against SHA256SUMS.txt (confirming file integrity only, not publisher identity). Unsigned Windows builds may trigger SmartScreen; keep Defender and SmartScreen protections enabled.',
+      'To build and test the Apache-2.0 Community Preview source locally, run npm ci --ignore-scripts inside Desktop/ followed by build and offline tests (for packaging, supply the matching official Electron 45.8.2 non-proprietary Chromium FFmpeg binary via NEXORA_CHROMIUM_FFMPEG_FILE). Local SQLite data stays outside the install directory in %APPDATA%\\Nexora AI Desktop\\nexora-desktop.db (Windows) or ~/.config/Nexora AI Desktop/nexora-desktop.db (Linux).',
     ],
     code: 'cd Desktop && npm ci --ignore-scripts && npm run typecheck && node scripts/build.mjs && node --test tests/*.test.mjs',
   },
@@ -243,9 +254,9 @@ export const DOC_ARTICLES: DocArticle[] = [
     id: 'cli-installation',
     title: 'CLI installation',
     category: 'Getting Started',
-    summary: 'Install existing v1.0.0-preview.8 CLI with SHA-256 verification or build CLI/ from the Apache-2.0 source.',
+    summary: 'Install v1.0.1-preview.9 CLI with SHA-256 verification or build CLI/ from the Apache-2.0 source.',
     body: [
-      'The PowerShell and Bash scripts in the CLI section download the unchanged pinned v1.0.0-preview.8 GitHub Release archive, verify its SHA-256 checksum, and install into your user directory.',
+      'The PowerShell and Bash scripts in the CLI section download the pinned v1.0.1-preview.9 GitHub Release archive, verify its SHA-256 checksum, and install into your user directory. The standalone CLI bundles zero FFmpeg or npm runtime dependencies.',
       'To run the Apache-2.0 Community Preview CLI source directly, keep Desktop/ and CLI/ as sibling directories and run node scripts/build.mjs inside CLI/. Nexora CLI is not published to the npm registry.',
     ],
     code: 'irm https://tatheer583.github.io/nexora-downloads/install.ps1 | iex\nnexora --version && nexora doctor',
@@ -329,12 +340,12 @@ export const DOC_ARTICLES: DocArticle[] = [
     id: 'updating-nexora',
     title: 'Updating Nexora & offline manifest checks',
     category: 'Maintenance',
-    summary: 'How updates differ between existing preview.8 binaries and the Community Preview source.',
+    summary: 'Manual installation only: live automatic updates are disabled in Community Preview.',
     body: [
-      'In the Apache-2.0 Community Preview source, live background update checks, downloads, and self-apply are intentionally on HOLD until a signed release pipeline is authorized. Inspect a local update manifest offline using nexora update --check --manifest ./update-manifest.json.',
-      'Before installing any future verified release, create a SQLite backup from Settings -> Create Verified SQLite Backup. User data stays outside the install folder in %APPDATA%\\Nexora AI Desktop\\ (Windows) or ~/.config/Nexora AI Desktop/ (Linux).',
+      'In Community Preview v1.0.1-preview.9, live background update checks, downloads, and self-apply remain intentionally disabled (HOLD), and the legacy update-manifest.json feed stays pinned on v1.0.0-preview.8. Download community-manifest.json to inspect the preview.9 release manifest offline using nexora update --check --manifest ./community-manifest.json.',
+      'Before installing any release manually, create a SQLite backup from Settings -> Create Verified SQLite Backup and close the app. User data stays outside the install folder in %APPDATA%\\Nexora AI Desktop\\ (Windows) or ~/.config/Nexora AI Desktop/ (Linux).',
     ],
-    code: 'nexora update --check --manifest ./update-manifest.json',
+    code: 'nexora update --check --manifest ./community-manifest.json',
   },
   {
     id: 'uninstalling-nexora',
@@ -350,8 +361,8 @@ export const DOC_ARTICLES: DocArticle[] = [
 
 export const FAQ_ITEMS = [
   {
-    q: 'What is the difference between the v1.0.0-preview.8 downloads and the new Apache-2.0 Community Preview source?',
-    a: 'The v1.0.0-preview.8 installers on GitHub Releases are the existing, unchanged unsigned preview binaries (excluded from Apache-2.0). The new Apache-2.0 Community Preview source tree (Desktop/, CLI/, and 11 community docs listed in COMMUNITY_LICENSE_SCOPE.md) is the hardened local-first codebase where external AI providers, live colab-mcp, and live auto-updates are held fail-closed (HOLD), Colab exchange is data-only JSON, and Local Ollama is optional loopback-only. New community binaries are held pending separate release approval.',
+    q: 'How does Community Preview v1.0.1-preview.9 differ from earlier v1.0.0-preview.8 releases?',
+    a: 'Community Preview v1.0.1-preview.9 is built from the reviewed Apache-2.0 community source tree (Desktop/, CLI/, and 11 community docs in COMMUNITY_LICENSE_SCOPE.md) with official non-proprietary Chromium FFmpeg (LGPL-2.1 corresponding source included), aligned Desktop and CLI versions, and disabled live auto-updates. External AI providers and live colab-mcp remain fail-closed (HOLD), Google Colab is JSON-only, and Local Ollama is optional and uncertified. Earlier v1.0.0-preview.1–preview.8 releases and the legacy update-manifest.json feed remain untouched on GitHub Releases.',
   },
   {
     q: 'Does Nexora AI ever send emails, bids, or spend API money automatically?',

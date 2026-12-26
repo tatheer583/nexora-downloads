@@ -1,29 +1,40 @@
 {
   "product": "Nexora AI",
   "company": "Nexora Digital Labs",
-  "latestVersion": "1.0.0-preview.8",
-  "tag": "v1.0.0-preview.8",
-  "releaseStatus": "Preview (Unsigned Build)",
-  "releaseDate": "2026-12-25",
+  "latestVersion": "1.0.1-preview.9",
+  "tag": "v1.0.1-preview.9",
+  "releaseStatus": "Community Preview (Unsigned Build)",
+  "releaseDate": "2026-12-26",
   "releasesUrl": "https://github.com/tatheer583/nexora-downloads/releases",
-  "releaseTagUrl": "https://github.com/tatheer583/nexora-downloads/releases/tag/v1.0.0-preview.8",
-  "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.8/SHA256SUMS.txt",
+  "releaseTagUrl": "https://github.com/tatheer583/nexora-downloads/releases/tag/v1.0.1-preview.9",
+  "checksumsUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/SHA256SUMS.txt",
+  "communityManifestUrl": "https://tatheer583.github.io/nexora-downloads/community-manifest.json",
+  "ffmpegNotice": {
+    "text": "Nexora AI Desktop dynamically links libraries from the FFmpeg project (official Electron v45.8.2 non-proprietary Chromium build) licensed under GNU LGPL v2.1 or later. You may replace these libraries with compatible modified versions. The standalone CLI does not bundle FFmpeg.",
+    "sourceArchive": "ffmpeg-source-electron-v45.8.2-chromium-9db86ce5.tar.gz",
+    "sourceArchiveUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/ffmpeg-source-electron-v45.8.2-chromium-9db86ce5.tar.gz",
+    "sourceArchiveBytes": 18708321,
+    "sourceArchiveSizeLabel": "17.8 MB",
+    "sourceArchiveSha256": "2CF85CBCB6AEBF3EF542CDE7549CA5C96686A9F1B12DDD933E67CA7A3237DBAD",
+    "lgplUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/LGPL-2.1.txt",
+    "noticesUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/THIRD_PARTY_NOTICES.md"
+  },
   "desktop": {
     "windows-x64": {
       "label": "Windows (x64)",
       "available": true,
       "preview": true,
       "signed": false,
-      "fileName": "NexoraAIDesktop-Setup-1.0.0-preview.8-x64.exe",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.8/NexoraAIDesktop-Setup-1.0.0-preview.8-x64.exe",
-      "sizeBytes": 117919232,
-      "sizeLabel": "112.5 MB",
-      "sha256": "631182E84EA303709EDD679E56B79BDD724F13A4579F90AD125B4C9C39D83957",
-      "requirements": "Windows 10 or Windows 11 (64-bit x64), 4 GB RAM, 400 MB disk space. No Node, Python, Git, or Docker needed.",
+      "fileName": "NexoraAIDesktop-Setup-1.0.1-preview.9-x64.exe",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/NexoraAIDesktop-Setup-1.0.1-preview.9-x64.exe",
+      "sizeBytes": 159948800,
+      "sizeLabel": "152.5 MB",
+      "sha256": "60822EDED48FC6A526039B2C2FF991E16B2159985196108A5F89C95EDABAB172",
+      "requirements": "Windows 10 or Windows 11 (64-bit x64), 4 GB RAM, 450 MB disk space. No Node, Python, Git, or Docker needed. Windows portable ZIP is not published.",
       "installSteps": [
-        "Download NexoraAIDesktop-Setup-1.0.0-preview.8-x64.exe and verify its SHA-256 checksum against SHA256SUMS.txt.",
-        "Run the installer (includes pure-black high-contrast UI and verified automatic updates).",
-        "Complete the 4-step setup wizard (defaults to Asia/Karachi; works 100% offline or with optional connectors)."
+        "Back up your closed local workspace before upgrading, download NexoraAIDesktop-Setup-1.0.1-preview.9-x64.exe, and verify SHA-256 against SHA256SUMS.txt (confirming file integrity only, not publisher identity).",
+        "Unsigned preview: Windows SmartScreen may warn or block installation; physical interactive setup remains unverified. Keep Windows Defender and SmartScreen protections enabled.",
+        "Manual installation only: live automatic updates remain disabled in Community Preview (the legacy preview.8 feed stays separate)."
       ]
     },
     "windows-arm64": {
@@ -61,44 +72,44 @@
       "available": true,
       "preview": true,
       "signed": false,
-      "fileName": "NexoraAIDesktop-1.0.0-preview.8-linux-amd64.deb",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.8/NexoraAIDesktop-1.0.0-preview.8-linux-amd64.deb",
-      "sizeBytes": 80435764,
-      "sizeLabel": "76.7 MB",
-      "sha256": "2BC6BA95694D66F2759B5C3E781ABBC1B0FCA61B1C62E86BA34C045A42BDF4EA",
+      "fileName": "NexoraAIDesktop-1.0.1-preview.9-linux-amd64.deb",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/NexoraAIDesktop-1.0.1-preview.9-linux-amd64.deb",
+      "sizeBytes": 127872010,
+      "sizeLabel": "121.9 MB",
+      "sha256": "046E4C4F89FCE6D842848B77DF54B6E3539F16F5D50CCD25F0C4AFF1A55D2228",
       "secondaryPackage": {
         "label": "Portable Linux .tar.gz",
-        "fileName": "NexoraAIDesktop-1.0.0-preview.8-linux-x64.tar.gz",
-        "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.8/NexoraAIDesktop-1.0.0-preview.8-linux-x64.tar.gz",
-        "sizeBytes": 111170054,
-        "sizeLabel": "106.0 MB",
-        "sha256": "8739604887C6E8B826F236BB46BBF857DE2BF371DF3B938D62D894108CF97862"
+        "fileName": "NexoraAIDesktop-1.0.1-preview.9-linux-x64.tar.gz",
+        "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/NexoraAIDesktop-1.0.1-preview.9-linux-x64.tar.gz",
+        "sizeBytes": 127864285,
+        "sizeLabel": "121.9 MB",
+        "sha256": "591220640D82085EC645BC216A1E1195A1B3820A1A2C1195D5F0EC7F8ED95E69"
       },
-      "requirements": "Ubuntu 22.04+, Debian 12+, Linux Mint, Pop!_OS (.deb) or any 64-bit x86_64 Linux distribution (.tar.gz). 4 GB RAM, 450 MB disk space.",
+      "requirements": "Ubuntu 22.04+, Debian 12+, Linux Mint, Pop!_OS (.deb) or 64-bit x86_64 Linux (.tar.gz). 4 GB RAM, 450 MB disk space. Automated Ubuntu 22.04 Xvfb + GNOME Keyring checks passed; physical Linux desktops, Wayland, and KDE KWallet remain unverified.",
       "installSteps": [
-        "Debian / Ubuntu: download NexoraAIDesktop-1.0.0-preview.8-linux-amd64.deb, verify sha256sum, then run: sudo apt install ./NexoraAIDesktop-1.0.0-preview.8-linux-amd64.deb",
-        "Any Linux distro (Fedora / Arch / openSUSE): download NexoraAIDesktop-1.0.0-preview.8-linux-x64.tar.gz, extract with tar -xzf NexoraAIDesktop-1.0.0-preview.8-linux-x64.tar.gz, and run ./nexora-ai-desktop/install-desktop-entry.sh",
-        "Built-in verified auto-updater checks GitHub Releases automatically and verifies SHA-256 before installing updates."
+        "Back up your closed workspace, download NexoraAIDesktop-1.0.1-preview.9-linux-amd64.deb (or the portable .tar.gz), and verify SHA-256 against SHA256SUMS.txt.",
+        "Debian / Ubuntu: run sudo apt install ./NexoraAIDesktop-1.0.1-preview.9-linux-amd64.deb. Portable archive: extract with tar -xzf NexoraAIDesktop-1.0.1-preview.9-linux-x64.tar.gz and run ./nexora-ai-desktop/install-desktop-entry.sh.",
+        "Keep the Chromium sandbox and OS keyring enabled. Manual installation only: live automatic updates remain disabled in Community Preview."
       ]
     }
   },
   "cli": {
-    "version": "1.0.0-preview.8",
+    "version": "1.0.1-preview.9",
     "npmPublished": false,
     "nodeRequirement": "Node.js >= 22.14 (built-in node:sqlite)",
     "windowsZip": {
-      "fileName": "nexora-cli-1.0.0-preview.8.zip",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.8/nexora-cli-1.0.0-preview.8.zip",
-      "sizeBytes": 71236,
-      "sizeLabel": "69.6 KB",
-      "sha256": "915AE6891D3C0013291193CC2AEF3E0343405ACCF815D9CCC4887E5CD6A4CEEF"
+      "fileName": "nexora-cli-1.0.1-preview.9.zip",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/nexora-cli-1.0.1-preview.9.zip",
+      "sizeBytes": 76783,
+      "sizeLabel": "75.0 KB",
+      "sha256": "1BE439D5CF5F97987E4E051652A520156428A09C5D068368990C22ADC0E223ED"
     },
     "unixTarball": {
-      "fileName": "nexora-cli-1.0.0-preview.8.tar.gz",
-      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.0-preview.8/nexora-cli-1.0.0-preview.8.tar.gz",
-      "sizeBytes": 70575,
-      "sizeLabel": "68.9 KB",
-      "sha256": "C5095BD74691E2CBD7CB46F1A09191F92C79CBAB8A6529F1C51E5DA6826F7471"
+      "fileName": "nexora-cli-1.0.1-preview.9.tar.gz",
+      "downloadUrl": "https://github.com/tatheer583/nexora-downloads/releases/download/v1.0.1-preview.9/nexora-cli-1.0.1-preview.9.tar.gz",
+      "sizeBytes": 74000,
+      "sizeLabel": "72.3 KB",
+      "sha256": "82139DC193108A3B31736FF75F7C11689CD1427633E52DEF9AE81C854DBE2CAF"
     },
     "installScripts": {
       "powershell": "irm https://tatheer583.github.io/nexora-downloads/install.ps1 | iex",
@@ -106,6 +117,17 @@
     }
   },
   "changelog": [
+    {
+      "version": "1.0.1-preview.9",
+      "date": "2026-12-26",
+      "status": "Community Preview (Unsigned Build)",
+      "highlights": [
+        "Unsigned Community Preview built from reviewed Apache-2.0 source (commit bfc9703) with aligned Desktop and CLI versions, package notices, and CycloneDX 1.5 SBOM.",
+        "Desktop uses official Electron v45.8.2 non-proprietary Chromium FFmpeg (LGPL-2.1-or-later) accompanied by the matching FFmpeg corresponding-source archive; standalone CLI bundles no FFmpeg.",
+        "Manual installation only — live automatic updates remain disabled and the legacy preview.8 feed stays separate. Hosted Windows x64 (6/6) and Ubuntu 22.04 x64 (9/9) acceptance passed (52/52 tests each).",
+        "Disclosed limitations: unsigned Windows installer (SmartScreen), unverified physical interactive Windows setup and physical Linux/Wayland/KDE KWallet desktops, uncertified Local Ollama, external AI providers on HOLD, and Google Colab JSON-only exchange."
+      ]
+    },
     {
       "version": "1.0.0-preview.8",
       "date": "2026-12-25",
