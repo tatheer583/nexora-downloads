@@ -183,13 +183,17 @@ test('Official Chromium non-proprietary FFmpeg replacement, LGPL-2.1 notices, an
 
   // Fail-closed check: @electron/packager v20 async afterExtract hook rejects non-matching (proprietary Chrome) ffmpeg binary
   const tmpDir = fs.mkdtempSync(path.join(root, '.ffmpeg-hook-'));
+  const prevFfmpegOverride = process.env.NEXORA_CHROMIUM_FFMPEG_FILE;
   try {
+    delete process.env.NEXORA_CHROMIUM_FFMPEG_FILE;
     fs.writeFileSync(path.join(tmpDir, 'ffmpeg.dll'), Buffer.from('not-chromium-ffmpeg'));
     await assert.rejects(
       packagerConfig.afterExtract[0]({ buildPath: tmpDir, electronVersion: '45.8.2', platform: 'win32', arch: 'x64' }),
       /Refusing to package proprietary Chrome FFmpeg/,
     );
   } finally {
+    if (prevFfmpegOverride === undefined) delete process.env.NEXORA_CHROMIUM_FFMPEG_FILE;
+    else process.env.NEXORA_CHROMIUM_FFMPEG_FILE = prevFfmpegOverride;
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
