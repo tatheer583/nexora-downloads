@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +35,7 @@ test('dist build output contains all required public files and assets', () => {
     '404.html',
     'favicon.svg',
     'releases.json',
+    'community-manifest.json',
     'update-manifest.json',
     'install.ps1',
     'install.sh',
@@ -104,21 +106,40 @@ test('releases.json schema, checksums, and platform honesty rules pass', () => {
   assert.ok(sh.includes(`VERSION="${releases.cli.version}"`), 'install.sh version mismatch');
   assert.ok(sh.includes(releases.cli.unixTarball.sha256), 'install.sh SHA-256 mismatch');
 
-  // Commercial auto-update manifest must match releases.json & enforce trusted HTTPS GitHub Releases origin
-  const upd = JSON.parse(fs.readFileSync(path.join(DIST, 'update-manifest.json'), 'utf8'));
-  assert.equal(upd.latestVersion, releases.latestVersion);
-  assert.equal(upd.tag, releases.tag);
-  assert.equal(upd.platforms['windows-x64'].sha256, winX64.sha256);
-  assert.equal(upd.platforms['cli-windows-zip'].sha256, releases.cli.windowsZip.sha256);
-  assert.equal(upd.platforms['cli-unix-tarball'].sha256, releases.cli.unixTarball.sha256);
+  // Community manual manifest must match releases.json & enforce trusted HTTPS GitHub Releases origin
+  const community = JSON.parse(fs.readFileSync(path.join(DIST, 'community-manifest.json'), 'utf8'));
+  assert.equal(community.latestVersion, releases.latestVersion);
+  assert.equal(community.tag, releases.tag);
+  assert.equal(community.platforms['windows-x64'].sha256, winX64.sha256);
+  assert.equal(community.platforms['windows-x64'].sizeBytes, winX64.sizeBytes);
+  assert.equal(community.platforms['cli-windows-zip'].sha256, releases.cli.windowsZip.sha256);
+  assert.equal(community.platforms['cli-unix-tarball'].sha256, releases.cli.unixTarball.sha256);
   if (releases.desktop.linux?.available) {
-    assert.equal(upd.platforms['linux-x64-deb'].sha256, releases.desktop.linux.sha256);
-    assert.match(upd.platforms['linux-x64-deb'].downloadUrl, /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\//);
+    assert.equal(community.platforms['linux-x64-deb'].sha256, releases.desktop.linux.sha256);
+    assert.match(community.platforms['linux-x64-deb'].downloadUrl, /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\//);
     if (releases.desktop.linux.secondaryPackage) {
-      assert.equal(upd.platforms['linux-x64-tarball'].sha256, releases.desktop.linux.secondaryPackage.sha256);
-      assert.match(upd.platforms['linux-x64-tarball'].downloadUrl, /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\//);
+      assert.equal(community.platforms['linux-x64-tarball'].sha256, releases.desktop.linux.secondaryPackage.sha256);
+      assert.match(community.platforms['linux-x64-tarball'].downloadUrl, /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\//);
     }
   }
+  for (const key of ['windows-x64', 'linux-x64-deb', 'linux-x64-tarball', 'cli-windows-zip', 'cli-unix-tarball']) {
+    assert.match(
+      community.platforms[key].downloadUrl,
+      /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\//,
+      `community-manifest ${key} must use trusted HTTPS GitHub Releases origin`,
+    );
+  }
+  assert.equal(releases.ffmpegNotice.sourceArchive, 'ffmpeg-source-electron-v45.8.2-chromium-9db86ce5.tar.gz');
+  assert.match(releases.ffmpegNotice.sourceArchiveUrl, /^https:\/\/github\.com\/tatheer583\/nexora-downloads\/releases\/download\/v1\.0\.1-preview\.9\//);
+  assert.doesNotMatch(JSON.stringify(releases), /win32-x64\.zip/i, 'Inventory-only Windows portable ZIP must not be published');
+  assert.doesNotMatch(JSON.stringify(community), /win32-x64\.zip/i, 'Inventory-only Windows portable ZIP must not be in community manifest');
+
+  // Legacy auto-update feed must stay frozen on preview.8 so live automatic updates remain disabled for 1.0.1-preview.9
+  const legacyRaw = fs.readFileSync(path.join(DIST, 'update-manifest.json'));
+  const legacySha = crypto.createHash('sha256').update(legacyRaw).digest('hex');
+  assert.equal(legacySha, '21d263ee1c8cd5059c0bac112c2dc6dba02bed45c2e4edd4d414479b07767dbc');
+  const upd = JSON.parse(legacyRaw.toString('utf8'));
+  assert.equal(upd.tag, 'v1.0.0-preview.8');
   for (const key of ['windows-x64', 'cli-windows-zip', 'cli-unix-tarball']) {
     assert.match(
       upd.platforms[key].downloadUrl,

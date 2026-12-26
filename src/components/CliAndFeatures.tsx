@@ -46,8 +46,8 @@ export const CliSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest 
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Command Line Interface</span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-1 text-white">Nexora CLI</h2>
           <p className="text-neutral-400 mt-2 max-w-2xl text-sm sm:text-base">
-            Fast terminal control for Windows, Linux, and macOS. The download scripts below install the unchanged{' '}
-            <code className="text-white">v{manifest.cli.version}</code> preview CLI; the new Apache-2.0 Community Preview CLI source supports offline workflows, loopback Ollama, data-only Colab JSON (<code className="text-white">nexora colab</code>), and offline manifest checks (<code className="text-white">nexora update --check --manifest</code>, with live <code className="text-white">--apply</code> on <code className="text-amber-300">HOLD</code>).
+            Fast terminal control for Windows, Linux, and macOS (zero FFmpeg or npm runtime dependencies). The SHA-256 verified install scripts below install Community Preview{' '}
+            <code className="text-white">v{manifest.cli.version}</code> with offline workflows, optional uncertified loopback Ollama, data-only Colab JSON (<code className="text-white">nexora colab</code>), and offline manifest checks (<code className="text-white">nexora update --check --manifest ./community-manifest.json</code>, with live <code className="text-white">--apply</code> on <code className="text-amber-300">HOLD</code>).
           </p>
         </div>
         <span className="px-3 py-1.5 rounded-lg studio-card text-xs font-mono text-neutral-300">
@@ -167,7 +167,7 @@ export const FeaturesSection: React.FC = () => {
           Engineered for privacy, auditability, and honest scope
         </h2>
         <p className="text-neutral-400 mt-2 text-sm sm:text-base">
-          Tags below reflect the new <strong>Apache-2.0 Community Preview source</strong> (<code className="text-white">Desktop/</code> &amp; <code className="text-white">CLI/</code>), distinct from the earlier unsigned <code className="text-white">v1.0.0-preview.8</code> installers.
+          Tags below reflect the <strong>Apache-2.0 Community Preview v1.0.1-preview.9</strong> source and packages (<code className="text-white">Desktop/</code> &amp; <code className="text-white">CLI/</code>), distinct from earlier historical <code className="text-white">v1.0.0-preview.8</code> archives.
         </p>
       </div>
 
