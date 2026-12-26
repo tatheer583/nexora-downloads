@@ -3,9 +3,52 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 
 const req = createRequire(import.meta.url);
 const forgeConfig = req('../forge.config.cjs');
+
+test('Desktop bundles are identical when built outside the Desktop working directory', t => {
+  const root = path.resolve(import.meta.dirname, '..');
+  // Stay beneath the existing install so the isolated build can resolve esbuild and React.
+  const stage = fs.mkdtempSync(path.join(root, '.build-check-'));
+  t.after(() => fs.rmSync(stage, { recursive: true, force: true }));
+  for (const input of ['scripts/build.mjs', 'package.json', 'tsconfig.json', 'src']) {
+    fs.cpSync(path.join(root, input), path.join(stage, input), { recursive: true });
+  }
+  execFileSync(process.execPath, [path.join(stage, 'scripts/build.mjs')], { cwd: root });
+  for (const file of ['main/index.cjs', 'main/core-exports.mjs', 'preload/index.cjs', 'renderer/renderer.js']) {
+    const read = base => fs.readFileSync(path.join(base, 'dist', file));
+    assert.ok(read(root).equals(read(stage)), 'Directory-dependent bundle: ' + file);
+  }
+});
+
+test('Windows installer retains Chromium notices and Desktop resources carry the reviewed legal files', () => {
+  const { packagerConfig, makers } = forgeConfig;
+  const root = path.resolve(import.meta.dirname, '..');
+  const legal = ['LICENSE', 'NOTICE', '../THIRD_PARTY_NOTICES.md', '../COMMUNITY_LICENSE_SCOPE.md',
+    '../TRADEMARKS.md', '../sbom-community.json'];
+  assert.deepEqual(packagerConfig.extraResource, legal.map(p => path.resolve(root, p)));
+  for (const file of packagerConfig.extraResource) assert.ok(fs.statSync(file).isFile());
+  const squirrel = makers.find(m => m.name === '@electron-forge/maker-squirrel').config;
+  assert.deepEqual(squirrel.additionalFiles, [{ src: 'LICENSES.chromium.html', target: 'lib\\net45' }]);
+  assert.equal(squirrel.authors, req('../package.json').author);
+});
+
+test('CLI, Desktop, lock, SBOM and installer use the same release and sort above legacy 1.0.0', () => {
+  const { version } = req('../package.json');
+  assert.equal(req('../../CLI/package.json').version, version);
+  assert.equal(req('../package-lock.json').packages[''].version, version);
+  assert.equal(req('../../sbom-community.json').metadata.component.version, version);
+  const { makers } = loadForgeWithVersion(undefined);
+  const squirrel = makers.find(m => m.name === '@electron-forge/maker-squirrel').config;
+  const deb = makers.find(m => m.name === '@electron-forge/maker-deb').config.options;
+  assert.equal(squirrel.setupExe, 'NexoraAIDesktop-Setup-' + version + '-x64.exe');
+  assert.equal(deb.version, version.split('-')[0]);
+  // NuGet sees preview.8 as the stable version 1.0.0.
+  const [major, minor, patch] = deb.version.split('.').map(Number);
+  assert.ok(major > 1 || (major === 1 && (minor > 0 || patch > 0)));
+});
 
 function loadForgeWithVersion(ver) {
   const prev = process.env.NEXORA_RELEASE_VERSION;

@@ -54,10 +54,16 @@ module.exports = {
     name: 'Nexora AI Desktop',
     executableName: 'NexoraAIDesktop',
     appBundleId: 'labs.nexoradigital.desktop',
+    appCopyright: 'Copyright 2026 Muhammad Tatheer',
+    win32metadata: { CompanyName: pkg.author },
     asar: true,
     icon: path.resolve(__dirname, 'assets', 'icon'),
     ignore: ignoreNonAllowlisted,
-    extraResource: [],
+    // Keep the community grant distinct from Electron's top-level LICENSE.
+    extraResource: [
+      'LICENSE', 'NOTICE', '../THIRD_PARTY_NOTICES.md', '../COMMUNITY_LICENSE_SCOPE.md',
+      '../TRADEMARKS.md', '../sbom-community.json',
+    ].map(file => path.resolve(__dirname, file)),
   },
   rebuildConfig: {},
   makers: [
@@ -66,7 +72,10 @@ module.exports = {
       platforms: ['win32'],
       config: {
         name: 'NexoraAIDesktop',
-        authors: 'Nexora Digital Labs',
+        authors: pkg.author,
+        iconUrl: 'https://raw.githubusercontent.com/tatheer583/nexora-downloads/main/Desktop/assets/icon.png',
+        // The default Squirrel template copies LICENSE but drops Chromium's HTML.
+        additionalFiles: [{ src: 'LICENSES.chromium.html', target: 'lib\\net45' }],
         description: 'Nexora AI Desktop — Community AI Workforce & Workflow Studio',
         setupExe: `NexoraAIDesktop-Setup-${RELEASE_VERSION}-x64.exe`,
         setupIcon: path.resolve(__dirname, 'assets', 'icon.ico'),
@@ -83,7 +92,7 @@ module.exports = {
           productName: 'Nexora AI Desktop',
           genericName: 'AI Workforce Workspace',
           description: 'Nexora AI Desktop — Community AI Workforce, Workflow Automation & Token Accounting',
-          maintainer: 'Nexora Digital Labs',
+          maintainer: pkg.author,
           homepage: 'https://tatheer583.github.io/nexora-downloads/',
           bin: 'NexoraAIDesktop',
           icon: path.resolve(__dirname, 'assets', 'icon.png'),

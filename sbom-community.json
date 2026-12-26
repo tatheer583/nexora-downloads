@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "version": 2,
+  "version": 3,
   "metadata": {
     "timestamp": "2026-12-26T00:00:00Z",
     "authors": [
@@ -13,7 +13,7 @@
       "type": "application",
       "bom-ref": "nexora-ai-community",
       "name": "nexora-ai-community",
-      "version": "1.0.0",
+      "version": "1.0.1-preview.9",
       "description": "Nexora AI Community Preview source tree (Desktop/, CLI/, and 11 community docs; Apache-2.0)",
       "licenses": [
         {
@@ -29,7 +29,7 @@
         },
         {
           "name": "nexora:desktopLockLfSha256",
-          "value": "22218b14afe6a453484d663617cb6b3a3906344821ce130d2968e977522be868"
+          "value": "cf0783c54b193740f05c02eb08adeabc1d9ab17a8cca1b3f48feb7530f5e3c72"
         },
         {
           "name": "nexora:cliRuntimeNpmDeps",

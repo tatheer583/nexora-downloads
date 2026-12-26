@@ -14,6 +14,8 @@ const req = createRequire(path.resolve(ROOT, '..', 'Desktop', 'package.json'));
 const esbuild = req('esbuild');
 
 await esbuild.build({
+  // Keep module paths in esbuild's comments independent of the caller's cwd.
+  absWorkingDir: ROOT,
   entryPoints: [path.join(ROOT, 'src', 'nexora.ts')],
   bundle: true,
   platform: 'node',
@@ -27,6 +29,7 @@ await esbuild.build({
   sourcemap: false,
   minify: false,
 });
+fs.chmodSync(path.join(DIST, 'nexora.mjs'), 0o755);
 
 // Create Windows shim alongside nexora.mjs
 fs.writeFileSync(
