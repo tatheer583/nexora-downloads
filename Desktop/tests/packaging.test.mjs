@@ -151,3 +151,43 @@ test('verify-package.mjs enforces exact 9-file allowlist and pack-linux-release.
   assert.match(linuxPackSrc, /Icon=\$\{DIR\}\/nexora-ai-desktop\.png/);
   assert.doesNotMatch(linuxPackSrc, /Icon=\$\{DIR\}\/resources\/app\.asar/);
 });
+
+test('Official Chromium non-proprietary FFmpeg replacement, LGPL-2.1 notices, and UI attribution are enforced (F1)', async () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const { packagerConfig } = forgeConfig;
+  assert.ok(Array.isArray(packagerConfig.afterExtract) && packagerConfig.afterExtract.length === 1);
+
+  const forgeSrc = fs.readFileSync(path.join(root, 'forge.config.cjs'), 'utf8');
+  assert.match(forgeSrc, /22996d33741bc8eeea2417d739d22b73fe810647303c14b5843196268c8ba4d7/);
+  assert.match(forgeSrc, /3e3c1777b268e76a7433e778f0a0e9668e468f70368f5efc0f64266d1f1d587c/);
+
+  const verifySrc = fs.readFileSync(path.join(root, 'scripts', 'verify-package.mjs'), 'utf8');
+  assert.match(verifySrc, /22996d33741bc8eeea2417d739d22b73fe810647303c14b5843196268c8ba4d7/);
+  assert.match(verifySrc, /3e3c1777b268e76a7433e778f0a0e9668e468f70368f5efc0f64266d1f1d587c/);
+  assert.match(verifySrc, /EXPECTED_LEGAL_RESOURCES/);
+
+  const notices = fs.readFileSync(path.resolve(root, '..', 'THIRD_PARTY_NOTICES.md'), 'utf8');
+  assert.match(notices, /ffmpeg_branding = "Chromium"/);
+  assert.match(notices, /proprietary_codecs = false/);
+  assert.match(notices, /9db86ce5b5b454dfc96c435f9f0723012980c37f/);
+  assert.match(notices, /ffmpeg-source-electron-v45\.8\.2-chromium-9db86ce5\.tar\.gz/);
+  assert.match(notices, /LGPL-2\.1-or-later/);
+
+  const bizUi = fs.readFileSync(path.join(root, 'src', 'renderer', 'components', 'BusinessViews.tsx'), 'utf8');
+  assert.match(bizUi, /This software uses libraries from the FFmpeg project/);
+  assert.match(bizUi, /under the LGPLv2\.1/);
+  assert.match(bizUi, /THIRD_PARTY_NOTICES\.md/);
+  assert.match(bizUi, /LICENSES\.chromium\.html/);
+
+  // Fail-closed check: @electron/packager v20 async afterExtract hook rejects non-matching (proprietary Chrome) ffmpeg binary
+  const tmpDir = fs.mkdtempSync(path.join(root, '.ffmpeg-hook-'));
+  try {
+    fs.writeFileSync(path.join(tmpDir, 'ffmpeg.dll'), Buffer.from('not-chromium-ffmpeg'));
+    await assert.rejects(
+      packagerConfig.afterExtract[0]({ buildPath: tmpDir, electronVersion: '45.8.2', platform: 'win32', arch: 'x64' }),
+      /Refusing to package proprietary Chrome FFmpeg/,
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
