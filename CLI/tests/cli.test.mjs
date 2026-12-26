@@ -28,6 +28,7 @@ test('Nexora CLI end-to-end: --version, help, init, doctor, agents, run --demo, 
     const help = execCli(['help']);
     assert.match(help, /nexora init/);
     assert.match(help, /nexora doctor/);
+    assert.match(help, /colab status .*JSON exchange status .*live Colab MCP on HOLD/);
     assert.match(help, /nexora license/);
     assert.match(help, /nexora update --check/);
 
@@ -73,7 +74,7 @@ test('Nexora CLI end-to-end: --version, help, init, doctor, agents, run --demo, 
     assert.equal(usg.providerTotals.bySourceAndModel[0].knownTokens, 9000);
     assert.equal(usg.colabRuntime.totalMinutes, 12);
 
-    // 8. commercial license status (offline default) & update --check (local manifest fixture)
+    // 8. community capabilities & update --check (local manifest fixture)
     const lic = JSON.parse(execCli(['license', '--db', dbPath, '--json']));
     assert.equal(lic.valid, true);
     assert.equal(lic.tier, 'community_preview');
@@ -197,17 +198,78 @@ test('Nexora CLI end-to-end: --version, help, init, doctor, agents, run --demo, 
     );
     assert.equal(comp.companyName, 'Acme Labs');
     assert.equal(comp.website, 'https://acme.example');
+    const reopened = JSON.parse(execCli(['company', '--db', dbPath, '--json']));
+    assert.deepEqual(reopened, { ...comp, updated: false });
     const actLog = JSON.parse(execCli(['activity', '--limit', '10', '--db', dbPath, '--json']));
     assert.ok(Array.isArray(actLog) && actLog.length >= 1);
 
-    // 12. F-PKG-02: CLI build & pack-release honor NEXORA_RELEASE_VERSION and write 0755 POSIX tar mode
-    const buildSrc = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'scripts', 'build.mjs'), 'utf8');
-    const packSrc = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'scripts', 'pack-release.mjs'), 'utf8');
-    assert.match(buildSrc, /process\.env\.NEXORA_RELEASE_VERSION/);
-    assert.match(packSrc, /process\.env\.NEXORA_RELEASE_VERSION/);
-    assert.match(packSrc, /mode:\s*0o755/);
-    assert.equal(typeof zlib.gunzipSync, 'function');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('CLI release rejects a stale bundle and unsafe archive paths', () => {
+  const script = path.resolve(import.meta.dirname, '../scripts/pack-release.mjs');
+  for (const [version, reason] of [
+    ['../bad', /Invalid CLI release version/],
+    [execCli(['--version']).trim() === 'nexora 0.0.0' ? '0.0.1' : '0.0.0', /version mismatch/],
+  ]) {
+    assert.throws(() => execFileSync(process.execPath, [script], {
+      env: { ...process.env, NEXORA_RELEASE_VERSION: version }, stdio: 'pipe',
+    }), reason);
+  }
+});
+
+test('CLI archives are repeatable, include the exact notices and preserve executable modes', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const version = execCli(['--version']).trim().split(' ')[1];
+  function pack() {
+    execFileSync(process.execPath, ['scripts/pack-release.mjs'], { cwd: root, stdio: 'pipe' });
+    return ['zip', 'tar.gz'].map(ext => fs.readFileSync(path.join(root, 'out', `nexora-cli-${version}.${ext}`)));
+  }
+  const [zip, gz] = pack();
+  assert.deepEqual(pack(), [zip, gz]);
+  const expected = {
+    LICENSE: 'LICENSE', NOTICE: 'NOTICE', 'NOTICE-Desktop': '../Desktop/NOTICE',
+    'COMMUNITY_LICENSE_SCOPE.md': '../COMMUNITY_LICENSE_SCOPE.md',
+    'TRADEMARKS.md': '../TRADEMARKS.md', 'THIRD_PARTY_NOTICES.md': '../THIRD_PARTY_NOTICES.md',
+    'nexora.mjs': 'dist/nexora.mjs', 'nexora.cmd': 'dist/nexora.cmd',
+    nexora: null, 'README.txt': null,
+  };
+  const tar = zlib.gunzipSync(gz);
+  // Compare both containers independently, including ZIP central-directory modes.
+  const files = new Map();
+  const mode = name => ['nexora', 'nexora.mjs'].includes(name) ? 0o755 : 0o644;
+  for (let pos = 0; tar[pos] !== 0;) {
+    const name = tar.toString('ascii', pos, pos + 100).split('\0')[0];
+    assert.equal(tar.toString('ascii', pos + 257, pos + 263), 'ustar\0');
+    assert.equal(parseInt(tar.toString('ascii', pos + 100, pos + 108), 8), mode(name));
+    const size = parseInt(tar.toString('ascii', pos + 124, pos + 136), 8);
+    assert.ok(!files.has(name));
+    files.set(name, tar.subarray(pos + 512, pos + 512 + size));
+    pos += 512 + Math.ceil(size / 512) * 512;
+  }
+  assert.deepEqual([...files.keys()].sort(), Object.keys(expected).sort());
+  for (const [name, file] of Object.entries(expected)) {
+    if (!file) continue;
+    const src = fs.readFileSync(path.resolve(root, file), 'utf8');
+    assert.equal(files.get(name).toString(), file.startsWith('dist/') ? src : src.replace(/\r\n/g, '\n'));
+  }
+  assert.match(files.get('nexora').toString(), /^#!\/usr\/bin\/env bash\n/);
+  assert.ok(files.get('README.txt').toString().includes(`v${version}\n`));
+  assert.equal(zip.readUInt32LE(zip.length - 22), 0x06054b50);
+  assert.equal(zip.readUInt16LE(zip.length - 12), files.size);
+  for (let pos = zip.readUInt32LE(zip.length - 6); pos < zip.length - 22;) {
+    assert.equal(zip.readUInt32LE(pos), 0x02014b50);
+    const nameLength = zip.readUInt16LE(pos + 28);
+    const name = zip.toString('ascii', pos + 46, pos + 46 + nameLength);
+    assert.equal(zip.readUInt16LE(pos + 40), 0o100000 | mode(name));
+    const start = zip.readUInt32LE(pos + 42) + 30 + nameLength;
+    const data = zlib.inflateRawSync(zip.subarray(start, start + zip.readUInt32LE(pos + 20)));
+    assert.equal(zlib.crc32(data), zip.readUInt32LE(pos + 16));
+    assert.deepEqual(data, files.get(name));
+    files.delete(name);
+    pos += 46 + nameLength;
+  }
+  assert.equal(files.size, 0);
 });

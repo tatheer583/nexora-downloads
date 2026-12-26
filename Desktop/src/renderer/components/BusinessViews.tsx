@@ -612,6 +612,9 @@ export const ActivitySettingsView: React.FC<{
         <div className="muted mono" style={{ marginBottom: 10 }}>
           App Version: v{appVersion} · Platform: {securityStatus?.platform || 'desktop'}/{securityStatus?.arch || 'x64'} · Local Data Directory: {userDataPath}
         </div>
+        <div className="muted" style={{ marginBottom: 12, fontSize: 12, lineHeight: 1.5 }}>
+          <strong>Open-Source Licenses &amp; Attribution:</strong> Nexora AI Community Preview is licensed under Apache-2.0 (see bundled <code>LICENSE</code>, <code>NOTICE</code>, and <code>COMMUNITY_LICENSE_SCOPE.md</code>). This software uses libraries from the FFmpeg project (official Electron 45.8.2 Chromium non-proprietary build without H.264/AAC) under the LGPLv2.1. See bundled <code>THIRD_PARTY_NOTICES.md</code> and <code>LICENSES.chromium.html</code> for full license texts, third-party credits, and corresponding source availability.
+        </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button className="btn btn-primary" onClick={() => void onBackup()}>Create Verified SQLite Backup</button>
           <button className="btn" onClick={() => void onUpdateWorkspace({ onboardingCompleted: false, onboardingStep: 0 })}>Reopen Setup Wizard</button>

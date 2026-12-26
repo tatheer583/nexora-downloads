@@ -44,50 +44,90 @@ function buildPosixTarGz(entries) {
     if (rem !== 0) blocks.push(Buffer.alloc(512 - rem, 0));
   }
   blocks.push(Buffer.alloc(1024, 0)); // End-of-archive two zero blocks
-  return zlib.gzipSync(Buffer.concat(blocks), { level: 9, mtime: 0 });
+  const gzip = zlib.gzipSync(Buffer.concat(blocks), { level: 9 });
+  gzip[9] = 255; // neutral OS byte on Windows and POSIX
+  return gzip;
 }
 
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
+// Fixed ZIP32 layout for this small allowlist of ASCII names. No filesystem
+// timestamps, extra fields, host paths, user IDs or external archivers.
+function buildZip(entries) {
+  const files = [];
+  const directory = [];
+  let offset = 0;
+  for (const entry of entries) {
+    const name = Buffer.from(entry.name, 'ascii');
+    const data = Buffer.from(entry.content);
+    const compressed = zlib.deflateRawSync(data, { level: 9 });
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50);
+    local.writeUInt16LE(20, 4); // minimum unzip version 2.0
+    local.writeUInt16LE(8, 8); // Deflate
+    local.writeUInt16LE(0x21, 12); // 1980-01-01, earliest DOS date
+    local.writeUInt32LE(zlib.crc32(data), 14);
+    local.writeUInt32LE(compressed.length, 18);
+    local.writeUInt32LE(data.length, 22);
+    local.writeUInt16LE(name.length, 26);
+    files.push(local, name, compressed);
 
-const stage = path.join(OUT, 'stage');
-fs.mkdirSync(stage, { recursive: true });
+    const central = Buffer.alloc(46);
+    central.writeUInt32LE(0x02014b50);
+    central.writeUInt16LE(0x0314, 4); // Unix creator, version 2.0
+    local.copy(central, 6, 4);
+    central.writeUInt16LE(0o100000 | entry.mode, 40);
+    central.writeUInt32LE(offset, 42);
+    directory.push(central, name);
+    offset += local.length + name.length + compressed.length;
+  }
+  const index = Buffer.concat(directory);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50);
+  end.writeUInt16LE(entries.length, 8);
+  end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(index.length, 12);
+  end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...files, index, end]);
+}
 
-const nexoraMjs = fs.readFileSync(path.join(DIST, 'nexora.mjs'));
-const nexoraCmd = fs.readFileSync(path.join(DIST, 'nexora.cmd'));
+if (version.length > 96 || !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.test(version)) {
+  throw new Error('Invalid CLI release version');
+}
+const actual = execFileSync(process.execPath, [path.join(DIST, 'nexora.mjs'), '--version'], {
+  encoding: 'utf8', timeout: 15000,
+}).trim();
+if (actual !== `nexora ${version}`) throw new Error('CLI bundle version mismatch. Rebuild before packaging.');
+
 const nexoraSh =
   '#!/usr/bin/env bash\nset -euo pipefail\nDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"\nexec node "$DIR/nexora.mjs" "$@"\n';
-const readmeTxt = `Nexora AI CLI v${version}\nRequires Node.js >= 22.14 (built-in node:sqlite).\nRun: nexora --version | nexora init | nexora doctor | nexora agents | nexora run --demo | nexora status | nexora usage | nexora help\n`;
+const readmeTxt = `Nexora AI CLI v${version}
+Requires Node.js >= 22.14 (built-in node:sqlite).
+Run: nexora --version | nexora init | nexora doctor | nexora agents | nexora run --demo | nexora status | nexora usage | nexora help
+Keep LICENSE, NOTICE, NOTICE-Desktop and the accompanying policy and attribution files with this distribution.
+`;
 
-fs.writeFileSync(path.join(stage, 'nexora.mjs'), nexoraMjs);
-fs.writeFileSync(path.join(stage, 'nexora.cmd'), nexoraCmd);
-fs.writeFileSync(path.join(stage, 'nexora'), nexoraSh, 'utf8');
-fs.writeFileSync(path.join(stage, 'README.txt'), readmeTxt, 'utf8');
-try {
-  fs.chmodSync(path.join(stage, 'nexora'), 0o755);
-} catch {
-  // Windows ignores POSIX chmod; buildPosixTarGz writes 0o755 directly into the tar header.
+function document(name, source) {
+  return { name, mode: 0o644, content: fs.readFileSync(path.resolve(ROOT, source), 'utf8').replace(/\r\n/g, '\n') };
 }
 
-const zipName = `nexora-cli-${version}.zip`;
-const tgzName = `nexora-cli-${version}.tar.gz`;
-const zipPath = path.join(OUT, zipName);
-const tgzPath = path.join(OUT, tgzName);
-
-if (process.platform === 'win32') {
-  execFileSync('tar', ['-a', '-cf', zipPath, '-C', stage, '.']);
-} else {
-  execFileSync('zip', ['-j', zipPath, ...fs.readdirSync(stage).map((f) => path.join(stage, f))]);
-}
-
-const tgzBytes = buildPosixTarGz([
+// Both formats carry exactly this allowlist, never an entire staging directory.
+const entries = [
+  document('LICENSE', 'LICENSE'),
+  document('NOTICE', 'NOTICE'),
+  document('NOTICE-Desktop', '../Desktop/NOTICE'),
+  document('THIRD_PARTY_NOTICES.md', '../THIRD_PARTY_NOTICES.md'),
+  document('COMMUNITY_LICENSE_SCOPE.md', '../COMMUNITY_LICENSE_SCOPE.md'),
+  document('TRADEMARKS.md', '../TRADEMARKS.md'),
   { name: 'README.txt', mode: 0o644, content: readmeTxt },
   { name: 'nexora', mode: 0o755, content: nexoraSh },
-  { name: 'nexora.cmd', mode: 0o644, content: nexoraCmd },
-  { name: 'nexora.mjs', mode: 0o644, content: nexoraMjs },
-]);
-fs.writeFileSync(tgzPath, tgzBytes);
-fs.rmSync(stage, { recursive: true, force: true });
+  { name: 'nexora.cmd', mode: 0o644, content: fs.readFileSync(path.join(DIST, 'nexora.cmd')) },
+  { name: 'nexora.mjs', mode: 0o755, content: fs.readFileSync(path.join(DIST, 'nexora.mjs')) },
+];
+
+fs.mkdirSync(OUT, { recursive: true });
+const zipPath = path.join(OUT, `nexora-cli-${version}.zip`);
+const tgzPath = path.join(OUT, `nexora-cli-${version}.tar.gz`);
+fs.writeFileSync(zipPath, buildZip(entries));
+fs.writeFileSync(tgzPath, buildPosixTarGz(entries));
 
 for (const file of [zipPath, tgzPath]) {
   const hash = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').toUpperCase();

@@ -13,6 +13,7 @@ fs.mkdirSync(path.join(DIST, 'renderer'), { recursive: true });
 
 // 1. Main process bundle (CommonJS for Electron, externalizes 'electron' and Node builtins)
 await esbuild.build({
+  absWorkingDir: ROOT,
   entryPoints: [path.join(ROOT, 'src', 'main', 'index.ts')],
   bundle: true,
   platform: 'node',
@@ -29,6 +30,7 @@ await esbuild.build({
 
 // 2. Shared + Main headless library bundle for fast Node.js unit & integration testing (no Electron runtime required)
 await esbuild.build({
+  absWorkingDir: ROOT,
   entryPoints: [path.join(ROOT, 'src', 'main', 'core-exports.ts')],
   bundle: true,
   platform: 'node',
@@ -44,6 +46,7 @@ await esbuild.build({
 
 // 3. Preload bridge bundle (CommonJS, sandbox-safe)
 await esbuild.build({
+  absWorkingDir: ROOT,
   entryPoints: [path.join(ROOT, 'src', 'preload', 'index.ts')],
   bundle: true,
   platform: 'node',
@@ -56,6 +59,7 @@ await esbuild.build({
 
 // 4. Renderer React bundle (browser ESM/IIFE, completely self-contained, zero Node APIs)
 await esbuild.build({
+  absWorkingDir: ROOT,
   entryPoints: [path.join(ROOT, 'src', 'renderer', 'main.tsx')],
   bundle: true,
   platform: 'browser',

@@ -66,7 +66,17 @@ Tasks stay in browser storage on this device. Clearing site data removes them. E
 
 ## Preview Releases & Checksum Verification
 
-Previously published preview binaries on [GitHub Releases](https://github.com/tatheer583/nexora-downloads/releases) are **unsigned preview builds** — always verify SHA-256 checksums against `SHA256SUMS.txt` before installing (see [SECURITY.md](./SECURITY.md) and [docs/CHECKSUM_VERIFICATION.md](./docs/CHECKSUM_VERIFICATION.md)).
+### Community Preview 1.0.1-preview.9
+
+The Windows x64 installer, Linux x64 Debian package and portable archive, and both CLI archives use the reviewed [community source](https://github.com/tatheer583/nexora-downloads/commit/bfc9703bc5c22768e5e30b32ae176d9a6b730120). Check the version on the [release page](https://github.com/tatheer583/nexora-downloads/releases) before downloading. Keep a backup of your closed workspace before upgrading. Update manually. The older preview.8 feed stays separate.
+
+Windows builds are unsigned and may trigger SmartScreen. A matching checksum verifies file integrity only. Keep OS protections enabled. Hosted Windows and Ubuntu 22.04 tests covered installation, upgrade, rollback and data preservation. Interactive Windows setup, physical Linux desktops, Wayland and KDE KWallet remain unverified. Local Ollama is optional and uncertified. External providers remain on HOLD and Colab only exchanges JSON files.
+
+Desktop uses replaceable [FFmpeg](https://ffmpeg.org/) libraries under [LGPL-2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). The matching source archive is named `ffmpeg-source-electron-v45.8.2-chromium-9db86ce5.tar.gz` on the same release. See [third-party notices](./THIRD_PARTY_NOTICES.md) for revisions, compatible replacement and build details. The CLI contains no FFmpeg.
+
+For source builds, use the official [Electron 45.8.2 release](https://github.com/electron/electron/releases/tag/v45.8.2). Extract the matching Chromium FFmpeg archive for the target platform. Set `NEXORA_CHROMIUM_FFMPEG_FILE` to the absolute path of `ffmpeg.dll` or `libffmpeg.so` before packaging. The packaging hook checks the pinned size and SHA-256. The community packaging and documentation updates used AI assistance under maintainer direction.
+
+Preview binaries on [GitHub Releases](https://github.com/tatheer583/nexora-downloads/releases) are **unsigned preview builds** — always verify SHA-256 checksums against `SHA256SUMS.txt` before installing (see [SECURITY.md](./SECURITY.md) and [docs/CHECKSUM_VERIFICATION.md](./docs/CHECKSUM_VERIFICATION.md)).
 
 ### Windows (x64 Desktop Preview)
 1. Download `NexoraAIDesktop-Setup-<version>-x64.exe` from [GitHub Releases](https://github.com/tatheer583/nexora-downloads/releases) or [tatheer583.github.io/nexora-downloads](https://tatheer583.github.io/nexora-downloads/#downloads).
@@ -94,7 +104,7 @@ Previously published preview binaries on [GitHub Releases](https://github.com/ta
   ```
 - **Offline Update Manifest Inspection (Community Preview):**
   ```bash
-  nexora update --check --manifest ./update-manifest.json
+  nexora update --check --manifest ./community-manifest.json
   ```
 
 ---

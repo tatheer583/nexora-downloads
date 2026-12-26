@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Nexora AI CLI (v1.0.0-preview.1)
+ * Nexora AI CLI
  * Wired directly to Nexora's real SQLite database, Employee Studio, Orchestrator,
  * Connector Detector, and Authoritative Usage Accounting Ledger.
  * Zero fabricated token counts, zero auto-sending, zero Codex invocations.
@@ -29,9 +29,9 @@ import { handleCompanyCommand } from './commands/company';
 import { handleModelsAdd, handleModelsList, handleModelsRemove, handleModelsToggle } from './commands/models';
 import { handleWorkflowRun, handleWorkflowsList } from './commands/workflows';
 
-declare const __NEXORA_CLI_VERSION__: string | undefined;
-export const CLI_VERSION =
-  typeof __NEXORA_CLI_VERSION__ === 'string' ? __NEXORA_CLI_VERSION__ : '1.0.0-preview.1';
+// scripts/build.mjs injects the package version or the explicit release override.
+declare const __NEXORA_CLI_VERSION__: string;
+export const CLI_VERSION = __NEXORA_CLI_VERSION__;
 
 export function resolveDbPath(overridePath?: string): string {
   if (overridePath) return path.resolve(overridePath);
@@ -77,7 +77,7 @@ export function printHelp(): string {
     '  nexora models add --connector X --model Y [--label L] [--base-url U]',
     '  nexora models enable|disable <ID> Toggle an added AI model on or off',
     '  nexora models remove <ID>        Remove local profile and its dedicated key only',
-    '  nexora colab status [--json]     Check uvx/python/git and Google Colab MCP readiness',
+    '  nexora colab status [--json]     Show JSON exchange status (live Colab MCP on HOLD)',
     '  nexora colab export [--out FILE] Export job JSON for a separate runner',
     '  nexora workflows [--json]        List configured multi-agent workflows',
     '  nexora workflows run [ID] --input "TASK"  Execute a saved multi-step workflow end-to-end',
