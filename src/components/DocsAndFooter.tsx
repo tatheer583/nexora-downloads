@@ -6,18 +6,18 @@ export const QuickStartSection: React.FC<{ manifest: ReleasesManifest }> = ({ ma
   const steps = [
     {
       num: '01',
-      title: 'Download for Windows or Linux',
-      detail: `Grab the Windows x64 Setup.exe or Linux .deb / .tar.gz for v${manifest.latestVersion} and verify SHA-256.`,
+      title: `Install v${manifest.latestVersion} Preview or Build Apache-2.0 Source`,
+      detail: `Verify SHA-256 on the existing unsigned v${manifest.latestVersion} installer, or clone Desktop/ and CLI/ to build the new Apache-2.0 Community Preview source with Node.js >= 24.`,
     },
     {
       num: '02',
-      title: '2-Step Company & AI Provider Setup',
-      detail: 'Add your company profile, then sign in to Claude Code / Codex, plug in Gemini / OpenRouter / Ollama, or start offline — add or remove models anytime.',
+      title: 'Configure Offline Engine or Loopback Ollama',
+      detail: 'Set up your company profile locally. In the Community Preview source, start offline immediately or opt in to loopback-only Local Ollama (set OLLAMA_NO_CLOUD=1). External AI APIs and subscription CLIs remain on HOLD.',
     },
     {
       num: '03',
-      title: 'Run Workflows & Heavy Colab GPU Tasks',
-      detail: 'Pick a guided workflow template, offload heavy ML/GPU jobs to Google Colab MCP or .ipynb, and approve drafts manually before sending.',
+      title: 'Run Manual Workflows & Data-Only Colab JSON',
+      detail: 'Trigger workflows manually, export/import strictly allowlisted Google Colab JSON jobs (zero .ipynb notebooks; live colab-mcp is on HOLD), and approve every proposal before manual export.',
     },
   ];
 
@@ -211,7 +211,7 @@ export const Footer: React.FC<{ manifest: ReleasesManifest }> = ({ manifest }) =
           </span>
           <div>
             <div className="text-white font-semibold">{manifest.product} · {manifest.company}</div>
-            <div className="text-neutral-500 mt-0.5">Commercial Local-First AI Workforce · Windows, Linux &amp; CLI</div>
+            <div className="text-neutral-500 mt-0.5">Operated by Muhammad Tatheer (Pakistan) · Scoped Apache-2.0 Community Source (Desktop/, CLI/, 11 docs)</div>
           </div>
         </div>
 
@@ -221,6 +221,22 @@ export const Footer: React.FC<{ manifest: ReleasesManifest }> = ({ manifest }) =
           </a>
           <a href={`${import.meta.env.BASE_URL}releases.json`} className="hover:text-white">releases.json</a>
           <a href={`${import.meta.env.BASE_URL}update-manifest.json`} className="hover:text-white">update-manifest.json</a>
+          <a
+            href="https://github.com/tatheer583/nexora-downloads/blob/main/COMMUNITY_LICENSE_SCOPE.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            License Scope
+          </a>
+          <a
+            href="https://github.com/tatheer583/nexora-downloads/blob/main/TRADEMARKS.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white"
+          >
+            Trademarks
+          </a>
           <a
             href="https://github.com/tatheer583/nexora-downloads/blob/main/SECURITY.md"
             target="_blank"

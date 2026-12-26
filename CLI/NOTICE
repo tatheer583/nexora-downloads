@@ -1,0 +1,19 @@
+Nexora AI CLI — Community Source Tree
+Copyright 2026 Muhammad Tatheer
+
+"Nexora AI" and "Nexora Digital Labs" are working project names operated by
+Muhammad Tatheer (individual operator, Pakistan; no corporate incorporation or
+trademark registration is asserted).
+
+This community source tree (Desktop/, CLI/, and the 11 community documentation
+files listed in COMMUNITY_LICENSE_SCOPE.md) is licensed under the Apache
+License, Version 2.0. See LICENSE in this directory and
+COMMUNITY_LICENSE_SCOPE.md in the repository root for the exact boundary.
+
+The Apache-2.0 license grant does NOT cover the pre-existing website
+(src/, public/, index.html, scripts/, tests/, package.json), pre-existing site
+artwork or screenshots, prior unsigned release binaries, or private
+infrastructure outside this repository.
+
+Brand names and icons are governed separately by TRADEMARKS.md.
+Third-party dependency attributions are recorded in THIRD_PARTY_NOTICES.md.

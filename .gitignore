@@ -1,5 +1,7 @@
 node_modules/
 dist/
+Desktop/out/
+CLI/out/
 .env*
 *.log
 *.db

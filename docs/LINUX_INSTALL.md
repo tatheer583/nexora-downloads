@@ -1,6 +1,6 @@
-# Linux Installation & Verified Auto-Updates (`.deb` & Portable `.tar.gz`)
+# Linux Installation & Data Storage (`.deb` & Portable `.tar.gz`)
 
-Nexora AI Desktop publishes native 64-bit Linux packages alongside Windows x64 on every release.
+Nexora AI Desktop supports 64-bit Linux via Debian/Ubuntu packages (`.deb`) and portable bundles (`.tar.gz`). Always verify the SHA-256 checksum against `SHA256SUMS.txt` on GitHub Releases before installing.
 
 ## Debian / Ubuntu / Mint / Pop!_OS (`.deb`)
 ```bash
@@ -14,6 +14,7 @@ cd nexora-ai-desktop
 ./install-desktop-entry.sh
 ```
 
-## Verified Updates & Data Location
-- Your SQLite workspace lives safely in `~/.config/Nexora AI Desktop/nexora-desktop.db` across upgrades.
-- Built-in updater checks `update-manifest.json`, downloads the matching Linux package, verifies its **SHA-256** checksum, and provides the exact upgrade command.
+## Local Data, Keyring & Offline Update Posture
+- **SQLite Workspace:** Stored safely outside the install directory at `~/.config/Nexora AI Desktop/nexora-desktop.db` across upgrades and package removals.
+- **Credential Protection:** Uses OS Secret Service (`gnome_libsecret` / KWallet) when available. When only insecure `basic_text` is available, Desktop refuses insecure disk persistence and falls back to session-only memory while preserving previously OS-encrypted secrets.
+- **Updates in Community Preview:** Live automatic update checks and downloads are currently disabled (`HOLD`) in the Community Preview source build. Inspect local update manifests offline via `nexora update --check --manifest ./update-manifest.json`.

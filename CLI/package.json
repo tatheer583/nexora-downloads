@@ -1,0 +1,20 @@
+{
+  "name": "nexora-cli",
+  "version": "1.0.0-preview.8",
+  "description": "Nexora AI CLI — Manage AI employees, run workflows, inspect connectors, and track real token usage from the terminal.",
+  "author": "Muhammad Tatheer",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "nexora": "./dist/nexora.mjs"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/cli.test.mjs",
+    "pack:release": "npm run build && node scripts/pack-release.mjs"
+  }
+}

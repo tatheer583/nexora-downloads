@@ -1,15 +1,58 @@
-# Nexora AI — Commercial AI Workforce Desktop, CLI & Release Portal
+# Nexora AI — Community Preview Source, Desktop, CLI & Release Portal
 
-> **The best workspace to manage your AI workforce.**  
-> Built by **Nexora Digital Labs** (Founder: Muhammad Tatheer) — cross-platform for **Windows**, **Linux**, and your **terminal**, designed with a pure-black high-contrast studio UI, 15-second company setup, human-in-the-loop approvals, and SHA-256 verified automatic updates.
+> **Local-first AI workforce workbench, multi-step workflow studio, immutable approval queue, and token accounting ledger.**  
+> Operated by **Muhammad Tatheer** (individual operator, Pakistan; working brand *Nexora Digital Labs*) — cross-platform for **Windows**, **Linux**, and your **terminal**.
 
 [![Live Website](https://img.shields.io/badge/Website-Live_on_GitHub_Pages-000000?style=flat-square&logo=github)](https://tatheer583.github.io/nexora-downloads/)
 [![Releases](https://img.shields.io/badge/Releases-Windows_%2B_Linux_%2B_CLI-ffffff?style=flat-square&logo=github)](https://github.com/tatheer583/nexora-downloads/releases)
-[![Security](https://img.shields.io/badge/Downloads-SHA--256_Verified-4ade80?style=flat-square)](https://github.com/tatheer583/nexora-downloads/releases)
+[![Community Source License](https://img.shields.io/badge/Community_Source-Apache--2.0-blue?style=flat-square)](./COMMUNITY_LICENSE_SCOPE.md)
+[![Security](https://img.shields.io/badge/Downloads-SHA--256_Verified-4ade80?style=flat-square)](./SECURITY.md)
 
 ---
 
-## Nexora on your phone
+## Repository Scope & Open-Core Boundary
+
+This repository contains two clearly separated scopes (see [COMMUNITY_LICENSE_SCOPE.md](./COMMUNITY_LICENSE_SCOPE.md)):
+
+1. **Community Preview Source Tree (`Desktop/`, `CLI/`, and 11 community docs in `docs/`)** — Licensed under **Apache License 2.0** (`Copyright 2026 Muhammad Tatheer`; see [LICENSE-COMMUNITY-APACHE-2.0](./LICENSE-COMMUNITY-APACHE-2.0), [Desktop/LICENSE](./Desktop/LICENSE), [CLI/LICENSE](./CLI/LICENSE), and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).
+2. **Pre-Existing Release Portal Website (`src/`, `public/`, `index.html`, prior release binaries, and website media)** — Excluded from the Apache-2.0 source grant (all rights reserved by Muhammad Tatheer unless separately noted). Brand names and icons are governed separately by [TRADEMARKS.md](./TRADEMARKS.md).
+
+---
+
+## Community Preview Feature Posture (Honest Scope)
+
+Nexora AI runs as a **local-first, offline-capable Electron 45 desktop app and Node 24 CLI** backed by crash-safe WAL SQLite:
+
+- **Offline Deterministic Engine & Workflow Studio:** Multi-step DAG validation (cycle & duplicate-ID rejection), AI Employee Studio (inactive-by-default templates, role ceilings, version rollback, mid-run revocation), immutable version-bound owner approval gates (**Zero Auto-Send**), scoped company memory with prompt-injection stripping, multi-currency integer-cents finance ledger, and exact token accounting.
+- **Optional Local Ollama (Loopback Only):** Restricted to `127.0.0.1` / `localhost` / `[::1]` with `/api/show` local metadata checks rejecting `:cloud` tags and remote-host aliases. *(Optional and user-verified; live local Ollama hardware egress testing has not yet been certified — set `OLLAMA_NO_CLOUD=1` on your Ollama server for strict offline use.)*
+- **Google Colab Data-Only JSON Exchange:** Export strictly allowlisted plain `.json` job packages (zero `.ipynb` notebooks) and import validated result JSON with GPU runtime minutes separated from AI tokens and forged approval flags stripped.
+- **Intentionally Held (`HOLD`) in Community Preview:** All external hosted AI APIs (`gemini_api`, `openai_api`, `anthropic_api`, OpenRouter/Groq/DeepSeek/custom presets), native subscription CLIs (`claude_code`, `codex_cli`, `antigravity`), `t3` MCP, live `colab-mcp` subprocesses, live background update downloads, and unattended background scheduling timers are disabled fail-closed (`HOLD`) in this source release.
+
+---
+
+## Building & Testing Community Source Locally
+
+Requires **Node.js >= 24** (`node:sqlite` built-in). Keep `Desktop/` and `CLI/` as sibling directories:
+
+```bash
+# 1. Install Desktop toolchain and run offline Desktop tests
+cd Desktop
+npm ci --ignore-scripts
+npm run typecheck
+node scripts/build.mjs
+node --test tests/*.test.mjs
+
+# 2. Build and run offline CLI tests
+cd ../CLI
+node scripts/build.mjs
+node --test tests/cli.test.mjs
+```
+
+See [Desktop/README.md](./Desktop/README.md), [docs/cli-command-reference.md](./docs/cli-command-reference.md), and [CONTRIBUTING.md](./CONTRIBUTING.md) (DCO `Signed-off-by` required for PRs).
+
+---
+
+## Nexora on Your Phone
 
 [Open My tasks](https://tatheer583.github.io/nexora-downloads/?mobile) in a phone browser. Create a task or import a Desktop Markdown export (up to 64 KB). Select ChatGPT, Claude or Gemini for that task. **Copy brief** puts the instructions on your clipboard. Open the chosen app, paste the brief yourself, and verify the answer before marking the task done.
 
@@ -17,60 +60,24 @@ Tasks stay in browser storage on this device. Clearing site data removes them. E
 
 <img src="public/screenshots/mobile-tasks.png" width="270" alt="Task progress and filters on a phone"> <img src="public/screenshots/mobile-brief.png" width="270" alt="Editing a mobile task and choosing an AI app">
 
-Screenshots use sample tasks in Chrome at a 390 px phone viewport.
-
-
-
-## About This Project
-
-**Nexora AI** solves a core problem for modern founders, developers, and agencies: coordinating multiple AI employees, research pipelines, proposals, projects, and coding tools **without losing control of privacy, spending, or external actions**.
-
-Instead of scattering prompts across browser tabs or trusting cloud bots with unapproved actions, Nexora AI runs a **local-first, pure-black desktop workbench and CLI** backed by crash-safe WAL SQLite:
-
-- **Zero Lock-In Pluggable AI Providers (Add / Sign In / Remove Freely):** Connect **Claude Code** (`claude auth login`), **OpenAI Codex** (`codex login`), **Google Gemini**, **OpenAI**, **Anthropic Claude**, **OpenRouter**, **Groq**, **DeepSeek**, **Local Ollama**, **T3 Code**, **Antigravity**, or **any custom OpenAI-compatible URL** — toggle or remove any model anytime (removing automatically wipes its OS-encrypted API key).
-- **Google Colab Heavy-Task Engine (Live MCP + `.ipynb` Fallback):** Offload heavy GPU/ML/data work to **Google Colab** via official `googlecolab/colab-mcp` live stdio bridge (with prerequisite detection & `mcp.json` generator) or zero-setup `.ipynb` notebook export + validated JSON import.
-- **Clutter-Free Studio UI & Guided Setup:** Pure-black (`#000000`) & crisp white (`#FFFFFF`) workspace with top-corner `← Back` navigation, 2-step onboarding with company description auto-fill, 1-click workflow templates, human approval gates (**Zero Auto-Send**), and SHA-256 verified automatic updates for **Windows x64** and **Linux x64**.
+*Screenshots use sample tasks in Chrome at a 390 px phone viewport.*
 
 ---
 
-## Screenshots (Real Working Builds)
+## Preview Releases & Checksum Verification
 
-### Official Website (`https://tatheer583.github.io/nexora-downloads/`)
-![Nexora AI Official Website Hero](public/screenshots/website-hero.png)
+Previously published preview binaries on [GitHub Releases](https://github.com/tatheer583/nexora-downloads/releases) are **unsigned preview builds** — always verify SHA-256 checksums against `SHA256SUMS.txt` before installing (see [SECURITY.md](./SECURITY.md) and [docs/CHECKSUM_VERIFICATION.md](./docs/CHECKSUM_VERIFICATION.md)).
 
-### Minimal 2-Step Company & AI Setup (With Top-Corner Back Navigation)
-![Nexora AI Desktop 2-Step Startup Wizard](public/screenshots/desktop-onboarding.png)
+### Windows (x64 Desktop Preview)
+1. Download `NexoraAIDesktop-Setup-<version>-x64.exe` from [GitHub Releases](https://github.com/tatheer583/nexora-downloads/releases) or [tatheer583.github.io/nexora-downloads](https://tatheer583.github.io/nexora-downloads/#downloads).
+2. Verify its SHA-256 hash (`Get-FileHash .\NexoraAIDesktop-Setup-*.exe -Algorithm SHA256`).
 
-### Clutter-Free Pure-Black Chat Workspace
-![Nexora AI Desktop Workspace & Chat](public/screenshots/desktop-workspace-chat.png)
-
-### Pluggable AI Models Hub (Claude Code, OpenAI Codex, OpenRouter, Groq, Ollama & Custom)
-![Nexora AI Dynamic Models Hub](public/screenshots/desktop-models-hub.png)
-
-### Google Colab Heavy-Task MCP & GPU Account Setup
-![Nexora AI Google Colab MCP](public/screenshots/desktop-colab-mcp.png)
-
-### Guided Workflows & Live Step Inspector
-![Nexora AI Desktop Workflow Studio](public/screenshots/desktop-workflow.png)
-
-### Security Posture & SHA-256 Verified Automatic Updates
-![Nexora AI Desktop Security & Auto-Updates](public/screenshots/desktop-security-updates.png)
-
----
-
-## 30-Second Installation
-
-### Windows (x64 Desktop)
-1. Download **`NexoraAIDesktop-Setup-<version>-x64.exe`** from [GitHub Releases](https://github.com/tatheer583/nexora-downloads/releases) or [tatheer583.github.io/nexora-downloads](https://tatheer583.github.io/nexora-downloads/#downloads).
-2. Verify checksum (`Get-FileHash .\NexoraAIDesktop-Setup-*.exe -Algorithm SHA256` against `SHA256SUMS.txt`).
-3. Run the installer — future updates download and verify automatically inside the app.
-
-### Linux (x64 Desktop — `.deb` & Portable `.tar.gz`)
+### Linux (x64 Desktop Preview — `.deb` & Portable `.tar.gz`)
 - **Debian / Ubuntu / Mint / Pop!_OS:**
   ```bash
   sudo apt install ./NexoraAIDesktop-<version>-linux-amd64.deb
   ```
-- **Any 64-bit Linux Distro (Fedora / Arch / openSUSE):**
+- **Portable Linux x64:**
   ```bash
   tar -xzf NexoraAIDesktop-<version>-linux-x64.tar.gz
   ./nexora-ai-desktop/install-desktop-entry.sh
@@ -85,34 +92,20 @@ Instead of scattering prompts across browser tabs or trusting cloud bots with un
   ```bash
   curl -fsSL https://tatheer583.github.io/nexora-downloads/install.sh | bash
   ```
-- **Self-Update Anytime:**
+- **Offline Update Manifest Inspection (Community Preview):**
   ```bash
-  nexora update --check
-  nexora update --apply
+  nexora update --check --manifest ./update-manifest.json
   ```
 
 ---
 
-## Automated Commercial Release Flow
+## Governance, Security & Documentation
 
-```mermaid
-flowchart LR
-  A["Private Repo: tatheer583/TabX<br/>npm run release -- 1.0.x"] --> B["GitHub Actions (Parallel)<br/>Windows x64 + Linux .deb/.tar.gz + CLI"]
-  B --> C["Commercial Security Audit<br/>Allowlist + Archive Scan + app.asar + SHA-256"]
-  C --> D["Restricted GitHub App<br/>Scoped ONLY to nexora-downloads"]
-  D --> E["Public GitHub Release<br/>Verified Binaries + SHA256SUMS.txt"]
-  E --> F["publish-release.yml<br/>Syncs releases.json, update-manifest.json & Installers"]
-  F --> G["GitHub Pages Live<br/>tatheer583.github.io/nexora-downloads"]
-```
-
----
-
-## Public Portal Links & Security
-
-- **Live Website:** https://tatheer583.github.io/nexora-downloads/
-- **GitHub Releases:** https://github.com/tatheer583/nexora-downloads/releases
-- **Release Feed:** https://tatheer583.github.io/nexora-downloads/releases.json
-- **Auto-Update Manifest:** https://tatheer583.github.io/nexora-downloads/update-manifest.json
+- **License Scope:** [COMMUNITY_LICENSE_SCOPE.md](./COMMUNITY_LICENSE_SCOPE.md) · [LICENSE-COMMUNITY-APACHE-2.0](./LICENSE-COMMUNITY-APACHE-2.0)
+- **Third-Party Notices & SBOM:** [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) · [sbom-community.json](./sbom-community.json)
+- **Brand Policy:** [TRADEMARKS.md](./TRADEMARKS.md)
+- **Contributing (DCO):** [CONTRIBUTING.md](./CONTRIBUTING.md)
 - **Security Policy:** [SECURITY.md](./SECURITY.md)
 - **Privacy Policy:** [PRIVACY.md](./PRIVACY.md)
-- **Setup Guides:** [Claude Code & Codex](./docs/CLAUDE_CODE_AND_CODEX.md) · [Custom AI Providers](./docs/CUSTOM_AI_PROVIDERS.md) · [Google Colab MCP](./docs/GOOGLE_COLAB_MCP.md) · [Linux Install](./docs/LINUX_INSTALL.md) · [Keyboard Shortcuts](./docs/KEYBOARD_SHORTCUTS.md) · [SHA-256 Verification](./docs/CHECKSUM_VERIFICATION.md)
+- **Community Technical Docs:** [CLI Reference](./docs/cli-command-reference.md) · [Security Architecture](./docs/security-architecture.md) · [SQLite Migrations](./docs/sqlite-schema-migrations.md) · [Workflows & Approvals](./docs/workflows-and-approvals.md) · [Local Ollama](./docs/models-local-ollama.md) · [Colab JSON Exchange](./docs/colab-notebook-schema.md) · [Navigation & Shortcuts](./docs/desktop-navigation-shortcuts.md)
+- **Release Portal Guides:** [SHA-256 Verification](./docs/CHECKSUM_VERIFICATION.md) · [Linux Install](./docs/LINUX_INSTALL.md) · [Windows SmartScreen](./docs/WINDOWS_SMARTSCREEN.md)
