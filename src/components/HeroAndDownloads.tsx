@@ -23,12 +23,12 @@ export function detectVisitorPlatform(): PlatformKey {
 }
 
 const PREVIEW_TABS = [
-  { id: 'workspace', label: 'Clean Chat', file: 'screenshots/desktop-workspace-chat.png', caption: 'Clutter-free pure-black workspace with dynamic model switcher, heavy-task Colab button, and top-corner back navigation.' },
-  { id: 'models', label: 'AI Models (Claude & Codex)', file: 'screenshots/desktop-models-hub.png', caption: 'Add, sign in to, or remove any AI provider freely: Claude Code, OpenAI Codex, Gemini, OpenRouter, Groq, Ollama, or custom endpoints.' },
-  { id: 'colab', label: 'Google Colab MCP', file: 'screenshots/desktop-colab-mcp.png', caption: 'Offload heavy GPU/ML/data work via live official googlecolab/colab-mcp bridge or zero-setup .ipynb export.' },
-  { id: 'onboarding', label: '2-Step Setup', file: 'screenshots/desktop-onboarding.png', caption: 'Set up your company profile & AI providers in seconds — with top-corner back navigation and offline auto-fill.' },
-  { id: 'workflow', label: 'Workflows', file: 'screenshots/desktop-workflow.png', caption: '1-click guided workflow templates, live run inspector, and immutable owner approvals.' },
-  { id: 'security', label: 'Security & Updates', file: 'screenshots/desktop-security-updates.png', caption: 'Sandboxed renderer, strict CSP, OS SafeStorage encryption, and SHA-256 verified auto-updates.' },
+  { id: 'workspace', label: 'Clean Chat (preview.8)', file: 'screenshots/desktop-workspace-chat.png', caption: 'Screenshot from the existing v1.0.0-preview.8 build: local-first pure-black workspace with workflow routing and approval gates.' },
+  { id: 'models', label: 'AI Models (HOLD in source)', file: 'screenshots/desktop-models-hub.png', caption: 'Screenshot from existing v1.0.0-preview.8. In the new Apache-2.0 Community Preview source, external APIs & subscription CLIs (Claude Code, Codex, Gemini, OpenAI, Anthropic, custom endpoints, Antigravity, T3) fail closed (HOLD); offline engine and optional loopback Local Ollama are available.' },
+  { id: 'colab', label: 'Google Colab (JSON-only in source)', file: 'screenshots/desktop-colab-mcp.png', caption: 'Screenshot from existing v1.0.0-preview.8. In the new Apache-2.0 Community Preview source, live colab-mcp subprocess execution is on HOLD — only data-only JSON job export/import (zero .ipynb notebooks) is enabled.' },
+  { id: 'onboarding', label: 'Setup Wizard (preview.8)', file: 'screenshots/desktop-onboarding.png', caption: 'Screenshot from existing v1.0.0-preview.8. The Community Preview source guides offline setup and optional loopback Local Ollama while disclosing held external providers.' },
+  { id: 'workflow', label: 'Workflows (preview.8)', file: 'screenshots/desktop-workflow.png', caption: 'Guided workflow templates, manual run inspector, and immutable version-bound owner approvals (zero auto-send).' },
+  { id: 'security', label: 'Security (preview.8)', file: 'screenshots/desktop-security-updates.png', caption: 'Screenshot from existing v1.0.0-preview.8. The Community Preview source keeps strict Electron sandboxing, CSP, and OS credential protection; live auto-update downloads are on HOLD (offline manifest inspection only).' },
 ] as const;
 
 export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest }) => {
@@ -64,16 +64,17 @@ export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest
         <div className="max-w-3xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/[0.12] bg-[#0a0a0a] text-xs font-mono text-neutral-300 mb-6">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span>v{manifest.latestVersion} · Windows &amp; Linux Desktop + CLI · SHA-256 Verified</span>
+            <span>Existing v{manifest.latestVersion} Preview Installers · New Apache-2.0 Community Source</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.04em] leading-[1.03] text-white">
-            The best workspace to manage your AI workforce.
+            Local-first workspace to manage your AI workforce.
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            Built for Windows, Linux, and your terminal. Pure-black local workspace, 15-second company setup,
-            human-in-the-loop approvals, real token accounting, and verified automatic updates.
+            Built for Windows, Linux, and your terminal. Download the unchanged <strong className="text-neutral-200">v{manifest.latestVersion}</strong> unsigned preview installers below,
+            or build the new <strong className="text-neutral-200">Apache-2.0 Community Preview source</strong> (<code className="text-neutral-200">Desktop/</code>, <code className="text-neutral-200">CLI/</code>)
+            featuring human approvals, data-only Colab JSON exchange, optional loopback Local Ollama, and external providers on <code className="text-amber-300">HOLD</code>.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -170,18 +171,18 @@ export const HeroSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest
             </div>
             <div className="px-4 py-2.5 border-t border-white/[0.08] bg-[#0a0a0a] text-xs text-neutral-400 flex flex-wrap items-center justify-between gap-2">
               <span>{currentShot.caption}</span>
-              <span className="font-mono text-neutral-500">Captured from live Electron build</span>
+              <span className="font-mono text-neutral-500">Captured from existing v{manifest.latestVersion} preview</span>
             </div>
           </div>
         </div>
 
-        {/* Minimal Platform & Connector Strip */}
+        {/* Minimal Platform & Scope Strip */}
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
           {[
-            { title: 'Windows & Linux', sub: '.exe · .deb · .tar.gz' },
-            { title: '15-Second Setup', sub: 'Company auto-fill presets' },
-            { title: 'Auto-Updates', sub: 'SHA-256 verified channel' },
-            { title: 'Zero Auto-Send', sub: 'Local SQLite · Sandboxed' },
+            { title: `v${manifest.latestVersion} Binaries`, sub: 'Unchanged unsigned preview' },
+            { title: 'Apache-2.0 Source', sub: 'Desktop/, CLI/ & 11 docs' },
+            { title: 'Providers on HOLD', sub: 'Offline + loopback Ollama' },
+            { title: 'Colab JSON Only', sub: 'Zero .ipynb · Zero Auto-Send' },
           ].map((item) => (
             <div key={item.title} className="p-4 rounded-xl studio-card text-center">
               <div className="text-sm font-semibold text-white">{item.title}</div>
@@ -218,17 +219,37 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
     <section id="downloads" className="py-20 max-w-6xl mx-auto px-4 sm:px-6 border-b border-white/[0.08]">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Desktop Application</span>
+          <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Existing Preview Installers vs. Community Source</span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-1 text-white">
-            Download for Windows &amp; Linux
+            Download Existing v{manifest.latestVersion} Installers
           </h2>
           <p className="text-neutral-400 mt-2 max-w-2xl text-sm sm:text-base">
-            One-click desktop installers with built-in SHA-256 verified auto-updates, pure-black high-contrast UI, and zero terminal setup required.
+            The installers below are the previously published, unchanged unsigned <code className="text-white">v{manifest.latestVersion}</code> preview binaries on GitHub Releases (not covered by Apache-2.0). New Community Preview binaries built from the scoped Apache-2.0 source tree are pending separate release approval.
           </p>
         </div>
         <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl studio-card text-xs font-mono text-neutral-300">
           <Monitor className="w-4 h-4 text-white" />
           <span>Detected OS: <strong className="text-white">{manifest.desktop[detected].label}</strong></span>
+        </div>
+      </div>
+
+      {/* Explicit Two-Track Distinction Banner */}
+      <div className="mb-6 grid md:grid-cols-2 gap-3.5 text-xs">
+        <div className="p-4 rounded-xl bg-[#0d0d0d] border border-white/[0.12] space-y-1.5">
+          <div className="font-mono uppercase tracking-wider text-neutral-300 font-semibold">
+            Track 1 — Existing v{manifest.latestVersion} Preview Installers (Unchanged Downloads)
+          </div>
+          <p className="text-neutral-400 leading-relaxed">
+            Pre-existing unsigned Windows (<code className="text-neutral-200">.exe</code>), Linux (<code className="text-neutral-200">.deb</code> / <code className="text-neutral-200">.tar.gz</code>), and CLI archives hosted on GitHub Releases with verified SHA-256 checksums. Excluded from the Apache-2.0 source grant.
+          </p>
+        </div>
+        <div className="p-4 rounded-xl bg-amber-500/[0.06] border border-amber-500/30 space-y-1.5">
+          <div className="font-mono uppercase tracking-wider text-amber-300 font-semibold">
+            Track 2 — New Apache-2.0 Community Preview Source (Build From Source)
+          </div>
+          <p className="text-neutral-300 leading-relaxed">
+            Covers <code className="text-white">Desktop/</code>, <code className="text-white">CLI/</code>, and 11 community docs (<a href="https://github.com/tatheer583/nexora-downloads/blob/main/COMMUNITY_LICENSE_SCOPE.md" target="_blank" rel="noopener noreferrer" className="underline text-white hover:text-amber-200">COMMUNITY_LICENSE_SCOPE.md</a>). External AI APIs, subscription CLIs, live <code className="text-white">colab-mcp</code>, and live update downloads are fail-closed (<strong>HOLD</strong>); ships deterministic offline engine, data-only Colab JSON (zero <code className="text-white">.ipynb</code>), and optional loopback Local Ollama (<code className="text-white">OLLAMA_NO_CLOUD=1</code>).
+          </p>
         </div>
       </div>
 
@@ -278,9 +299,9 @@ export const DownloadsSection: React.FC<{ manifest: ReleasesManifest }> = ({ man
                 v{manifest.latestVersion}
               </span>
               {active.available && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono bg-white/[0.06] text-neutral-200 border border-white/[0.14]">
                   <RefreshCw className="w-3 h-3" />
-                  Auto-Update Built In
+                  Existing v{manifest.latestVersion} Binary
                 </span>
               )}
               {active.available && !active.signed && (

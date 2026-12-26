@@ -46,9 +46,8 @@ export const CliSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest 
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Command Line Interface</span>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-1 text-white">Nexora CLI</h2>
           <p className="text-neutral-400 mt-2 max-w-2xl text-sm sm:text-base">
-            Fast terminal control for Windows, Linux, and macOS. Manage pluggable AI models (<code className="text-white">nexora models</code>),
-            export Google Colab GPU tasks (<code className="text-white">nexora colab</code>), and self-update via{' '}
-            <code className="text-white">nexora update --apply</code>.
+            Fast terminal control for Windows, Linux, and macOS. The download scripts below install the unchanged{' '}
+            <code className="text-white">v{manifest.cli.version}</code> preview CLI; the new Apache-2.0 Community Preview CLI source supports offline workflows, loopback Ollama, data-only Colab JSON (<code className="text-white">nexora colab</code>), and offline manifest checks (<code className="text-white">nexora update --check --manifest</code>, with live <code className="text-white">--apply</code> on <code className="text-amber-300">HOLD</code>).
           </p>
         </div>
         <span className="px-3 py-1.5 rounded-lg studio-card text-xs font-mono text-neutral-300">
@@ -136,16 +135,15 @@ export const CliSection: React.FC<{ manifest: ReleasesManifest }> = ({ manifest 
         </div>
 
         <div className="lg:col-span-5 rounded-2xl p-5 studio-card">
-          <div className="flex items-center gap-2 mb-4">
-            <Terminal className="w-4 h-4 text-white" />
-            <h3 className="text-sm font-semibold text-white">Tested CLI Commands</h3>
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2">
+              <Terminal className="w-4 h-4 text-white" />
+              <h3 className="text-sm font-semibold text-white">Community Preview CLI Commands</h3>
+            </div>
+            <span className="text-[10px] font-mono text-neutral-400">Apache-2.0 source</span>
           </div>
           <div className="space-y-2">
-            {[
-              ...CLI_COMMANDS,
-              { cmd: 'nexora update --apply', summary: 'Verify SHA-256 and self-update CLI automatically.', sampleOutput: '' },
-              { cmd: 'nexora license', summary: 'Inspect local commercial entitlement tier.', sampleOutput: '' },
-            ].map((item) => (
+            {CLI_COMMANDS.map((item) => (
               <div key={item.cmd} className="p-2.5 rounded-xl bg-black border border-white/[0.08]">
                 <code className="text-xs font-mono text-white block">{item.cmd}</code>
                 <div className="text-xs text-neutral-400 mt-0.5">{item.summary}</div>
@@ -164,12 +162,12 @@ export const FeaturesSection: React.FC = () => {
   return (
     <section id="features" className="py-20 max-w-6xl mx-auto px-4 sm:px-6 border-b border-white/[0.08] lazy-section">
       <div className="max-w-2xl mb-12">
-        <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Capabilities</span>
+        <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">Community Preview Source Posture</span>
         <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] mt-1 text-white">
-          Engineered for privacy, speed, and real control
+          Engineered for privacy, auditability, and honest scope
         </h2>
         <p className="text-neutral-400 mt-2 text-sm sm:text-base">
-          Every feature is clearly tagged as implemented today or optional/policy-gated — zero vaporware.
+          Tags below reflect the new <strong>Apache-2.0 Community Preview source</strong> (<code className="text-white">Desktop/</code> &amp; <code className="text-white">CLI/</code>), distinct from the earlier unsigned <code className="text-white">v1.0.0-preview.8</code> installers.
         </p>
       </div>
 
@@ -177,6 +175,7 @@ export const FeaturesSection: React.FC = () => {
         {PRODUCT_FEATURES.map((feat, idx) => {
           const Icon = ICON_MAP[idx % ICON_MAP.length];
           const isReady = feat.status === 'Implemented';
+          const isHeld = feat.status === 'On HOLD (Community Source)';
           return (
             <div key={feat.title} className="p-5 rounded-2xl studio-card hover:border-white/[0.2] transition flex flex-col">
               <div className="flex items-center justify-between gap-2 mb-3">
@@ -187,7 +186,9 @@ export const FeaturesSection: React.FC = () => {
                   className={`px-2 py-0.5 rounded-full text-[10px] font-mono border ${
                     isReady
                       ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                      : 'bg-white/[0.04] text-neutral-400 border-white/[0.12]'
+                      : isHeld
+                        ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+                        : 'bg-white/[0.04] text-neutral-300 border-white/[0.14]'
                   }`}
                 >
                   {feat.status}

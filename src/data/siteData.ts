@@ -152,28 +152,28 @@ export const FALLBACK_MANIFEST: ReleasesManifest = {
 export interface FeatureItem {
   title: string;
   description: string;
-  status: 'Implemented' | 'Optional / Policy-Gated' | 'Planned';
+  status: 'Implemented' | 'Optional / User-Verified' | 'On HOLD (Community Source)' | 'Planned';
   category: string;
 }
 
 export const PRODUCT_FEATURES: FeatureItem[] = [
-  { title: 'Multi-agent AI workforce', description: 'Coordinate specialized manager, researcher, analyst, developer, QA, and proposal roles across a unified workspace.', status: 'Implemented', category: 'Workforce' },
+  { title: 'Multi-agent AI workforce', description: 'Coordinate specialized manager, researcher, analyst, developer, QA, and proposal roles across a local-first workspace.', status: 'Implemented', category: 'Workforce' },
   { title: 'AI employee management', description: '13 editable templates plus plain-language & form employee creation. New profiles start inactive with minimal permissions, version history, rollback, and mid-run revocation.', status: 'Implemented', category: 'Workforce' },
-  { title: 'Gemini integration', description: 'Supports Gemini Neon via T3 Code or Antigravity ACP plus direct Gemini API with exact usageMetadata accounting.', status: 'Implemented', category: 'Models' },
-  { title: 'Antigravity integration', description: 'Detects standalone agy CLI, runs JSON-RPC over stdio (agy acp), and reads quota snapshots via agy usage --json.', status: 'Implemented', category: 'Tools' },
-  { title: 'Pluggable AI Models (Zero Lock-In)', description: 'Add, sign in to, toggle, or remove Claude Code, OpenAI Codex, Gemini, OpenAI, Anthropic, OpenRouter, Groq, DeepSeek, Ollama, or any custom endpoint.', status: 'Implemented', category: 'Models' },
-  { title: 'Google Colab integration', description: 'Live official googlecolab/colab-mcp stdio bridge (uvx + GPU/CPU account setup) plus zero-bridge .ipynb export & validated result JSON import.', status: 'Implemented', category: 'Cloud Compute' },
-  { title: 'Codex integration', description: 'Optional provider slot with explicit owner opt-in; disabled by default when quota is unavailable and never invoked silently.', status: 'Optional / Policy-Gated', category: 'Models' },
-  { title: 'Local and cloud execution', description: 'Orchestration, approvals, and WAL SQLite stay local on your laptop while heavy notebooks or model inference run remotely with clear host labels.', status: 'Implemented', category: 'Architecture' },
-  { title: 'Real-time workflow monitoring', description: 'Connected workflow graph, synchronized step list, timeline inspector, pause, cancel, and first-class waiting/quota/reconciliation states.', status: 'Implemented', category: 'Workflows' },
-  { title: 'Token consumption tracking', description: 'Authoritative deduplicated ledger separating Nexora runs (local timezone) from Provider totals (UTC) with unmetered coverage indicators.', status: 'Implemented', category: 'Analytics' },
-  { title: 'Model usage comparison', description: 'Rank models by known tokens and cost separately, normalize OpenAI/Anthropic/Gemini cache & reasoning overlap, and export CSV reports.', status: 'Implemented', category: 'Analytics' },
-  { title: 'Task management', description: 'Structured @employee chat routing, DAG no-code workflow builder with cycle/depth/permission validation, and missed-run catch-up.', status: 'Implemented', category: 'Operations' },
+  { title: 'Optional Local Ollama (Loopback Only)', description: 'Restricted to 127.0.0.1 / localhost / [::1] with /api/show metadata verification blocking :cloud tags. Set OLLAMA_NO_CLOUD=1 and verify offline egress on your hardware.', status: 'Optional / User-Verified', category: 'Models' },
+  { title: 'Google Colab Data-Only JSON Exchange', description: 'Export strictly allowlisted plain .json job packages (zero .ipynb notebooks) and import validated result JSON with forged approval flags stripped and runtime minutes separated from tokens.', status: 'Implemented', category: 'Cloud Compute' },
+  { title: 'Hosted AI APIs & Custom Endpoints', description: 'Gemini API, OpenAI API, Anthropic API, and custom OpenAI-compatible gateways are intentionally disabled fail-closed (HOLD) in the Community Preview source pending provider terms clearance.', status: 'On HOLD (Community Source)', category: 'Models' },
+  { title: 'Subscription CLIs & MCP Connectors', description: 'Claude Code, OpenAI Codex CLI, Antigravity ACP, and T3 Code MCP connectors fail closed (HOLD) in the Community Preview source pending provider OAuth/terms clearance.', status: 'On HOLD (Community Source)', category: 'Tools' },
+  { title: 'Live Google Colab MCP Subprocess', description: 'Spawning live googlecolab/colab-mcp subprocesses is intentionally disabled fail-closed (HOLD) in the Community Preview source.', status: 'On HOLD (Community Source)', category: 'Cloud Compute' },
+  { title: 'Local-first offline architecture', description: 'Orchestration, approvals, and crash-safe WAL SQLite stay local on your machine with strict Electron sandboxing, CSP (connect-src none), and zero unsolicited outbound calls.', status: 'Implemented', category: 'Architecture' },
+  { title: 'Manual workflow execution & monitoring', description: 'Connected workflow graph, synchronized step list, timeline inspector, pause, cancel, and resume. Workflows run on manual trigger only (no unattended background scheduler in Community Preview).', status: 'Implemented', category: 'Workflows' },
+  { title: 'Token consumption tracking', description: 'Authoritative deduplicated ledger separating Nexora runs (local timezone) from Provider totals (UTC) and Colab runtime minutes with unmetered coverage indicators.', status: 'Implemented', category: 'Analytics' },
+  { title: 'Model usage comparison', description: 'Rank models by known tokens and cost separately, normalize cache & reasoning overlap, and export CSV reports.', status: 'Implemented', category: 'Analytics' },
+  { title: 'Task management', description: 'Structured @employee chat routing and DAG no-code workflow builder with cycle, duplicate-ID, depth, and permission validation.', status: 'Implemented', category: 'Operations' },
   { title: 'Human approval system', description: 'Immutable version-bound approvals invalidated automatically on any edit. Proposal approval unlocks manual copy/export only — zero auto-send.', status: 'Implemented', category: 'Governance' },
-  { title: 'Project management', description: 'Only founder-confirmed wins create linked delivery workspaces with milestones, design preview notes, code review, QA evidence, and checklists.', status: 'Implemented', category: 'Delivery' },
-  { title: 'Research automation', description: 'Separates active posted projects from speculative business prospects, checks remote eligibility, deduplicates amendments, and rejects closed notices.', status: 'Implemented', category: 'Sales' },
-  { title: 'Client management', description: 'Private workspace isolation, scoped company memory with prompt-injection stripping, permanent Do-Not-Contact suppression, and CRM JSON export.', status: 'Implemented', category: 'Sales' },
-  { title: 'Cost monitoring', description: 'Exact decimal micro-USD estimation with effective-dated price rules, transactional concurrent budget reservations, and multi-currency finance ledgers.', status: 'Implemented', category: 'Analytics' },
+  { title: 'Project management', description: 'Only founder-confirmed wins create linked delivery workspaces with milestones, review notes, QA evidence, and checklists.', status: 'Implemented', category: 'Delivery' },
+  { title: 'Research & opportunity separation', description: 'Separates active posted projects from speculative business prospects, checks remote eligibility, deduplicates amendments, and rejects closed notices.', status: 'Implemented', category: 'Sales' },
+  { title: 'Client memory isolation & OS secrets', description: 'Scoped company memory with prompt-injection stripping, permanent Do-Not-Contact suppression, Windows DPAPI, and Linux Secret Service (refusing insecure basic_text disk storage).', status: 'Implemented', category: 'Security' },
+  { title: 'Cost monitoring & finance ledger', description: 'Exact decimal micro-USD estimation with effective-dated price rules, transactional budget reservations, and multi-currency integer-cents finance ledgers.', status: 'Implemented', category: 'Analytics' },
 ];
 
 export interface CliCommandDoc {
@@ -183,17 +183,18 @@ export interface CliCommandDoc {
 }
 
 export const CLI_COMMANDS: CliCommandDoc[] = [
-  { cmd: 'nexora --version', summary: 'Print the installed Nexora CLI version.', sampleOutput: 'nexora 1.0.0-preview.1' },
+  { cmd: 'nexora --version', summary: 'Print the installed Nexora CLI version.', sampleOutput: 'nexora 1.0.0-preview.8' },
   { cmd: 'nexora init', summary: 'Initialize local OS app-data SQLite workspace, 13 inactive employee templates, and default workflow.', sampleOutput: 'Initialized Nexora workspace "My Company" (Asia/Karachi)\nEmployees: 13 seeded (all inactive by default)\nSafety:    Manual owner approval required · Zero auto-send' },
-  { cmd: 'nexora doctor', summary: 'Run live read-only diagnostics for Node.js, SQLite integrity, T3, Antigravity, Colab, Ollama, and offline engine.', sampleOutput: 'Nexora Doctor (CLI v1.0.0-preview.1 · Node v24.19.0 · win32/x64)\nSQLite: integrity=ok | schema=v2\n  - t3               installed=true  status=installed\n  - antigravity      installed=true  status=installed\n  - colab            ready=true      status=ready (manual exchange)\n  - offline_fixture  ready=true      status=ready' },
+  { cmd: 'nexora doctor', summary: 'Passive local diagnostics for Node.js, SQLite integrity, offline engine, and held connector status (zero network calls).', sampleOutput: 'Nexora Doctor (passive local status · Node v24.19.0)\nSQLite: integrity=ok | schema=v4\n  - offline_fixture  ready=true   status=ready\n  - local_ollama     status=optional (loopback only)\n  - external routes  status=HOLD (fail-closed in Community Preview)' },
   { cmd: 'nexora agents', summary: 'List AI employees with system role, active/inactive/revoked state, tool count, and version.', sampleOutput: 'AI Employees in "My Company" (13 total):\n  - Company Manager          role=manager   status=inactive tools=1  v1\n  - Opportunity Researcher   role=member    status=inactive tools=1  v1\n  - Eligibility Checker      role=reviewer  status=inactive tools=1  v1\n  - Proposal Writer          role=member    status=inactive tools=1  v1' },
-  { cmd: 'nexora run --demo', summary: 'Run the labeled offline Dubai restaurant workflow (or pass a custom instruction string).', sampleOutput: 'Run run_a49c21 (waiting_for_owner) — [OFFLINE FIXTURE DEMO]\n  Posted eligible projects: 1\n  Speculative prospects:    1 (kept separate)\n  Closed notices rejected:  1\n  Duplicates skipped:       1\n  Pending proposal drafts:  1 (waiting for owner approval)\n  External messages sent:   0' },
-  { cmd: 'nexora status', summary: 'Inspect active employees, posted projects vs prospects, pending approvals, runs, and schedule.', sampleOutput: 'Nexora Workspace Status — My Company (Asia/Karachi)\n  Emergency Pause:  Active\n  AI Employees:     3 active / 13 total\n  Opportunities:    1 posted open · 1 separate prospects · 1 closed rejected\n  Proposals:        1 pending approval · 0 approved (manual only)\n  Scheduler:        Manual only (disabled)' },
+  { cmd: 'nexora run --demo', summary: 'Run the labeled offline Dubai restaurant workflow (zero external messages sent).', sampleOutput: 'Run run_a49c21 (waiting_for_owner) — [OFFLINE FIXTURE DEMO]\n  Posted eligible projects: 1\n  Speculative prospects:    1 (kept separate)\n  Closed notices rejected:  1\n  Duplicates skipped:       1\n  Pending proposal drafts:  1 (waiting for owner approval)\n  External messages sent:   0' },
+  { cmd: 'nexora status', summary: 'Inspect active employees, posted projects vs prospects, pending approvals, runs, and manual-only schedule.', sampleOutput: 'Nexora Workspace Status — My Company (Asia/Karachi)\n  Emergency Pause:  Active\n  AI Employees:     3 active / 13 total\n  Opportunities:    1 posted open · 1 separate prospects · 1 closed rejected\n  Proposals:        1 pending approval · 0 approved (manual only)\n  Scheduler:        Manual execution only (no background daemon)' },
   { cmd: 'nexora usage', summary: 'Display reconciled token totals (Nexora runs vs Provider totals vs Colab minutes). Pass --fixture to verify accounting.', sampleOutput: 'Nexora Usage Summary (My Company)\n  Top Model Answer: B leads with 2,500 known tokens across 1 request(s).\n  Nexora Runs:      4,250 known tokens (1/4 unmetered)\n  Provider Totals:  T3/A=9,000 (2026-12-24 UTC)\n  Colab Runtime:    12 minutes (tracked separately from tokens)' },
-  { cmd: 'nexora models list', summary: 'List, add, enable, disable, or remove Claude Code, Codex, OpenRouter, Ollama, and custom models.', sampleOutput: 'User AI Models (2):\n  [enabled ] um_8a12c9f01b  Claude Code (claude_code / claude-sonnet-4-5) [default]\n  [enabled ] um_4f9b21e0a3  OpenRouter (openai_compatible / deepseek/deepseek-r1)' },
-  { cmd: 'nexora colab status', summary: 'Check uvx/Python/Git readiness for googlecolab/colab-mcp or export a zero-secret .ipynb heavy GPU task.', sampleOutput: 'Google Colab Heavy-Task Environment:\n  Live MCP Bridge:  Not connected (zero-bridge .ipynb ready)\n  uvx (uv):         Ready\n  Default Runtime:  T4' },
-  { cmd: 'nexora update --apply', summary: 'Download, verify SHA-256 checksum, and self-update Nexora CLI in place.', sampleOutput: 'Updated Nexora CLI to v1.0.0-preview.6 (SHA-256 verified).' },
-  { cmd: 'nexora help', summary: 'Show full command reference, global flags (--db, --json), and safety guarantees.', sampleOutput: 'Nexora AI CLI v1.0.0-preview.6 — AI Workforce & Multi-Agent Operations\nUSAGE: nexora <command> [options]\nGLOBAL OPTIONS: --db <path> | --json' },
+  { cmd: 'nexora models list', summary: 'Manage local model profiles (loopback local_ollama; hosted/custom presets fail closed on HOLD in Community Preview).', sampleOutput: 'User AI Models (1):\n  [enabled ] um_local_qwen  Local Qwen (local_ollama / qwen2.5:7b) [default]' },
+  { cmd: 'nexora colab status', summary: 'Report Colab HOLD status (live colab-mcp disabled) and export/import strictly allowlisted data-only JSON jobs (zero .ipynb).', sampleOutput: 'Google Colab Exchange (Community Preview):\n  Live MCP Bridge:  On HOLD (fail-closed)\n  Job Exchange:     Data-only JSON ready (zero .ipynb notebooks)' },
+  { cmd: 'nexora license --json', summary: 'Inspect local community_preview capabilities and provider HOLD flags (zero network calls).', sampleOutput: '{"tier":"community_preview","externalProviders":"HOLD"}' },
+  { cmd: 'nexora update --check --manifest FILE.json', summary: 'Inspect a local update manifest offline (<= 1 MiB). Live update download/apply is on HOLD in Community Preview.', sampleOutput: 'Offline manifest inspection complete (live --apply on HOLD).' },
+  { cmd: 'nexora help', summary: 'Show full command reference, global flags (--db, --json), and safety guarantees.', sampleOutput: 'Nexora AI CLI — Community Preview Source\nUSAGE: nexora <command> [options]\nGLOBAL OPTIONS: --db <path> | --json' },
 ];
 
 export interface DocArticle {
@@ -208,43 +209,44 @@ export interface DocArticle {
 export const DOC_ARTICLES: DocArticle[] = [
   {
     id: 'introduction',
-    title: 'Introduction',
+    title: 'Introduction & Scope',
     category: 'Getting Started',
-    summary: 'How Nexora AI Desktop and Nexora CLI work together with local-first governance.',
+    summary: 'How the existing v1.0.0-preview.8 installers and the new Apache-2.0 Community Preview source relate.',
     body: [
-      'Nexora AI is an AI workforce management and multi-agent orchestration workspace built by Nexora Digital Labs. Your laptop runs the desktop shell, SQLite storage, approval gates, and local connectors, while heavy notebook jobs or remote AI models execute cleanly on authorized hosts.',
-      'Every consequential action — external messages, proposals, spending, production pushes, and untrusted notebook cells — stays under explicit owner approval.',
+      'Nexora AI is a local-first AI workforce management and multi-agent orchestration workspace operated by Muhammad Tatheer (individual operator, Pakistan; working names Nexora AI and Nexora Digital Labs — no corporate incorporation asserted).',
+      'This repository separates two distinct scopes: (1) existing unsigned v1.0.0-preview.8 binaries hosted on GitHub Releases (unchanged downloads, excluded from Apache-2.0), and (2) the new Apache-2.0 Community Preview source tree (Desktop/, CLI/, and 11 community docs in docs/; see COMMUNITY_LICENSE_SCOPE.md).',
+      'Every consequential action — external messages, proposals, spending, and workflow approvals — requires explicit owner approval with zero auto-send.',
     ],
   },
   {
     id: 'system-requirements',
     title: 'System requirements',
     category: 'Getting Started',
-    summary: 'Hardware and OS requirements for Desktop and CLI.',
+    summary: 'Hardware and runtime requirements for existing preview installers and building Community Preview source.',
     body: [
-      'Nexora AI Desktop (Windows x64 preview): Windows 10 or Windows 11 (64-bit x64), 4 GB RAM minimum (8 GB recommended), 400 MB free disk space. Bundles Electron 35 + built-in SQLite — no Node, Python, Git, or Docker required.',
-      'Nexora CLI (Windows, macOS, Linux): Node.js 22.14 or newer (uses Node built-in node:sqlite with zero native C++ addons).',
+      'Existing v1.0.0-preview.8 Desktop installers (Windows x64 .exe, Linux x64 .deb / .tar.gz): 64-bit OS, 4 GB RAM minimum (8 GB recommended), 450 MB disk space. No Node, Python, Git, or Docker needed.',
+      'Building the Apache-2.0 Community Preview source (Desktop/ on Electron 45 + CLI/): Node.js >= 24 (uses built-in node:sqlite with zero native C++ addons). Standalone published CLI archives require Node.js >= 22.14.',
     ],
   },
   {
     id: 'desktop-installation',
-    title: 'Desktop installation',
+    title: 'Desktop installation & source build',
     category: 'Getting Started',
-    summary: 'Download, verify SHA-256, and install Nexora AI Desktop on Windows x64.',
+    summary: 'Verify SHA-256 on existing v1.0.0-preview.8 installers or build the Apache-2.0 Community Preview source locally.',
     body: [
-      'Download NexoraAIDesktop-Setup-1.0.0-x64.exe from the Downloads section or GitHub Releases. Verify the SHA-256 checksum in PowerShell before running.',
-      'Because v1.0.0-preview.1 is an unsigned preview build, Windows SmartScreen may show a warning until code-signing is configured in release CI. Once installed, Nexora adds a Start Menu entry and stores all user data outside the install folder in %APPDATA%\\Nexora AI Desktop\\nexora-desktop.db.',
+      'For the unchanged existing v1.0.0-preview.8 Windows/Linux installers, download from GitHub Releases and always verify the SHA-256 checksum against SHA256SUMS.txt before running (unsigned preview builds trigger Windows SmartScreen).',
+      'To build and test the new Apache-2.0 Community Preview source locally, run npm ci --ignore-scripts inside Desktop/ followed by build and offline tests. Local SQLite data is stored outside the install directory in %APPDATA%\\Nexora AI Desktop\\nexora-desktop.db (Windows) or ~/.config/Nexora AI Desktop/nexora-desktop.db (Linux).',
     ],
-    code: 'Get-FileHash .\\NexoraAIDesktop-Setup-1.0.0-x64.exe -Algorithm SHA256',
+    code: 'cd Desktop && npm ci --ignore-scripts && npm run typecheck && node scripts/build.mjs && node --test tests/*.test.mjs',
   },
   {
     id: 'cli-installation',
     title: 'CLI installation',
     category: 'Getting Started',
-    summary: 'Install Nexora CLI with SHA-256 verification on Windows, macOS, or Linux.',
+    summary: 'Install existing v1.0.0-preview.8 CLI with SHA-256 verification or build CLI/ from the Apache-2.0 source.',
     body: [
-      'Use the official PowerShell or Bash installer script from the CLI section. Each installer downloads the pinned GitHub Release archive, verifies its SHA-256 checksum, installs into your user directory, and runs nexora --version.',
-      'Nexora CLI is not yet published to the npm registry; always install from official GitHub Releases.',
+      'The PowerShell and Bash scripts in the CLI section download the unchanged pinned v1.0.0-preview.8 GitHub Release archive, verify its SHA-256 checksum, and install into your user directory.',
+      'To run the Apache-2.0 Community Preview CLI source directly, keep Desktop/ and CLI/ as sibling directories and run node scripts/build.mjs inside CLI/. Nexora CLI is not published to the npm registry.',
     ],
     code: 'irm https://tatheer583.github.io/nexora-downloads/install.ps1 | iex\nnexora --version && nexora doctor',
   },
@@ -252,32 +254,32 @@ export const DOC_ARTICLES: DocArticle[] = [
     id: 'first-time-setup',
     title: 'First-time setup',
     category: 'Getting Started',
-    summary: 'Complete the 4-step resumable setup wizard and optional offline tour.',
+    summary: 'Complete local company onboarding and run the labeled offline demo safely.',
     body: [
-      'On first launch, set your workspace name, company name, language (English, Urdu RTL, or Roman Urdu), timezone (default Asia/Karachi), target markets, and optional approved project directory.',
-      'Review detected tools (any optional connector can be skipped), set daily token and monthly USD spending caps, run the harmless diagnostic, and either take the labeled offline Dubai demo tour or open a clean workspace. Subsequent launches restore everything automatically.',
+      'On first launch, set your workspace name, company profile, language (English, Urdu RTL, or Roman Urdu), timezone (default Asia/Karachi), target markets, and optional approved project directory.',
+      'Start immediately with the deterministic offline engine or configure optional loopback-only Local Ollama. In the Community Preview source, external AI providers are clearly marked HOLD and never contacted passively.',
     ],
     code: 'nexora init --company "My Studio" --timezone "Asia/Karachi"\nnexora run --demo',
   },
   {
     id: 'connecting-ai-tools',
-    title: 'Connecting AI tools',
+    title: 'AI providers & Local Ollama (Community Preview)',
     category: 'Connectors',
-    summary: 'Configure T3 Code MCP, direct Antigravity ACP, Ollama, or direct provider API keys.',
+    summary: 'Provider HOLD boundary for external APIs/CLIs and loopback-only setup for optional Local Ollama.',
     body: [
-      'T3 Code: Enable outside-agent access in T3 Settings -> Sharing & access, copy your loopback or verified HTTPS endpoint and token into Nexora Connections (stored in Windows DPAPI safeStorage), and click Test Connection. Starts read-only; switch to supervised only when ready.',
-      'Direct Antigravity CLI: Sign in inside standalone agy CLI (separate from T3 sign-in), then click Test Connection in Nexora to probe agy acp and agy usage --json.',
-      'Direct API keys (Gemini, OpenAI, Anthropic) and Local Ollama are optional and never used as silent fallbacks when a subscription reaches quota.',
+      'External AI providers on HOLD: In the Apache-2.0 Community Preview source, hosted APIs (Gemini, OpenAI, Anthropic, custom OpenAI-compatible gateways), subscription CLIs (Claude Code, Codex CLI, Antigravity), and T3 Code MCP are intentionally disabled fail-closed (HOLD) pending provider terms and account-scope clearance.',
+      'Optional Local Ollama (loopback only): Restricted to http://127.0.0.1:11434, http://localhost:11434, or http://[::1]:11434. Nexora checks /api/show metadata before dispatching prompts and blocks :cloud tags and remote-host aliases. Set OLLAMA_NO_CLOUD=1 on your local Ollama server and verify offline egress on your own hardware before processing sensitive data.',
+      'Credentials stay local: Windows uses DPAPI (safeStorage); Linux uses OS Secret Service (gnome_libsecret / KWallet) and refuses insecure basic_text disk storage (session-memory fallback preserving previously encrypted rows).',
     ],
   },
   {
     id: 'google-colab-setup',
-    title: 'Google Colab setup',
+    title: 'Google Colab data-only JSON exchange',
     category: 'Connectors',
-    summary: 'Use the official colab-mcp bridge or the built-in zero-bridge .ipynb job exchange.',
+    summary: 'Data-only JSON job export/import (zero .ipynb notebooks) with live colab-mcp on HOLD.',
     body: [
-      'Live MCP bridge: Install googlecolab/colab-mcp and connect in your normal system browser. Nexora discovers tools dynamically and requires explicit owner approval before running newly proposed notebook cells.',
-      'Zero-bridge fallback: Open Connections -> Google Colab Manual Notebook Exchange, export a self-contained .ipynb job (zero secrets or CRM dumps included), run Cells 1-3 in Google Colab, and import nexora-colab-result-<jobId>.json back. Nexora rejects wrong-workspace, wrong-job, and duplicate imports and strips any forged approval flags.',
+      'Live colab-mcp subprocess execution is intentionally disabled fail-closed (HOLD) in the Apache-2.0 Community Preview source.',
+      'Data-only JSON exchange is available today: export a strictly allowlisted plain .json job file (zero .ipynb notebooks or executable cells, written with 0600 permissions), review all fields before sharing, and import validated result JSON back into Desktop. Mismatched IDs and duplicate imports are rejected, forged approval flags are stripped unconditionally, and Colab runtime minutes stay separate from AI tokens.',
     ],
   },
   {
@@ -295,10 +297,10 @@ export const DOC_ARTICLES: DocArticle[] = [
     id: 'building-workflows',
     title: 'Building workflows',
     category: 'Operations',
-    summary: 'Connect triggers, employees, tools, and approval gates without writing code.',
+    summary: 'Connect triggers, employees, tools, and approval gates with manual execution.',
     body: [
-      'Open Workflows -> No-Code Workflow Builder to chain triggers, employees, tools, conditions, and owner approval gates. Before saving, Nexora runs DFS cycle detection, checks delegation depth/retry/runtime limits, and verifies every employee holds permission for its assigned tool.',
-      'Running workflows display actual step status, execution host, requested vs actual model, elapsed time, and permission prompts.',
+      'Open Workflows -> No-Code Workflow Builder to chain triggers, employees, tools, conditions, and owner approval gates. Before saving, Nexora runs DFS cycle detection, duplicate-ID validation, depth/retry/runtime checks, and verifies every employee holds permission for its assigned tool.',
+      'In the Community Preview source, workflows run only when manually triggered (no unattended background scheduler daemon).',
     ],
   },
   {
@@ -307,8 +309,8 @@ export const DOC_ARTICLES: DocArticle[] = [
     category: 'Operations',
     summary: 'Inspect Nexora runs, Provider totals, Colab minutes, and transactional budgets.',
     body: [
-      'Open Usage & Quotas to see which model consumed the most known tokens and how many requests were unmetered or unpriced. Nexora runs (Asia/Karachi local dates) and Provider totals (UTC account aggregates) are never summed together.',
-      'Colab hardware minutes are tracked separately from tokens, and quota percentages from agy usage --json are never converted into token counts. Concurrent paid requests reserve budget atomically under SQLite BEGIN IMMEDIATE transactions.',
+      'Open Usage & Quotas to see which model consumed the most known tokens and how many requests were unmetered or unpriced. Nexora runs (local timezone) and Provider totals (UTC account aggregates) are never summed together.',
+      'Colab hardware minutes are tracked separately from tokens, and concurrent budget reservations run under atomic SQLite BEGIN IMMEDIATE transactions.',
     ],
     code: 'nexora usage --fixture\nnexora usage --json',
   },
@@ -316,30 +318,31 @@ export const DOC_ARTICLES: DocArticle[] = [
     id: 'troubleshooting',
     title: 'Troubleshooting',
     category: 'Maintenance',
-    summary: 'Diagnose missing connectors, expired sign-in, quota exhaustion, or lost launches.',
+    summary: 'Run passive local diagnostics and verify SQLite integrity without unsolicited network calls.',
     body: [
-      'Run nexora doctor or click Rescan All Local Tools in Connections to inspect Installed, Signed in, Model selectable, Tested, and Ready separately.',
-      'If a T3 launch response is lost due to a network drop, Nexora reconciles via clientRequestId before retrying to avoid duplicate threads. If a provider hits quota, work pauses safely without silent API fallback.',
+      'Run nexora doctor to inspect Node.js, SQLite schema/integrity, offline engine readiness, and connector HOLD status passively with zero outbound network probes.',
+      'If a requested model is blocked, held, or unavailable, Nexora fails clearly without silently falling back to another provider or template.',
     ],
     code: 'nexora doctor --json',
   },
   {
     id: 'updating-nexora',
-    title: 'Updating Nexora',
+    title: 'Updating Nexora & offline manifest checks',
     category: 'Maintenance',
-    summary: 'Upgrade safely while preserving your local SQLite workspace and settings.',
+    summary: 'How updates differ between existing preview.8 binaries and the Community Preview source.',
     body: [
-      'Download the latest verified installer from GitHub Releases, verify its SHA-256 checksum against SHA256SUMS.txt, and run Setup.exe. Because user data lives in %APPDATA%\\Nexora AI Desktop\\ outside the install directory, all workspaces, employees, chat history, and approvals survive upgrades cleanly.',
-      'Create a verified backup first from Settings -> Create Verified SQLite Backup.',
+      'In the Apache-2.0 Community Preview source, live background update checks, downloads, and self-apply are intentionally on HOLD until a signed release pipeline is authorized. Inspect a local update manifest offline using nexora update --check --manifest ./update-manifest.json.',
+      'Before installing any future verified release, create a SQLite backup from Settings -> Create Verified SQLite Backup. User data stays outside the install folder in %APPDATA%\\Nexora AI Desktop\\ (Windows) or ~/.config/Nexora AI Desktop/ (Linux).',
     ],
+    code: 'nexora update --check --manifest ./update-manifest.json',
   },
   {
     id: 'uninstalling-nexora',
     title: 'Uninstalling Nexora',
     category: 'Maintenance',
-    summary: 'Remove Nexora Desktop or CLI cleanly without silently deleting your data.',
+    summary: 'Remove Nexora Desktop or CLI cleanly without silently deleting your local database.',
     body: [
-      'Desktop: Open Windows Settings -> Apps -> Installed apps -> Nexora AI Desktop -> Uninstall. Squirrel removes binaries and Start Menu shortcuts while keeping your database intact in %APPDATA%\\Nexora AI Desktop\\. Wipe data separately from Settings -> Delete Local Workspace Data before uninstalling if desired.',
+      'Windows Desktop: Uninstall via Windows Settings -> Apps -> Installed apps -> Nexora AI Desktop. Linux (.deb): sudo apt remove nexora-ai-desktop. Your local database stays intact unless you explicitly wipe workspace data from Settings first.',
       'CLI: Delete %LOCALAPPDATA%\\NexoraCLI (Windows) or ~/.local/share/nexora-cli and ~/.local/bin/nexora (macOS/Linux).',
     ],
   },
@@ -347,27 +350,27 @@ export const DOC_ARTICLES: DocArticle[] = [
 
 export const FAQ_ITEMS = [
   {
+    q: 'What is the difference between the v1.0.0-preview.8 downloads and the new Apache-2.0 Community Preview source?',
+    a: 'The v1.0.0-preview.8 installers on GitHub Releases are the existing, unchanged unsigned preview binaries (excluded from Apache-2.0). The new Apache-2.0 Community Preview source tree (Desktop/, CLI/, and 11 community docs listed in COMMUNITY_LICENSE_SCOPE.md) is the hardened local-first codebase where external AI providers, live colab-mcp, and live auto-updates are held fail-closed (HOLD), Colab exchange is data-only JSON, and Local Ollama is optional loopback-only. New community binaries are held pending separate release approval.',
+  },
+  {
     q: 'Does Nexora AI ever send emails, bids, or spend API money automatically?',
-    a: 'No. Proposal approval unlocks manual copy/export only. Strict cost mode blocks unpriced paid calls, scheduled triggers start disabled, and Nexora never silently switches to a paid API when a subscription hits quota.',
+    a: 'No. Proposal approval unlocks manual copy/export only, workflows execute manually in Community Preview, and Nexora never silently falls back to another provider or sends external messages automatically.',
+  },
+  {
+    q: 'Can I use Claude Code, OpenAI Codex, Gemini, OpenAI, Anthropic, or custom APIs in the Community Preview source?',
+    a: 'Not in this Community Preview source build. All external hosted AI APIs, custom gateways, subscription CLIs (Claude Code, Codex CLI, Antigravity), and T3 Code MCP are intentionally disabled fail-closed (HOLD) pending provider terms and account-scope clearance. Use the built-in offline deterministic engine or optional loopback-only Local Ollama (with OLLAMA_NO_CLOUD=1).',
+  },
+  {
+    q: 'How does Google Colab work in the Community Preview source?',
+    a: 'Live googlecolab/colab-mcp subprocess execution is on HOLD. Instead, the Community Preview source provides strictly allowlisted data-only JSON job export and validated result JSON import (zero .ipynb notebooks or executable cells), with forged approval flags stripped and runtime minutes tracked separately from tokens.',
   },
   {
     q: 'Why does the Windows installer say "Preview (Unsigned Build)"?',
-    a: 'v1.0.0-preview.1 is built cleanly with Electron Forge and Squirrel.Windows without a commercial code-signing certificate yet. Always verify the published SHA-256 checksum before installing.',
+    a: 'Existing preview binaries on GitHub Releases do not yet carry a commercial Authenticode code-signing certificate, so Windows Defender SmartScreen shows an unrecognized-app prompt. Always verify the SHA-256 checksum against SHA256SUMS.txt before deciding whether to run any preview installer.',
   },
   {
-    q: 'Do I need to install Node.js, Python, or Git to run Nexora AI Desktop?',
-    a: 'No. Nexora AI Desktop bundles its Electron runtime and built-in SQLite engine. Node.js >= 22.14 is only required if you also install the standalone Nexora CLI.',
-  },
-  {
-    q: 'Is my private company data uploaded to GitHub or this website?',
-    a: 'Never. This public repository (tatheer583/nexora-downloads) hosts only the public website, documentation, and approved release binaries. Your workspaces, SQLite database, secrets (Windows DPAPI safeStorage), and approvals remain strictly local on your machine.',
-  },
-  {
-    q: 'Can I add or remove Claude Code, OpenAI Codex, OpenRouter, Groq, or Local Ollama?',
-    a: 'Yes. Open Connections -> AI Models to add, sign in to (claude auth login / codex login), toggle, or remove any provider freely. Removing a model wipes its OS-encrypted API key immediately.',
-  },
-  {
-    q: 'Can I use Google Colab for heavy GPU tasks via MCP or without installing a local bridge?',
-    a: 'Both are built in. Connect live via the official googlecolab/colab-mcp stdio bridge (uvx git+https://github.com/googlecolab/colab-mcp), or use the built-in zero-bridge .ipynb exporter (zero secrets embedded) and import validated result JSON back into Nexora.',
+    q: 'Is my private data uploaded to GitHub, and how do I report security issues?',
+    a: 'Never. Your workspaces, SQLite database, OS-protected secrets (Windows DPAPI or Linux Secret Service), and approvals stay strictly local. For security or privacy reports, use GitHub Private Vulnerability Reporting on tatheer583/nexora-downloads (see SECURITY.md and PRIVACY.md).',
   },
 ];
