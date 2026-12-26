@@ -45,6 +45,8 @@ test('CLI, Desktop, lock, SBOM and installer use the same release and sort above
   const deb = makers.find(m => m.name === '@electron-forge/maker-deb').config.options;
   assert.equal(squirrel.setupExe, 'NexoraAIDesktop-Setup-' + version + '-x64.exe');
   assert.equal(deb.version, version.split('-')[0]);
+  assert.equal(deb.maintainer, 'Muhammad Tatheer <nexora.community.com@gmail.com>');
+  assert.match(deb.maintainer, /^.+ <[^>\s]+@[^>\s]+>$/);
   // NuGet sees preview.8 as the stable version 1.0.0.
   const [major, minor, patch] = deb.version.split('.').map(Number);
   assert.ok(major > 1 || (major === 1 && (minor > 0 || patch > 0)));

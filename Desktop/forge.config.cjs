@@ -144,8 +144,8 @@ module.exports = {
           productName: 'Nexora AI Desktop',
           genericName: 'AI Workforce Workspace',
           description: 'Nexora AI Desktop — Community AI Workforce, Workflow Automation & Token Accounting',
-          // Debian Policy 5.6.2 requires "Name <monitored-email>" before release; never invent or expose private email.
-          maintainer: process.env.NEXORA_DEB_MAINTAINER || pkg.author,
+          // Debian Policy 5.6.2 monitored public project contact authorized by Founder.
+          maintainer: process.env.NEXORA_DEB_MAINTAINER || 'Muhammad Tatheer <nexora.community.com@gmail.com>',
           homepage: 'https://tatheer583.github.io/nexora-downloads/',
           bin: 'NexoraAIDesktop',
           icon: path.resolve(__dirname, 'assets', 'icon.png'),
